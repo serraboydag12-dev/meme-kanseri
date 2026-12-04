@@ -63,3 +63,24 @@ if (resetSimulation && progressRange) {
 
 const year = document.querySelector("#currentYear");
 if (year) year.textContent = new Date().getFullYear();
+const quizOptions = document.querySelectorAll(".quiz-option");
+const quizFeedback = document.querySelector("#quizFeedback");
+const quizReset = document.querySelector("#quizReset");
+quizOptions.forEach((option) => {
+  option.addEventListener("click", () => {
+    quizOptions.forEach((item) => item.classList.remove("correct", "incorrect"));
+    const correct = option.dataset.correct === "true";
+    option.classList.add(correct ? "correct" : "incorrect");
+    if (quizFeedback) {
+      quizFeedback.textContent = correct
+        ? "Doğru! Yeni bir kitle farklı nedenlerden kaynaklanabilir; nedeninin anlaşılması için sağlık profesyonelinin değerlendirmesi gerekir."
+        : "Bu seçenek doğru değil. Belirtiler tek başına tanı koydurmaz; yeni bir değişiklik sağlık profesyonelince değerlendirilmelidir.";
+    }
+  });
+});
+if (quizReset) {
+  quizReset.addEventListener("click", () => {
+    quizOptions.forEach((item) => item.classList.remove("correct", "incorrect"));
+    if (quizFeedback) quizFeedback.textContent = "Bir seçeneğe tıkla; açıklaması burada görünecek.";
+  });
+}
