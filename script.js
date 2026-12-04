@@ -84,3 +84,71 @@ if (quizReset) {
     if (quizFeedback) quizFeedback.textContent = "Bir seçeneğe tıkla; açıklaması burada görünecek.";
   });
 }
+
+
+// Dört ek etkileşimli eğitim modeli — tüm sayılar varsayımsaldır.
+const byId = (id) => document.getElementById(id);
+function bindRange(id, outputId, formatter, callback) {
+  const input = byId(id), output = byId(outputId);
+  if (!input) return;
+  const update = () => {
+    const value = Number(input.value);
+    if (output) output.textContent = formatter(value);
+    if (callback) callback(value);
+  };
+  input.addEventListener("input", update);
+  update();
+}
+function updateGrowth() {
+  const rate = Number(byId("growthRate")?.value ?? 1.5);
+  const time = Number(byId("growthTime")?.value ?? 6);
+  const rateOut = byId("growthRateValue");
+  const timeOut = byId("growthTimeValue");
+  if (rateOut) rateOut.textContent = rate.toFixed(1);
+  if (timeOut) timeOut.textContent = String(time);
+  const values = Array.from({length:7}, (_,i) => 100 * Math.exp(rate * (i*time/6) / 10));
+  const result = byId("growthResult");
+  if (result) result.textContent = Math.round(values[6]).toLocaleString("tr-TR") + " model birimi";
+  const bars = byId("growthChart")?.querySelector(".chart-bars");
+  if (bars) {
+    const max = Math.max(...values);
+    bars.innerHTML = values.map(v => '<i style="height:' + Math.max(3, v/max*100) + '%" title="' + Math.round(v) + ' model birimi"></i>').join("");
+  }
+  const explain = byId("growthExplain");
+  if (explain) explain.textContent = "Varsayımsal üstel model: parametre yükseldikçe eğri daha hızlı artar. Bu, gerçek tümör büyüme tahmini değildir.";
+}
+["growthRate","growthTime"].forEach(id => byId(id)?.addEventListener("input", updateGrowth));
+updateGrowth();
+
+bindRange("viabilityValue","viabilityValueLabel",v=>v+"%",v=>{
+  const meter=byId("viabilityMeter"), result=byId("viabilityResult"), explain=byId("viabilityExplain");
+  if(meter) meter.style.width=Math.min(100,v/120*100)+"%";
+  if(result) result.textContent="%"+v;
+  if(explain) explain.textContent = v < 50
+    ? "Varsayımsal canlılık düşük gösteriliyor. Bu durumda göçteki azalma, hücre kaybıyla ilişkili olabilir; tek başına seçici göç etkisi denemez."
+    : v <= 100
+      ? "Varsayımsal canlılık kontrol değerine yakın veya altında. Göç verisiyle birlikte yorumlanmalı; bu sayı gerçek ölçüm değildir."
+      : "Kontrolün üzerinde bir varsayımsal sinyal. Ölçüm yöntemi, deney tekrarı ve kontrol grubu olmadan biyolojik sonuç çıkarılamaz.";
+});
+
+bindRange("emtRange","emtValue",v=>v+" / 100",v=>{
+  const marker=byId("emtMarker"), result=byId("emtResult");
+  if(marker) marker.style.left=v+"%";
+  if(result) result.textContent=v<30?"Epitel benzeri özellikler":v>70?"Mezenkimal benzeri özellikler":"Ara / karma özellikler";
+});
+
+function updateComparison(){
+  const a=Number(byId("conditionA")?.value ?? 40), b=Number(byId("conditionB")?.value ?? 65);
+  for(const [key,value] of [["A",a],["B",b]]){
+    const out=byId("condition"+key+"Value"), bar=byId("condition"+key+"Bar"), result=byId("condition"+key+"Result");
+    if(out) out.textContent=String(value);
+    if(bar) bar.style.width=value+"%";
+    if(result) result.textContent=String(value);
+  }
+  const explain=byId("compareExplain");
+  if(explain) explain.textContent = a===b
+    ? "İki varsayımsal koşul eşit görünüyor. Gerçek deneylerde farkın anlamlı olup olmadığı tekrarlar ve istatistiksel analizle değerlendirilir."
+    : "Modelde koşul "+(a>b?"A":"B")+" daha yüksek bir parametreye sahip. Bu yalnızca sayı karşılaştırmasıdır; bileşik etkinliği veya deneysel sonuç değildir.";
+}
+["conditionA","conditionB"].forEach(id=>byId(id)?.addEventListener("input",updateComparison));
+updateComparison();
