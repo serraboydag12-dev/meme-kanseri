@@ -21,7 +21,7 @@
       <a href="#tani">Tarama ve tanı</a>
       <a href="#tedavi">Tedavi</a>
       <a href="#arastirma">Araştırmalar</a>
-      <a href="#kesif">Sanal laboratuvar</a>
+      <a href="#kesif">Sanal laboratuvar</a><a href="#deneyler">5 eğitim deneyi</a>
       <a href="#atolye">Öğrenme atölyesi</a>
       <a href="#kaynaklar">Kaynaklar</a>
     </nav>
@@ -123,6 +123,63 @@
       </div>
     </section>
 
+
+      <section class="content-section soft-section" id="deneyler">
+        <div class="section-heading">
+          <p class="eyebrow">08 / SANAL LABORATUVAR — 5 EĞİTİM DENEYİ</p>
+          <h2>Bir soruyu değiştir, modelin nasıl yanıt verdiğini gözlemle.</h2>
+          <p>Bu laboratuvarda beş ayrı etkileşimli model bulunur. Kaydırıcılar yalnızca eğitim amaçlı, varsayımsal modelleri değiştirir; gerçek hücre, hasta veya laboratuvar verisi değildir.</p>
+        </div>
+        <div class="lab-grid">
+          <article class="lab-card">
+            <div class="lab-card-head"><span class="lab-index">DENEY 02</span><span class="lab-tag">Çoğalma modeli</span></div>
+            <h3>Hücre çoğalması nasıl değişir?</h3>
+            <p>Başlangıç hücre sayısı ve varsayımsal çoğalma hızını değiştirerek zaman içindeki model eğrisini incele.</p>
+            <label for="growthRate">Modeldeki çoğalma hızı <output id="growthRateValue">1.5</output></label>
+            <input id="growthRate" type="range" min="0.5" max="3" step="0.1" value="1.5">
+            <label for="growthTime">Model süresi <output id="growthTimeValue">6</output></label>
+            <input id="growthTime" type="range" min="1" max="10" step="1" value="6">
+            <div class="lab-result"><span>Başlangıç: 100 birim</span><strong id="growthResult">—</strong></div>
+            <div class="mini-chart" id="growthChart" role="img" aria-label="Varsayımsal hücre çoğalması grafiği"><div class="chart-bars"></div></div>
+            <p class="lab-explain" id="growthExplain" aria-live="polite">Kaydırıcıları değiştirerek modelin eğrisini gözlemle.</p>
+          </article>
+          <article class="lab-card">
+            <div class="lab-card-head"><span class="lab-index">DENEY 03</span><span class="lab-tag">Canlılık modeli</span></div>
+            <h3>Hücre canlılığı nasıl okunur?</h3>
+            <p>Varsayımsal bir ölçümde kontrol grubuna göre canlılık yüzdesinin nasıl yorumlandığını keşfet.</p>
+            <label for="viabilityValue">Örnek canlılık değeri <output id="viabilityValueLabel">85%</output></label>
+            <input id="viabilityValue" type="range" min="10" max="120" step="1" value="85">
+            <div class="meter-track"><div class="meter-fill" id="viabilityMeter"></div></div>
+            <div class="lab-result"><span>Kontrole göre</span><strong id="viabilityResult">%85</strong></div>
+            <p class="lab-explain" id="viabilityExplain" aria-live="polite">Bu değer tek başına hücre göçü, kanser tedavisi veya klinik etki anlamına gelmez.</p>
+          </article>
+          <article class="lab-card">
+            <div class="lab-card-head"><span class="lab-index">DENEY 04</span><span class="lab-tag">EMT kavram modeli</span></div>
+            <h3>Hücre özellikleri bir spektrumda değişebilir mi?</h3>
+            <p>Epitel benzeri ve mezenkimal benzeri özellikleri kavramsal bir spektrum üzerinde karşılaştır.</p>
+            <label for="emtRange">Modeldeki özellik geçişi <output id="emtValue">50 / 100</output></label>
+            <input id="emtRange" type="range" min="0" max="100" value="50">
+            <div class="emt-spectrum"><span>Epitel benzeri</span><div class="emt-track"><div id="emtMarker"></div></div><span>Mezenkimal benzeri</span></div>
+            <div class="lab-result"><span>Gösterim</span><strong id="emtResult">Ara özellikler</strong></div>
+            <p class="lab-explain">EMT tek bir aç/kapa düğmesi değildir. Bu çizim, karmaşık biyolojinin basitleştirilmiş kavramsal anlatımıdır.</p>
+          </article>
+          <article class="lab-card">
+            <div class="lab-card-head"><span class="lab-index">DENEY 05</span><span class="lab-tag">Göç karşılaştırması</span></div>
+            <h3>İki koşulun göç grafiği nasıl karşılaştırılır?</h3>
+            <p>İki varsayımsal koşul için model parametresini değiştir. Sonuç, gerçek bir bileşiğin etkisi hakkında kanıt değildir.</p>
+            <label for="conditionA">Koşul A — model parametresi <output id="conditionAValue">40</output></label>
+            <input id="conditionA" type="range" min="0" max="100" value="40">
+            <label for="conditionB">Koşul B — model parametresi <output id="conditionBValue">65</output></label>
+            <input id="conditionB" type="range" min="0" max="100" value="65">
+            <div class="compare-bars">
+              <div><span>Koşul A</span><div class="compare-track"><i id="conditionABar"></i></div><strong id="conditionAResult">40</strong></div>
+              <div><span>Koşul B</span><div class="compare-track"><i id="conditionBBar"></i></div><strong id="conditionBResult">65</strong></div>
+            </div>
+            <p class="lab-explain" id="compareExplain" aria-live="polite">Bu modeldeki sayılar ölçüm değil, yalnızca karşılaştırma alıştırmasıdır.</p>
+          </article>
+        </div>
+        <div class="lab-principle"><strong>Bilimsel yorumlama kuralı</strong><p>Bir bileşiğin hücre göçünü azalttığı gözlense bile, bunun yalnızca hücreleri öldürmesinden kaynaklanıp kaynaklanmadığı ayrıca değerlendirilmelidir. Bu nedenle göç, çoğalma ve canlılık ölçümleri birlikte ve uygun kontrollerle yorumlanır.</p></div>
+      </section>
     <section class="content-section soft-section" id="dogal-bilesikler">
       <div class="section-heading"><p class="eyebrow">08 / DOĞAL BİLEŞİKLER VE ARAŞTIRMA</p><h2>Laboratuvar bulgusu, klinik kanıtla aynı değildir.</h2><p>Karadut, nar, böğürtlen, zerdeçal gibi kaynaklarda bulunan bileşikler bilimsel araştırmalara konu olabilir. Bulgular dikkatle sınıflandırılmalıdır.</p></div>
       <div class="evidence-levels">
