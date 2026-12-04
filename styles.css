@@ -20,3 +20,42 @@
 .quiz-feedback{padding:13px 15px;background:#fff5f7;border-radius:9px;color:#765363;font-size:.86rem;min-height:48px}
 .learning-note{margin-top:18px;padding:18px 20px;background:#fff;border-left:3px solid var(--rose);border-radius:8px;color:#725d66;font-size:.88rem}
 @media(max-width:800px){.action-grid{grid-template-columns:1fr}.appointment-panel{grid-template-columns:1fr}}
+
+/* 2026 eğitim laboratuvarı geliştirmeleri */
+:root{--rose:#d9789c;--rose-dark:#b94f7b;--rose-pale:#fbe7ef;--cream:#fff8f7}
+.intro-strip,.site-footer{background:#87566c}
+.research-banner{background:linear-gradient(125deg,#f5dce5,#f9e9ec);color:#493943;border:1px solid #f0d5df}
+.research-banner .eyebrow{color:#b94f7b}
+.research-banner p:not(.eyebrow){color:#725d67}
+.research-tags span{border-color:#dfb9c8;color:#85536b}
+.button-light{background:#fff;color:#9e4268}
+.lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.lab-card{background:#fff;border:1px solid #f0d8e1;border-radius:16px;padding:clamp(20px,3vw,30px);box-shadow:0 12px 34px rgba(190,94,130,.07)}
+.lab-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.lab-index{font-size:.65rem;letter-spacing:.13em;color:#b94f7b;font-weight:850}
+.lab-tag{font-size:.68rem;border-radius:30px;padding:5px 10px;background:#fff0f5;color:#9e5571}
+.lab-card h3{font-size:1.2rem;margin:8px 0}
+.lab-card>p{font-size:.86rem;color:var(--muted);min-height:56px}
+.lab-card label{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;font-weight:750;margin:17px 0 4px}
+.lab-card label output{color:#b94f7b;font-variant-numeric:tabular-nums}
+.lab-card input[type=range]{width:100%;accent-color:#c85f89;cursor:pointer}
+.lab-result{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;background:#fff5f8;border-radius:9px;margin:15px 0;font-size:.78rem;color:#765a68}
+.lab-result strong{font-size:1rem;color:#a8426c}
+.mini-chart{height:116px;display:flex;align-items:flex-end;gap:7px;padding:12px 10px 0;border-bottom:1px solid #e9d5dd;background:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#f7e9ee 28px)}
+.chart-bars{height:100%;width:100%;display:flex;align-items:flex-end;justify-content:space-around;gap:5px}
+.chart-bars i{display:block;flex:1;max-width:34px;background:linear-gradient(180deg,#e6a3bc,#c76b91);border-radius:5px 5px 0 0;min-height:3px}
+.lab-explain{min-height:42px;margin:12px 0 0!important;padding:11px 13px;background:#fff8f9;border-left:3px solid #d9789c;border-radius:5px;color:#725d67!important;font-size:.8rem!important}
+.meter-track,.emt-track,.compare-track{height:14px;background:#f5e7ec;border-radius:30px;overflow:hidden;margin:18px 0}
+.meter-fill{height:100%;width:85%;background:linear-gradient(90deg,#e9b3c6,#bd5d85);border-radius:30px;transition:width .2s}
+.emt-spectrum{display:grid;grid-template-columns:1fr 2fr 1fr;gap:9px;align-items:center;font-size:.68rem;color:#806777;text-align:center;margin:24px 0}
+.emt-track{position:relative;margin:0;height:12px}
+.emt-track div{position:absolute;left:50%;top:50%;width:18px;height:18px;border:3px solid white;border-radius:50%;background:#b94f7b;box-shadow:0 0 0 1px #b94f7b;transform:translate(-50%,-50%);transition:left .2s}
+.compare-bars{display:grid;gap:13px;margin:18px 0}
+.compare-bars>div{display:grid;grid-template-columns:75px 1fr 28px;align-items:center;gap:9px;font-size:.75rem;color:#765a68}
+.compare-track{height:12px;margin:0}
+.compare-track i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#e9b3c6,#bd5d85);border-radius:30px;transition:width .2s}
+.compare-bars strong{font-variant-numeric:tabular-nums;color:#a8426c}
+.lab-principle{margin-top:20px;padding:22px 25px;background:#f8e8ee;border:1px solid #f0d5df;border-radius:12px;color:#705763}
+.lab-principle strong{color:#a8426c}
+.lab-principle p{margin:6px 0 0;font-size:.88rem}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.lab-card>p{min-height:0}.emt-spectrum{grid-template-columns:1fr 2fr 1fr}}
