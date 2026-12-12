@@ -188,3 +188,58 @@
 .lab-section .simulation-note{color:#d1e0e1}
 @media(max-width:760px){.compound-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.redesigned-petri{padding:16px}}
 @media(prefers-reduced-motion:reduce){.food-icon,.molecule-icon{animation:none}}
+
+
+/* Mini deneyler: ana laboratuvarla aynı petrol/teal renk ailesi */
+.mini-lab-section{
+ background:linear-gradient(145deg,#101f2b,#162d3a 58%,#1d3944);
+ color:#edf5f6;
+}
+.mini-lab-section .section-heading h2,
+.mini-lab-section .section-heading p{color:#edf5f6}
+.mini-lab-section .section-heading .eyebrow{color:#8ed2c6}
+.mini-lab-section .lab-guide{
+ background:#eaf1f1;border-color:#cbdcdd;color:#203943;
+}
+.mini-lab-section .lab-guide h3{color:#1c615b}
+.mini-lab-section .lab-guide-steps span,
+.mini-lab-section .lab-guide>p{color:#536a72}
+.mini-lab-section .lab-guide-steps b{background:#d6ebe6;color:#167b73}
+.mini-lab-section .lab-card{
+ background:#f4f7f7;border:1px solid #cadbdc;color:#203943;
+ box-shadow:0 12px 30px #07131b30;
+}
+.mini-lab-section .lab-card h3{color:#1e4650}
+.mini-lab-section .lab-card p{color:#536a72}
+.mini-lab-section .lab-index{color:#167b73}
+.mini-lab-section .lab-tag{background:#dcece9;color:#176b64}
+.mini-lab-section .cycle-step,
+.mini-lab-section .evidence-option{
+ border-color:#c6d9d9;background:#eaf1f1;color:#27645f;
+}
+.mini-lab-section .cycle-step.active,
+.mini-lab-section .evidence-option:hover{
+ background:#197e76;color:#fff;border-color:#197e76;
+}
+.mini-lab-section .cycle-visual{
+ background:radial-gradient(circle at center,#b9ddd5 0 20%,#e8f2f0 21% 100%);
+ color:#176b64;
+}
+.mini-lab-section .data-bars>div{color:#536a72}
+.mini-lab-section .data-bars i{background:#dce8e8}
+.mini-lab-section .data-bars i b{background:linear-gradient(90deg,#9ccfc4,#258f83)}
+.mini-lab-section select{background:#fff;color:#203943;border-color:#c6d9d9}
+.mini-lab-section .lab-explain{background:#eaf1f1;border-left:3px solid #258f83;padding:12px;border-radius:8px}
+.mini-lab-section .lab-principle{
+ background:#dcece9;color:#203943;border-color:#8ebdb4;
+}
+.mini-lab-section .lab-principle p{color:#435e63}
+.redesigned-petri .petri-liquid{transition:opacity .5s,filter .5s,background .5s}
+.redesigned-petri .petri-cells{transition:transform .6s,filter .6s}
+.redesigned-petri .petri-dish{
+ transition:box-shadow .5s,border-color .5s;
+}
+.redesigned-petri .petri-dish[data-time-stage="erken"]{border-color:#9fcfc4;box-shadow:inset 0 0 0 3px #fff,0 12px 30px #258f8330}
+.redesigned-petri .petri-dish[data-time-stage="orta"]{border-color:#70b8aa;box-shadow:inset 0 0 0 3px #fff,0 14px 34px #258f8350}
+.redesigned-petri .petri-dish[data-time-stage="ileri"]{border-color:#3f9b8d;box-shadow:inset 0 0 0 3px #fff,0 16px 38px #258f8370}
+@media(max-width:760px){.mini-lab-section{padding-left:18px;padding-right:18px}}
