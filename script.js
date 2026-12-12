@@ -220,3 +220,36 @@ if(addCompoundButton){
     compoundSelect.dispatchEvent(new Event("change"));
   });
 }
+
+/* Petri kabı etkileşimi: görsel değişimler temsili animasyondur. */
+const petriNames={cyanidin:"Siyanidin-3-glukozit (karadut)",ellagic:"Ellajik asit (nar)",curcumin:"Kurkumin (zerdeçal)",quercetin:"Kuersetin",naringenin:"Naringenin"};
+const petriSelect=byId("petriCompound"),petriAdd=byId("addToPetri"),petriTime=byId("petriTime");
+const petriTimeValue=byId("petriTimeValue"),petriDrops=byId("petriDrops"),petriLiquid=byId("petriLiquid");
+const petriAdded=byId("petriAdded"),petriResult=byId("petriResult"),petriCells=byId("petriCells");
+let petriCompoundAdded="";
+function updatePetriTime(){
+  if(!petriTime)return;
+  const t=Number(petriTime.value);
+  if(petriTimeValue)petriTimeValue.textContent=t+" saat";
+  if(petriCells)petriCells.style.transform="scale("+(1+t/240)+")";
+  if(petriLiquid)petriLiquid.style.background=t<8?"radial-gradient(circle,#f5d5e1aa,#fbeaf0aa)":t<16?"radial-gradient(circle,#e8c0d2aa,#f7e5ecaa)":"radial-gradient(circle,#dcb0c6aa,#f2dce6aa)";
+  if(petriResult)petriResult.textContent=!petriCompoundAdded
+    ?"Önce bir bileşik seçip kaba ekle. Görsel gerçek hücre görüntüsü değildir."
+    :"Model zamanı "+t+" saat. "+petriNames[petriCompoundAdded]+" kaba eklenmiş olarak gösteriliyor. Renk ve görünüm değişimleri yalnızca animasyondur; gerçek etki verisi değildir.";
+}
+if(petriAdd&&petriSelect){
+  petriAdd.addEventListener("click",()=>{
+    petriCompoundAdded=petriSelect.value;
+    if(petriAdded)petriAdded.textContent=petriNames[petriCompoundAdded]+" kaba eklendi (şematik gösterim).";
+    if(petriDrops)petriDrops.innerHTML='<span class="petri-drop" style="left:46%;top:25%"></span><span class="petri-drop" style="left:57%;top:48%;animation-delay:.1s"></span><span class="petri-drop" style="left:35%;top:59%;animation-delay:.2s"></span>';
+    if(petriLiquid)petriLiquid.style.opacity=".8";
+    updatePetriTime();
+  });
+}
+petriTime?.addEventListener("input",updatePetriTime);
+byId("resetPetri")?.addEventListener("click",()=>{
+  petriCompoundAdded="";if(petriTime)petriTime.value="0";
+  if(petriDrops)petriDrops.innerHTML="";if(petriLiquid)petriLiquid.style.opacity="0";
+  if(petriAdded)petriAdded.textContent="Henüz kaba bileşik eklenmedi.";
+  updatePetriTime();
+});
