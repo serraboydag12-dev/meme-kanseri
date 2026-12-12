@@ -199,43 +199,38 @@
       </section>
     <section class="content-section soft-section" id="dogal-bilesikler">
       <div class="section-heading"><p class="eyebrow">09 / DOĞAL BİLEŞİKLERİ KEŞFET</p><h2>Bir bileşik seç, hücre göçü modelini incele.</h2><p>Karadut fikrinden yola çıkarak literatürde araştırılmış beş doğal bileşiği bir araya getirdik. Seçim yaptığında aşağıdaki eğitim simülasyonunda temsili bir senaryo göreceksin.</p></div>
-      <div class="compound-lab">
-        <div class="compound-picker">
-          <label for="compoundSelect">İncelemek istediğin bileşik</label>
-          <select id="compoundSelect">
-            <option value="cyanidin" data-index="42">Siyanidin-3-glukozit — karadut / koyu renkli meyveler</option>
-            <option value="ellagic" data-index="55">Ellajik asit — nar ve bazı meyveler</option>
-            <option value="curcumin" data-index="48">Kurkumin — zerdeçal</option>
-            <option value="quercetin" data-index="60">Kuersetin — soğan, elma ve çeşitli bitkiler</option>
-            <option value="naringenin" data-index="52">Naringenin — turunçgiller</option>
+      <div class="petri-lab">
+        <div class="petri-controls">
+          <span class="simulation-label">ETKİLEŞİMLİ PETRİ KABI</span>
+          <h3>Özütü kaba ekle ve zaman içindeki modeli izle</h3>
+          <p>Bir bileşik seç, kaba ekle ve zaman çizelgesini ilerlet.</p>
+          <label for="petriCompound">Eklenecek bileşik</label>
+          <select id="petriCompound">
+            <option value="cyanidin">Siyanidin-3-glukozit — karadut</option>
+            <option value="ellagic">Ellajik asit — nar</option>
+            <option value="curcumin">Kurkumin — zerdeçal</option>
+            <option value="quercetin">Kuersetin — soğan ve elma</option>
+            <option value="naringenin">Naringenin — turunçgiller</option>
           </select>
-          <div class="compound-fact" id="compoundFact" aria-live="polite">
-            <strong>Siyanidin-3-glukozit</strong>
-            <p>Antosiyanin grubunda yer alan bir bitki pigmentidir. Koyu renkli meyvelerde bulunabilir; hücre modellerinde çeşitli biyolojik etkileri araştırılmıştır.</p>
-            <a href="https://pubmed.ncbi.nlm.nih.gov/?term=cyanidin-3-glucoside+breast+cancer+cell+migration" target="_blank" rel="noopener noreferrer">PubMed'de araştırmaları ara ↗</a>
+          <button class="button button-primary" type="button" id="addToPetri">＋ Kaba ekle</button>
+          <div class="petri-added" id="petriAdded" aria-live="polite">Henüz kaba bileşik eklenmedi.</div>
+          <div class="petri-timeline">
+            <label for="petriTime">Model zamanı <output id="petriTimeValue">0 saat</output></label>
+            <input id="petriTime" type="range" min="0" max="24" step="1" value="0">
+            <div class="timeline-labels"><span>Başlangıç</span><span>24 saat</span></div>
           </div>
-          <label for="compoundIndex">Temsili hücre göçü göstergesi <output id="compoundIndexValue">42 / 100</output></label>
-          <input id="compoundIndex" type="range" min="0" max="100" value="42">
-          <p class="field-hint">Bu kaydırıcı, bileşiğin gerçek etkisini ölçmez. Yalnızca modelde farklı senaryoları görselleştirir.</p>
-          <label class="custom-compound-label" for="customCompound">Kendi bileşiğini ekle</label>
-          <div class="custom-compound-row">
-            <input id="customCompound" type="text" maxlength="60" placeholder="Örn. yeni araştırmak istediğin bileşik">
-            <button type="button" id="addCompound">Listeye ekle</button>
-          </div>
-          <p class="field-hint" id="customCompoundNote" aria-live="polite">Eklediğin özel ad bu tarayıcıdaki listeye eklenir; bilimsel olarak doğrulanmış sayılmaz.</p>
+          <button class="text-button" type="button" id="resetPetri">Deneyi sıfırla ↺</button>
         </div>
-        <div class="compound-visual">
-          <span class="simulation-label">TEMSİLİ EĞİTİM MODELİ</span>
-          <h3 id="compoundModelTitle">Siyanidin-3-glukozit senaryosu</h3>
-          <div class="migration-visual" aria-label="Temsili hücre göçü görselleştirmesi">
-            <div class="migration-cells" id="migrationCells"></div>
-            <div class="migration-gap" id="migrationGap"></div>
+        <div class="petri-stage">
+          <div class="petri-label">PETRİ KABI • ŞEMATİK GÖRÜNÜM</div>
+          <div class="petri-dish" id="petriDish" role="img" aria-label="Hücreleri ve eklenen bileşiği gösteren temsili Petri kabı">
+            <div class="petri-cells" id="petriCells"></div><div class="petri-liquid" id="petriLiquid"></div><div class="petri-drops" id="petriDrops"></div>
           </div>
-          <div class="compound-meter"><span>Modeldeki göç göstergesi</span><strong id="compoundModelValue">42 / 100</strong></div>
-          <div class="compound-meter-track"><i id="compoundMeterFill"></i></div>
-          <p id="compoundInterpretation" aria-live="polite">Bu yalnızca temsili bir senaryodur; gerçek makale sonucu veya hücre ölçümü değildir.</p>
+          <div class="petri-legend"><span><i class="legend-cell"></i> Şematik hücreler</span><span><i class="legend-drop"></i> Eklenen özüt simgesi</span></div>
+          <p class="petri-result" id="petriResult" aria-live="polite">Başlangıç: Kaba henüz bileşik eklenmedi. Bu görsel gerçek hücre görüntüsü değildir.</p>
         </div>
       </div>
+      <p class="caution-note"><strong>Modelin sınırı:</strong> Zamanla görülen renk ve animasyon değişimleri yalnızca görselleştirmedir. Bir bileşiğin hücre göçünü azalttığına dair deney verisi değildir.</p>
       <div class="compound-list">
         <article><span>01 / HÜCRE KÜLTÜRÜ</span><h3>Siyanidin-3-glukozit</h3><p>2020 çalışmasında MDA-MB-231 ve MDA-MB-468 hücrelerinde EMT, göç ve invazyon incelendi.</p><a href="https://pubmed.ncbi.nlm.nih.gov/33240028/" target="_blank" rel="noopener noreferrer">Makaleyi incele ↗</a></article>
         <article><span>02 / BİLEŞİK KOMBİNASYONU</span><h3>Ellajik asit</h3><p>2015 çalışması, meme kanseri hücrelerinde ellajik asidi PI3K inhibitörüyle birlikte inceledi; tek başına etki olarak yorumlanmamalı.</p><a href="https://pubmed.ncbi.nlm.nih.gov/25941816/" target="_blank" rel="noopener noreferrer">Makaleyi incele ↗</a></article>
