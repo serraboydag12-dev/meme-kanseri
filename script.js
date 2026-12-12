@@ -254,11 +254,24 @@ function renderPetriDrops(){
 function updatePetriTime(){
  if(!petriTime)return;
  const t=Number(petriTime.value);
+ const progress=t/24;
  if(petriTimeValue)petriTimeValue.textContent=t+" saat";
- if(petriCells)petriCells.style.transform="scale("+(1+t/300)+")";
+ if(petriCells){
+   petriCells.style.transform="scale("+(1+progress*.16)+")";
+   petriCells.style.filter="hue-rotate("+(progress*34)+"deg) saturate("+(1+progress*.55)+")";
+ }
+ if(petriLiquid){
+   petriLiquid.style.opacity=addedPetriCompounds.length?String(.18+progress*.62):"0";
+   petriLiquid.style.filter="hue-rotate("+(progress*95)+"deg)";
+ }
+ const dish=byId("petriDish");
+ if(dish){
+   dish.style.setProperty("--time-progress",String(progress));
+   dish.dataset.timeStage=t<6?"başlangıç":t<12?"erken":t<18?"orta":"ileri";
+ }
  if(petriResult)petriResult.textContent=addedPetriCompounds.length
-  ?"Model zaman çizelgesi: "+t+" saat. "+addedPetriCompounds.length+" bileşik simgesi kapta gösteriliyor. Bu animasyon ölçülmüş hücre göçü veya canlılık verisi değildir."
-  :"Önce bir bileşik seçip kaba ekle. Zaman çizelgesi yalnızca temsili görselleştirmeyi kontrol eder.";
+  ?"Model zaman çizelgesi: "+t+" saat. Renk yoğunluğu ve temsili hücre görünümü aşamalı değişir. Bu görsel değişim ölçülmüş hücre göçü, canlılık verisi veya bileşik etkinliği değildir."
+  :"Önce bir bileşik seçip kaba ekle. Bileşik eklendikten sonra zaman çizelgesi temsili renk ve görünüm değişimini gösterir; gerçek deney verisi değildir.";
 }
 petriAdd?.addEventListener("click",()=>{
  if(!addedPetriCompounds.includes(selectedPetriCompound))addedPetriCompounds.push(selectedPetriCompound);
