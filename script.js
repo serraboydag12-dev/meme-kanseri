@@ -253,3 +253,30 @@ byId("resetPetri")?.addEventListener("click",()=>{
   if(petriAdded)petriAdded.textContent="Henüz kaba bileşik eklenmedi.";
   updatePetriTime();
 });
+
+/* Farklı öğrenme etkinlikleri: evre seçimi, kanıt düzeyi ve grafik okuma. */
+const phaseInfo={
+ g1:["G1","G1: Hücre büyür, normal işlevlerini sürdürür ve DNA eşlenmesine hazırlanır."],
+ s:["S","S: Hücrenin DNA'sı eşlenir."],
+ g2:["G2","G2: Hücre büyümeyi sürdürür ve bölünme öncesi hazırlıklarını tamamlar."],
+ m:["M","M: Mitoz ve sitokinez süreçleriyle hücre bölünmesi gerçekleşir."]
+};
+document.querySelectorAll(".cycle-step").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".cycle-step").forEach(b=>b.classList.toggle("active",b===btn));
+ const info=phaseInfo[btn.dataset.phase];
+ if(byId("cycleVisual"))byId("cycleVisual").innerHTML="<span>"+info[0]+"</span>";
+ if(byId("cycleExplain"))byId("cycleExplain").textContent=info[1];
+}));
+const evidenceInfo={
+ cell:"Hücre kültürü, hücrelerin laboratuvar koşullarındaki yanıtlarını gösterebilir; insanlarda güvenlilik veya tedavi etkisini tek başına kanıtlamaz.",
+ animal:"Hayvan modeli canlı organizmadaki bazı süreçleri incelemeye yardımcı olur; sonuçlar doğrudan insanlara aktarılamaz.",
+ human:"İnsan araştırmaları güvenlilik ve olası etkiyi inceler. Araştırmanın tasarımı, aşaması ve sonuçları birlikte değerlendirilmelidir."
+};
+document.querySelectorAll(".evidence-option").forEach(btn=>btn.addEventListener("click",()=>{
+ if(byId("evidenceExplain"))byId("evidenceExplain").textContent=evidenceInfo[btn.dataset.evidence];
+}));
+byId("graphQuestion")?.addEventListener("change",e=>{
+ if(byId("graphFeedback"))byId("graphFeedback").textContent=e.target.value==="control"
+ ?"Doğru. Örnek grafikte en yüksek değer 80 ile kontrol grubunda. Bu sayılar gerçek deney verisi değildir."
+ :e.target.value?"Tekrar incele: en uzun çubuk 80 değerindeki kontrol grubudur.":"Yanıtını seç.";
+});
