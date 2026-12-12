@@ -243,3 +243,55 @@
 .redesigned-petri .petri-dish[data-time-stage="orta"]{border-color:#70b8aa;box-shadow:inset 0 0 0 3px #fff,0 14px 34px #258f8350}
 .redesigned-petri .petri-dish[data-time-stage="ileri"]{border-color:#3f9b8d;box-shadow:inset 0 0 0 3px #fff,0 16px 38px #258f8370}
 @media(max-width:760px){.mini-lab-section{padding-left:18px;padding-right:18px}}
+
+
+/* === 2026 visual refresh: blush editorial site + clinical interactive lab === */
+:root{--ink:#252a38;--muted:#697181;--rose:#cf668e;--rose-dark:#a94370;--rose-pale:#f9e8ef;--cream:#fff9f6;--paper:#fffdfc;--line:#eadde2;--shadow:0 20px 60px rgba(48,38,48,.09)}
+body{background:var(--paper);color:var(--ink);line-height:1.7}
+.site-header{padding:14px clamp(20px,5vw,76px);min-height:76px;box-shadow:0 5px 24px rgba(66,43,52,.045)}
+.brand{font-size:1.18rem;letter-spacing:-.045em}.brand span{font-size:.59rem;letter-spacing:.16em}
+.main-nav{gap:clamp(8px,1.2vw,19px)}.main-nav a{font-size:.75rem;transition:color .2s ease}
+.main-nav a:hover,.main-nav a:focus-visible{color:var(--rose-dark)}
+.hero{min-height:610px;padding:clamp(70px,8vw,112px) clamp(24px,9vw,132px);background:radial-gradient(ellipse at 82% 45%,rgba(239,185,207,.55),transparent 34%),linear-gradient(125deg,#fff1f3 0%,#fffaf8 52%,#fff 100%);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:5px;background:linear-gradient(90deg,#e9a9c1,#f6dce5,#fff)}
+.hero h1{max-width:800px;font-size:clamp(2.8rem,5.6vw,5.5rem);line-height:1.01;letter-spacing:-.07em}.hero h1 em{color:#bb527f}
+.hero-lead{font-size:1.08rem;line-height:1.8;max-width:610px}.hero-art{min-height:390px}
+.intro-strip{background:#533b4b;padding:25px clamp(24px,9vw,132px)}.intro-strip strong{color:#f0b9ce}
+.content-section{padding:clamp(65px,7.5vw,104px) clamp(24px,9vw,132px)}
+.section-heading{margin-bottom:42px}.section-heading h2,.research-banner h2{letter-spacing:-.06em}
+.section-heading>p:last-child{font-size:.98rem;line-height:1.8}
+.info-card,.check-panel,.callout,.simulation-card,.lab-card,.experiment-card{border-radius:16px;box-shadow:0 9px 30px rgba(55,42,49,.045);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.info-card{padding:30px;min-height:205px;border-color:#eee1e6}.info-card:hover{transform:translateY(-4px);box-shadow:0 17px 38px rgba(55,42,49,.085);border-color:#e5bdcd}
+.card-number{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#f9e7ef;color:#a94370}
+.callout{background:linear-gradient(145deg,#f9e9ef,#fff7f4);border-color:#f0d9e3}
+.research-banner{margin:32px clamp(20px,5vw,76px);padding:clamp(38px,5vw,68px);border-radius:22px;background:linear-gradient(125deg,#75485f,#533c58 68%,#423b58);box-shadow:0 22px 55px rgba(73,49,68,.17)}
+.research-banner .eyebrow{color:#f5c9d9}.research-tags span{border-radius:999px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.24);padding:11px 16px}
+.button{border-radius:999px;padding:13px 22px}.button-primary{background:linear-gradient(135deg,#bd527e,#963d68);box-shadow:0 8px 20px rgba(169,67,112,.2)}
+.button-secondary{background:rgba(255,255,255,.65);border-color:#d9a9bd}
+.simulation-card{border-radius:18px;padding:clamp(22px,3vw,34px)}.assay{border-radius:12px;min-height:230px}
+.simulation-note{border-radius:10px;background:#fbf3f6}.range-control{accent-color:#bd527e}
+.faq-section{background:#fbf4f5}.faq-section details{padding:18px 0}.faq-section summary{font-weight:750}
+.resource-list a{transition:padding .2s ease,color .2s ease}.resource-list a:hover{padding-left:10px;color:var(--rose-dark)}
+.mini-lab-section,.lab-section{background:linear-gradient(145deg,#101d31 0%,#17283c 58%,#1b3546 100%);color:#f1f5f8;position:relative;isolation:isolate}
+.mini-lab-section:before,.lab-section:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.23;pointer-events:none;background-image:radial-gradient(circle at 15% 20%,#7db6c5 0 1px,transparent 1.5px),linear-gradient(120deg,transparent 48%,rgba(135,190,202,.09) 49%,transparent 50%);background-size:34px 34px,100% 100%}
+.mini-lab-section .eyebrow,.lab-section .eyebrow{color:#8bd0d1}
+.mini-lab-section .section-heading h2,.lab-section .section-heading h2{color:#f5f8fb}
+.mini-lab-section .section-heading>p:last-child,.lab-section .section-heading>p:last-child{color:#c0ccd6}
+.mini-lab-section .info-card,.lab-section .info-card,.mini-lab-section .lab-guide,.lab-section .lab-guide,.mini-lab-section .lab-card,.lab-section .lab-card,.mini-lab-section .experiment-card,.lab-section .experiment-card{background:#f8fafb;color:#1d2b3b;border:1px solid #d8e3e8;box-shadow:0 12px 32px rgba(0,0,0,.16)}
+.mini-lab-section .info-card p,.lab-section .info-card p,.mini-lab-section .lab-card p,.lab-section .lab-card p{color:#586777}
+.mini-lab-section .card-number,.lab-section .card-number{background:#e2f1f1;color:#176d78}
+.mini-lab-section button,.lab-section button{border-radius:9px}
+.mini-lab-section input[type=range],.lab-section input[type=range]{accent-color:#168b91}
+.mini-lab-section .text-button,.lab-section .text-button{color:#147780}
+.lab-section .simulation-card,.mini-lab-section .simulation-card{background:#f8fafb;color:#1d2b3b;border-color:#d8e3e8}
+.lab-section .simulation-description,.mini-lab-section .simulation-description{color:#586777}
+.lab-section .simulation-note,.mini-lab-section .simulation-note{background:#eaf2f4;color:#425466}
+.lab-section .simulation-label,.mini-lab-section .simulation-label{color:#147780}
+.lab-section .range-row output,.mini-lab-section .range-row output{color:#147780}
+.lab-section .assay,.mini-lab-section .assay{background:#e9f0f2;border-color:#d1e0e4}
+.lab-section .live-dot,.mini-lab-section .live-dot{color:#287b72}
+.health-action-section{background:linear-gradient(135deg,#fff5f5,#fffdfb)}
+:focus-visible{outline:3px solid #27949a;outline-offset:3px}button,input,select,textarea{font:inherit}
+@media(max-width:1050px){.site-header{align-items:flex-start;flex-wrap:wrap}.main-nav{flex-wrap:wrap;row-gap:8px}.hero{padding-left:7vw;padding-right:7vw}}
+@media(max-width:760px){.site-header{align-items:center}.main-nav{width:100%;display:none;flex-direction:column;align-items:flex-start;padding:12px 0 5px}.main-nav.open{display:flex}.hero{grid-template-columns:1fr;min-height:auto;padding-top:62px;padding-bottom:52px}.hero-art{height:300px;min-height:300px}.intro-strip{grid-template-columns:repeat(2,1fr)}.card-grid.three,.split-layout,.research-banner{grid-template-columns:1fr}.research-banner{margin:18px;padding:30px 24px}.research-tags{justify-content:flex-start}.content-section{padding-top:62px;padding-bottom:62px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
