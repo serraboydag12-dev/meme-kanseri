@@ -152,3 +152,71 @@ function updateComparison(){
 }
 ["conditionA","conditionB"].forEach(id=>byId(id)?.addEventListener("input",updateComparison));
 updateComparison();
+
+
+// Doğal bileşik keşif modeli: değerler yalnızca temsili eğitim senaryolarıdır.
+const compoundSelect = byId("compoundSelect");
+const compoundIndex = byId("compoundIndex");
+const compoundIndexValue = byId("compoundIndexValue");
+const compoundFact = byId("compoundFact");
+const compoundModelTitle = byId("compoundModelTitle");
+const compoundModelValue = byId("compoundModelValue");
+const compoundMeterFill = byId("compoundMeterFill");
+const compoundInterpretation = byId("compoundInterpretation");
+const migrationGap = byId("migrationGap");
+const migrationCells = byId("migrationCells");
+const compoundInfo = {
+  cyanidin: {name:"Siyanidin-3-glukozit",source:"Antosiyanin grubunda yer alan bir bitki pigmentidir. Koyu renkli meyvelerde bulunabilir; hücre modellerinde çeşitli biyolojik etkileri araştırılmıştır.",url:"https://pubmed.ncbi.nlm.nih.gov/?term=cyanidin-3-glucoside+breast+cancer+cell+migration"},
+  ellagic: {name:"Ellajik asit",source:"Nar ve bazı meyvelerde bulunan bir polifenoldür. Farklı hücre modellerinde araştırılmıştır; sonuçlar kullanılan modele göre değişebilir.",url:"https://pubmed.ncbi.nlm.nih.gov/?term=ellagic+acid+breast+cancer+cell+migration"},
+  curcumin: {name:"Kurkumin",source:"Zerdeçalda bulunan sarı renkli polifenolik bileşiktir. Meme kanseri hücre modellerinde çeşitli biyolojik süreçler bakımından incelenmiştir.",url:"https://pubmed.ncbi.nlm.nih.gov/?term=curcumin+breast+cancer+cell+migration"},
+  quercetin: {name:"Kuersetin",source:"Soğan, elma ve farklı bitkilerde bulunan bir flavonoiddir. Hücre kültürü araştırmalarında farklı etkileri incelenmiştir.",url:"https://pubmed.ncbi.nlm.nih.gov/?term=quercetin+breast+cancer+cell+migration"},
+  naringenin: {name:"Naringenin",source:"Turunçgillerde bulunan bir flavonoiddir. Meme kanseri hücre modellerinde araştırma konusu olmuştur.",url:"https://pubmed.ncbi.nlm.nih.gov/?term=naringenin+breast+cancer+cell+migration"}
+};
+function updateCompoundModel(){
+  if(!compoundSelect || !compoundIndex) return;
+  const value=Number(compoundIndex.value);
+  const option=compoundSelect.selectedOptions[0];
+  const name=option.dataset.customName || compoundInfo[compoundSelect.value]?.name || option.textContent;
+  if(compoundIndexValue) compoundIndexValue.textContent=value+" / 100";
+  if(compoundModelTitle) compoundModelTitle.textContent=name+" senaryosu";
+  if(compoundModelValue) compoundModelValue.textContent=value+" / 100";
+  if(compoundMeterFill) compoundMeterFill.style.width=value+"%";
+  if(migrationGap) migrationGap.style.width=(8+value*.28)+"%";
+  if(migrationCells) migrationCells.style.clipPath="inset(0 "+(50-value*.35)+"% 0 0)";
+  if(compoundInterpretation) compoundInterpretation.textContent="Model göstergesi "+value+"/100 olarak ayarlandı. Bu sayı gerçek hücre göçü ölçümü, makale sonucu veya bileşiğin kanıtlanmış etkisi değildir.";
+}
+if(compoundSelect && compoundIndex){
+  compoundSelect.addEventListener("change",()=>{
+    const opt=compoundSelect.selectedOptions[0];
+    compoundIndex.value=opt.dataset.index || 50;
+    const info=compoundInfo[compoundSelect.value];
+    if(compoundFact){
+      if(info) compoundFact.innerHTML="<strong>"+info.name+"</strong><p>"+info.source+"</p><a href='"+info.url+"' target='_blank' rel='noopener noreferrer'>PubMed'de araştırmaları ara ↗</a>";
+      else compoundFact.innerHTML="<strong>"+(opt.dataset.customName || opt.textContent)+"</strong><p>Bu adı sen ekledin. Bu bileşiğin meme kanseri hücre göçü üzerindeki etkisi burada doğrulanmış değildir.</p>";
+    }
+    updateCompoundModel();
+  });
+  compoundIndex.addEventListener("input",updateCompoundModel);
+  updateCompoundModel();
+}
+const addCompoundButton=byId("addCompound");
+if(addCompoundButton){
+  addCompoundButton.addEventListener("click",()=>{
+    const input=byId("customCompound"), note=byId("customCompoundNote");
+    const name=input?.value.trim();
+    if(!name){if(note) note.textContent="Önce eklemek istediğin bileşiğin adını yaz.";return;}
+    const exists=Array.from(compoundSelect.options).some(o=>o.textContent.toLocaleLowerCase("tr-TR")===name.toLocaleLowerCase("tr-TR"));
+    if(exists){if(note) note.textContent="Bu ad listede zaten var.";return;}
+    const option=document.createElement("option");
+    option.value="custom-"+Date.now();
+    option.textContent=name;
+    option.dataset.customName=name;
+    option.dataset.index="50";
+    compoundSelect.add(option);
+    compoundSelect.value=option.value;
+    compoundIndex.value="50";
+    if(input) input.value="";
+    if(note) note.textContent="“"+name+"” listeye eklendi. Bu özel ekleme yalnızca bu sayfa açıkken kalır; bilimsel doğrulama anlamına gelmez.";
+    compoundSelect.dispatchEvent(new Event("change"));
+  });
+}
