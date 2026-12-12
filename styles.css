@@ -295,3 +295,36 @@ body{background:var(--paper);color:var(--ink);line-height:1.7}
 @media(max-width:1050px){.site-header{align-items:flex-start;flex-wrap:wrap}.main-nav{flex-wrap:wrap;row-gap:8px}.hero{padding-left:7vw;padding-right:7vw}}
 @media(max-width:760px){.site-header{align-items:center}.main-nav{width:100%;display:none;flex-direction:column;align-items:flex-start;padding:12px 0 5px}.main-nav.open{display:flex}.hero{grid-template-columns:1fr;min-height:auto;padding-top:62px;padding-bottom:52px}.hero-art{height:300px;min-height:300px}.intro-strip{grid-template-columns:repeat(2,1fr)}.card-grid.three,.split-layout,.research-banner{grid-template-columns:1fr}.research-banner{margin:18px;padding:30px 24px}.research-tags{justify-content:flex-start}.content-section{padding-top:62px;padding-bottom:62px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Lotus + awareness ribbon identity */
+.lotus-mark{width:260px;height:260px;display:grid;place-items:center;animation:flower-arrive 1.1s cubic-bezier(.2,.75,.25,1) both}
+.lotus-bloom{position:absolute;width:218px;height:172px;bottom:58px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 12px 14px rgba(151,76,107,.13))}
+.lotus-petal{position:absolute;bottom:0;left:50%;width:57px;height:112px;transform-origin:50% 100%;border:1px solid #d99aaf;border-radius:95% 95% 22% 22%;background:linear-gradient(160deg,#fffdfd 0%,#f7cbd9 58%,#df9eb5 100%)}
+.lp1{transform:translateX(-50%) rotate(0deg);height:128px}
+.lp2{transform:translateX(-50%) rotate(-25deg);height:116px}
+.lp3{transform:translateX(-50%) rotate(25deg);height:116px}
+.lp4{transform:translateX(-50%) rotate(-49deg);height:96px}
+.lp5{transform:translateX(-50%) rotate(49deg);height:96px}
+.lp6{transform:translateX(-50%) rotate(-70deg);height:78px}
+.lp7{transform:translateX(-50%) rotate(70deg);height:78px}
+.lp8{transform:translateX(-50%) rotate(-90deg);height:64px}
+.lp9{transform:translateX(-50%) rotate(90deg);height:64px}
+.lotus-center{position:absolute;left:50%;bottom:0;width:25px;height:25px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2cf,#d9a45f 70%);box-shadow:0 0 0 5px #fff7e6aa}
+.awareness-ribbon{position:absolute;z-index:4;left:50%;top:128px;width:44px;height:76px;transform:translateX(-50%) rotate(8deg);filter:drop-shadow(0 5px 5px rgba(157,56,99,.18))}
+.awareness-ribbon:before{content:"";position:absolute;left:6px;top:0;width:25px;height:39px;border:9px solid #d96f98;border-bottom-color:transparent;border-radius:18px 18px 5px 5px;transform:rotate(-8deg)}
+.awareness-ribbon span,.awareness-ribbon i{position:absolute;top:29px;width:12px;height:47px;background:linear-gradient(90deg,#c95784,#ec9fba);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.awareness-ribbon span{left:8px;transform:rotate(13deg)}
+.awareness-ribbon i{left:23px;transform:rotate(-13deg)}
+/* Gentle bridge between health information and virtual lab */
+.discovery-bridge{position:relative;overflow:hidden;padding:72px clamp(24px,10vw,150px);display:grid;grid-template-columns:90px minmax(0,1fr) 220px;gap:30px;align-items:center;background:linear-gradient(115deg,#fff0f4,#fffaf8 62%,#f8e8ee);border-top:1px solid #f2dce4;border-bottom:1px solid #f2dce4}
+.discovery-bridge:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #efd2de;border-radius:50%;right:-120px;top:-150px;box-shadow:0 0 0 28px #f7e6ec55,0 0 0 58px #f7e6ec33;pointer-events:none}
+.bridge-symbol{width:78px;height:78px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid #edcfda;color:#c15e86;font-size:2rem;box-shadow:0 10px 30px #b95a7b16}
+.bridge-copy{max-width:780px;position:relative;z-index:1}
+.bridge-copy h2{font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.12;letter-spacing:-.045em;margin:0 0 15px}
+.bridge-copy p:not(.eyebrow){color:#70616a;font-size:.9rem;margin:0 0 12px}
+.bridge-copy .button{margin-top:10px}
+.bridge-steps{position:relative;z-index:1;display:grid;gap:12px}
+.bridge-steps div{display:flex;align-items:center;gap:12px;padding:10px 13px;border:1px solid #efd8e1;background:#ffffffb8;border-radius:10px;font-size:.78rem;color:#725b67}
+.bridge-steps b{color:#c15e86;font-size:.72rem;letter-spacing:.08em}
+@media(max-width:800px){.discovery-bridge{grid-template-columns:58px 1fr;padding-block:55px;gap:18px}.bridge-symbol{width:54px;height:54px;font-size:1.5rem}.bridge-steps{grid-column:2;grid-template-columns:1fr 1fr 1fr;gap:7px}.bridge-steps div{padding:9px 7px;display:grid;gap:3px;font-size:.68rem}}
+@media(max-width:520px){.lotus-mark{transform:scale(.88)}.discovery-bridge{grid-template-columns:1fr}.bridge-symbol{display:none}.bridge-steps{grid-column:1}.bridge-copy h2{font-size:1.8rem}}
