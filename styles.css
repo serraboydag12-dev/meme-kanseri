@@ -59,3 +59,33 @@
 .lab-principle strong{color:#a8426c}
 .lab-principle p{margin:6px 0 0;font-size:.88rem}
 @media(max-width:760px){.lab-grid{grid-template-columns:1fr}.lab-card>p{min-height:0}.emt-spectrum{grid-template-columns:1fr 2fr 1fr}}
+
+
+/* Çiçek temalı ana sayfa karşılama illüstrasyonu */
+.floral-hero{isolation:isolate;overflow:hidden}
+.floral-halo{position:absolute;width:min(82%,390px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff9f8 0 43%,#fbeaf0 44% 65%,#f8e5eb 66% 100%);border:1px solid #f0d7df;box-shadow:0 25px 70px rgba(178,91,124,.10)}
+.hero-flower{position:absolute;width:190px;height:190px;display:grid;place-items:center;animation:flower-arrive 1.1s cubic-bezier(.2,.75,.25,1) both;filter:drop-shadow(0 15px 18px rgba(161,83,111,.14))}
+.hero-flower .petal{position:absolute;width:68px;height:91px;left:61px;top:4px;border-radius:52% 52% 45% 45%;transform-origin:34px 91px;background:linear-gradient(145deg,#fffdfb 4%,#f6cbd8 60%,#e8aabd 100%);border:1px solid rgba(210,145,164,.35)}
+.hero-flower .p1{transform:rotate(0deg)}
+.hero-flower .p2{transform:rotate(45deg)}
+.hero-flower .p3{transform:rotate(90deg)}
+.hero-flower .p4{transform:rotate(135deg)}
+.hero-flower .p5{transform:rotate(180deg)}
+.hero-flower .p6{transform:rotate(225deg)}
+.hero-flower .p7{transform:rotate(270deg)}
+.hero-flower .p8{transform:rotate(315deg)}
+.flower-center{position:relative;z-index:2;width:45px;height:45px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0bd,#e9b86e 65%,#cf9557);border:5px solid #fff6ee;box-shadow:0 3px 12px #b77b6530}
+.flower-sprig{position:absolute;z-index:1;width:95px;height:155px;border-left:2px solid #9bb59a;border-radius:50%;bottom:65px}
+.sprig-left{left:12%;transform:rotate(-27deg)}
+.sprig-right{right:12%;transform:scaleX(-1) rotate(-27deg)}
+.flower-sprig i{position:absolute;width:38px;height:19px;background:linear-gradient(135deg,#dce9d7,#9db99b);border-radius:100% 0 100% 0;border:1px solid #a9c2a5}
+.flower-sprig i:nth-child(1){top:28px;left:-2px;transform:rotate(-25deg)}
+.flower-sprig i:nth-child(2){top:72px;left:4px;transform:rotate(25deg) scaleX(-1)}
+.flower-sprig i:nth-child(3){top:112px;left:-4px;transform:rotate(-18deg)}
+.flower-leaf{position:absolute;width:66px;height:31px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#e3eddd,#9dbb9b);border:1px solid #b3c9ad;z-index:2}
+.leaf-one{bottom:69px;left:26%;transform:rotate(22deg)}
+.leaf-two{bottom:65px;right:24%;transform:scaleX(-1) rotate(22deg)}
+.floral-hero .art-label{bottom:7px;right:50%;transform:translateX(50%);text-align:center;white-space:nowrap;letter-spacing:.18em}
+@keyframes flower-arrive{from{opacity:0;transform:translateY(18px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){.hero-flower{transform:scale(.82)}.flower-sprig{opacity:.8}.floral-hero .art-label{font-size:.56rem}}
+@media(prefers-reduced-motion:reduce){.hero-flower{animation:none}}
