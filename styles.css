@@ -142,3 +142,15 @@
 .petri-legend span{display:flex;align-items:center;gap:6px}.petri-legend i{display:inline-block;width:12px;height:12px;border-radius:50%}.legend-cell{background:#b85f80}.legend-drop{background:#a84e72}
 .petri-result{font-size:.84rem;color:#765d68;background:#fff5f8;border-radius:10px;padding:13px;text-align:left}
 @media(max-width:760px){.petri-lab{grid-template-columns:1fr}.petri-dish{width:min(100%,330px)}}
+
+/* Farklı deney türleri için etkileşimli öğrenme bileşenleri */
+.distinct-labs .lab-card{min-height:300px}
+.cycle-buttons,.evidence-choice{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.cycle-step,.evidence-option{border:1px solid #e8cbd6;background:#fff7fa;color:#89536c;border-radius:9px;padding:10px 14px;font:inherit;font-weight:750;cursor:pointer}
+.cycle-step.active,.evidence-option:hover{background:#b94f7b;color:#fff;border-color:#b94f7b}
+.cycle-visual{height:90px;border-radius:12px;background:radial-gradient(circle at center,#f5d5e1 0 20%,#fff4f7 21% 100%);display:grid;place-items:center;margin:14px 0;color:#a8426c;font-size:1.6rem;font-weight:850}
+.data-bars{display:grid;gap:12px;margin:18px 0}
+.data-bars>div{display:grid;grid-template-columns:76px 1fr 28px;align-items:center;gap:8px;font-size:.78rem;color:#765d68}
+.data-bars i{height:13px;background:#f5e7ec;border-radius:20px;overflow:hidden}
+.data-bars i b{display:block;height:100%;background:linear-gradient(90deg,#e9b3c6,#bd5d85);border-radius:20px}
+.distinct-labs select{width:100%;padding:11px;border:1px solid #e8cbd6;border-radius:9px;background:#fffafb;color:#493943;font:inherit}
