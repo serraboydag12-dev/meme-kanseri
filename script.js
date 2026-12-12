@@ -339,3 +339,14 @@ document.querySelectorAll("[data-inference]").forEach(btn=>btn.addEventListener(
  ? "Doğru. Hücre kültürü bulguları başlangıç düzeyinde bilgi sağlar; insanlarda güvenlilik veya tedavi etkisini tek başına göstermez."
  : "Bu çıkarım fazla güçlü olur. Hücre kültürü sonucu doğrudan insanlara genellenemez.";
 }));
+
+document.querySelectorAll("[data-control-answer]").forEach(btn=>btn.addEventListener("click",()=>{
+ if(byId("controlAnswerExplain"))byId("controlAnswerExplain").textContent=btn.dataset.controlAnswer==="control"
+ ? "Doğru. Kontrol grubu, diğer koşullarla karşılaştırma yapabilmek için temel referansı sağlar."
+ : "Tek başına uygulama grubu karşılaştırma için yeterli değildir; temel koşulu gösteren bir kontrol grubu gerekir.";
+}));
+document.querySelectorAll("[data-repeat-answer]").forEach(btn=>btn.addEventListener("click",()=>{
+ if(byId("repeatAnswerExplain"))byId("repeatAnswerExplain").textContent=btn.dataset.repeatAnswer==="no"
+ ? "Doğru. Tekrarlar, ölçümlerin ne kadar değiştiğini görmeye ve sonucun güvenilirliğini değerlendirmeye yardımcı olur."
+ : "Tek bir ölçüm belirsizliği göstermez. Tekrarlar ve ölçümlerdeki değişkenlik değerlendirilmelidir.";
+}));
