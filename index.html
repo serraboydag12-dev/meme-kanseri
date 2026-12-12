@@ -21,7 +21,7 @@
       <a href="#tani">Tarama ve tanı</a>
       <a href="#tedavi">Tedavi</a>
       <a href="#arastirma">Araştırmalar</a>
-      <a href="#kesif">Sanal laboratuvar</a><a href="#deneyler">5 eğitim deneyi</a>
+      <a href="#kesif">Sanal laboratuvar</a><a href="#deneyler">Eğitim deneyleri</a><a href="#dogal-bilesikler">Doğal bileşik laboratuvarı</a>
       <a href="#atolye">Öğrenme atölyesi</a>
       <a href="#kaynaklar">Kaynaklar</a>
     </nav>
@@ -138,6 +138,15 @@
           <h2>Bir soruyu değiştir, modelin nasıl yanıt verdiğini gözlemle.</h2>
           <p>Bu laboratuvarda beş ayrı etkileşimli model bulunur. Kaydırıcılar yalnızca eğitim amaçlı, varsayımsal modelleri değiştirir; gerçek hücre, hasta veya laboratuvar verisi değildir.</p>
         </div>
+        <div class="lab-guide">
+          <h3>Bu laboratuvarı nasıl kullanacaksın?</h3>
+          <div class="lab-guide-steps">
+            <div><b>1</b><strong>Önce soruyu oku</strong><span>Her kartın hangi bilimsel kavramı anlattığını öğren.</span></div>
+            <div><b>2</b><strong>Kaydırıcıyı değiştir</strong><span>Bir seferde tek değişkeni değiştir ve grafiği izle.</span></div>
+            <div><b>3</b><strong>Açıklamayı yorumla</strong><span>Sonucun ne anlattığını ve modelin sınırını oku.</span></div>
+          </div>
+          <p><strong>Küçük sözlük:</strong> <em>Kontrol grubu</em>, karşılaştırma için kullanılan temel gruptur. <em>Canlılık</em>, hücrelerin canlı kalma durumunu anlatır. <em>Göç</em>, hücrelerin yer değiştirmesidir.</p>
+        </div>
         <div class="lab-grid">
           <article class="lab-card">
             <div class="lab-card-head"><span class="lab-index">DENEY 02</span><span class="lab-tag">Çoğalma modeli</span></div>
@@ -186,10 +195,55 @@
             <p class="lab-explain" id="compareExplain" aria-live="polite">Bu modeldeki sayılar ölçüm değil, yalnızca karşılaştırma alıştırmasıdır.</p>
           </article>
         </div>
-        <div class="lab-principle"><strong>Bilimsel yorumlama kuralı</strong><p>Bir bileşiğin hücre göçünü azalttığı gözlense bile, bunun yalnızca hücreleri öldürmesinden kaynaklanıp kaynaklanmadığı ayrıca değerlendirilmelidir. Bu nedenle göç, çoğalma ve canlılık ölçümleri birlikte ve uygun kontrollerle yorumlanır.</p></div>
+        <div class="lab-principle"><strong>Bu deneylerden ne öğrenmelisin?</strong><p>Bir koşulda hücrelerin daha az hareket etmesi, tek başına o koşulun göçü özel olarak engellediğini göstermez. Hücre sayısı veya canlılığı da değişmiş olabilir. Bilim insanları bu nedenle farklı ölçümleri ve kontrol gruplarını birlikte değerlendirir.</p></div>
       </section>
     <section class="content-section soft-section" id="dogal-bilesikler">
-      <div class="section-heading"><p class="eyebrow">08 / DOĞAL BİLEŞİKLER VE ARAŞTIRMA</p><h2>Laboratuvar bulgusu, klinik kanıtla aynı değildir.</h2><p>Karadut, nar, böğürtlen, zerdeçal gibi kaynaklarda bulunan bileşikler bilimsel araştırmalara konu olabilir. Bulgular dikkatle sınıflandırılmalıdır.</p></div>
+      <div class="section-heading"><p class="eyebrow">09 / DOĞAL BİLEŞİKLERİ KEŞFET</p><h2>Bir bileşik seç, hücre göçü modelini incele.</h2><p>Karadut fikrinden yola çıkarak literatürde araştırılmış beş doğal bileşiği bir araya getirdik. Seçim yaptığında aşağıdaki eğitim simülasyonunda temsili bir senaryo göreceksin.</p></div>
+      <div class="compound-lab">
+        <div class="compound-picker">
+          <label for="compoundSelect">İncelemek istediğin bileşik</label>
+          <select id="compoundSelect">
+            <option value="cyanidin" data-index="42">Siyanidin-3-glukozit — karadut / koyu renkli meyveler</option>
+            <option value="ellagic" data-index="55">Ellajik asit — nar ve bazı meyveler</option>
+            <option value="curcumin" data-index="48">Kurkumin — zerdeçal</option>
+            <option value="quercetin" data-index="60">Kuersetin — soğan, elma ve çeşitli bitkiler</option>
+            <option value="naringenin" data-index="52">Naringenin — turunçgiller</option>
+          </select>
+          <div class="compound-fact" id="compoundFact" aria-live="polite">
+            <strong>Siyanidin-3-glukozit</strong>
+            <p>Antosiyanin grubunda yer alan bir bitki pigmentidir. Koyu renkli meyvelerde bulunabilir; hücre modellerinde çeşitli biyolojik etkileri araştırılmıştır.</p>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/?term=cyanidin-3-glucoside+breast+cancer+cell+migration" target="_blank" rel="noopener noreferrer">PubMed'de araştırmaları ara ↗</a>
+          </div>
+          <label for="compoundIndex">Temsili hücre göçü göstergesi <output id="compoundIndexValue">42 / 100</output></label>
+          <input id="compoundIndex" type="range" min="0" max="100" value="42">
+          <p class="field-hint">Bu kaydırıcı, bileşiğin gerçek etkisini ölçmez. Yalnızca modelde farklı senaryoları görselleştirir.</p>
+          <label class="custom-compound-label" for="customCompound">Kendi bileşiğini ekle</label>
+          <div class="custom-compound-row">
+            <input id="customCompound" type="text" maxlength="60" placeholder="Örn. yeni araştırmak istediğin bileşik">
+            <button type="button" id="addCompound">Listeye ekle</button>
+          </div>
+          <p class="field-hint" id="customCompoundNote" aria-live="polite">Eklediğin özel ad bu tarayıcıdaki listeye eklenir; bilimsel olarak doğrulanmış sayılmaz.</p>
+        </div>
+        <div class="compound-visual">
+          <span class="simulation-label">TEMSİLİ EĞİTİM MODELİ</span>
+          <h3 id="compoundModelTitle">Siyanidin-3-glukozit senaryosu</h3>
+          <div class="migration-visual" aria-label="Temsili hücre göçü görselleştirmesi">
+            <div class="migration-cells" id="migrationCells"></div>
+            <div class="migration-gap" id="migrationGap"></div>
+          </div>
+          <div class="compound-meter"><span>Modeldeki göç göstergesi</span><strong id="compoundModelValue">42 / 100</strong></div>
+          <div class="compound-meter-track"><i id="compoundMeterFill"></i></div>
+          <p id="compoundInterpretation" aria-live="polite">Bu yalnızca temsili bir senaryodur; gerçek makale sonucu veya hücre ölçümü değildir.</p>
+        </div>
+      </div>
+      <div class="compound-list">
+        <article><span>01</span><h3>Siyanidin-3-glukozit</h3><p>Antosiyanin. Karadut ve bazı koyu renkli meyvelerle ilişkilidir.</p></article>
+        <article><span>02</span><h3>Ellajik asit</h3><p>Polifenol. Nar ve bazı meyvelerde bulunur.</p></article>
+        <article><span>03</span><h3>Kurkumin</h3><p>Polifenolik bileşik. Zerdeçalın sarı pigmentidir.</p></article>
+        <article><span>04</span><h3>Kuersetin</h3><p>Flavonoid. Soğan, elma ve farklı bitkisel kaynaklarda bulunur.</p></article>
+        <article><span>05</span><h3>Naringenin</h3><p>Flavanon. Turunçgillerde bulunan flavonoidlerden biridir.</p></article>
+      </div>
+      <p class="caution-note"><strong>Bilimsel dürüstlük notu:</strong> Bu beş bileşik araştırma literatüründe incelenen adaylardır; meme kanseri için onaylanmış tedavi veya kanıtlanmış önleme yöntemi değildir. Yukarıdaki model değerleri gerçek çalışmalardan alınmamıştır ve bileşiklerin etkisini temsil ettiği iddia edilmez. Her bir bileşiğin gerçek bulguları makale, hücre modeli, yöntem ve sınırlılıklarıyla ayrıca doğrulanmalıdır.</p>
       <div class="evidence-levels">
         <div><span class="level">01</span><h3>Hücre kültürü</h3><p>Bir bileşiğin laboratuvar ortamında hücreler üzerindeki etkileri incelenir. İnsanlarda aynı etkinin oluşacağını göstermez.</p></div>
         <div><span class="level">02</span><h3>Hayvan çalışmaları</h3><p>Canlı organizmadaki etkiler araştırılır; sonuçlar doğrudan insanlara genellenemez.</p></div>
