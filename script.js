@@ -309,3 +309,33 @@ byId("graphQuestion")?.addEventListener("change",e=>{
  ?"Doğru. Örnek grafikte en yüksek değer 80 ile kontrol grubunda. Bu sayılar gerçek deney verisi değildir."
  :e.target.value?"Tekrar incele: en uzun çubuk 80 değerindeki kontrol grubudur.":"Yanıtını seç.";
 });
+
+/* Yeni mini laboratuvar etkinlikleri: birbirinden farklı etkileşim türleri. */
+const partInfo={
+ nucleus:["Çekirdek","Hücrenin DNA'sının büyük bölümü çekirdekte bulunur; gen etkinliğinin düzenlenmesinde önemli rol oynar."],
+ membrane:["Hücre zarı","Hücreyi çevreler ve madde alışverişini seçici biçimde düzenler."],
+ mitochondria:["Mitokondri","Hücrenin enerji dönüşümünde görev alan yapılardan biridir."]
+};
+document.querySelectorAll("[data-part]").forEach(btn=>btn.addEventListener("click",()=>{
+ const item=partInfo[btn.dataset.part];
+ document.querySelectorAll("[data-part]").forEach(b=>b.classList.toggle("active",b===btn));
+ if(byId("cellPartVisual"))byId("cellPartVisual").innerHTML="<span>"+item[0]+"</span>";
+ if(byId("cellPartExplain"))byId("cellPartExplain").textContent=item[1];
+}));
+document.querySelectorAll("[data-design]").forEach(btn=>btn.addEventListener("click",()=>{
+ const good=btn.dataset.design==="two";
+ if(byId("designExplain"))byId("designExplain").textContent=good
+ ? "Doğru. Tek değişkeni değiştirip diğer koşulları sabit tutmak, gözlenen farkı yorumlamayı kolaylaştırır."
+ : "Bu yaklaşımda farkın hangi değişkenden kaynaklandığını anlamak zorlaşır. Tek değişkeni değiştirmek daha adil bir karşılaştırma sağlar.";
+}));
+document.querySelectorAll("[data-direction]").forEach(btn=>btn.addEventListener("click",()=>{
+ const positions={left:"12%",center:"50%",right:"88%"};
+ const labels={left:"sol",center:"merkez",right:"sağ"};
+ if(byId("directionCell"))byId("directionCell").style.left=positions[btn.dataset.direction];
+ if(byId("directionExplain"))byId("directionExplain").textContent="Şematik hücre göstergesi "+labels[btn.dataset.direction]+" konumuna taşındı. Bu animasyon gerçek hücre göçü ölçümü değildir.";
+}));
+document.querySelectorAll("[data-inference]").forEach(btn=>btn.addEventListener("click",()=>{
+ if(byId("inferenceExplain"))byId("inferenceExplain").textContent=btn.dataset.inference==="no"
+ ? "Doğru. Hücre kültürü bulguları başlangıç düzeyinde bilgi sağlar; insanlarda güvenlilik veya tedavi etkisini tek başına göstermez."
+ : "Bu çıkarım fazla güçlü olur. Hücre kültürü sonucu doğrudan insanlara genellenemez.";
+}));
