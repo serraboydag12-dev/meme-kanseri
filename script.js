@@ -221,38 +221,54 @@ if(addCompoundButton){
   });
 }
 
-/* Petri kabı etkileşimi: görsel değişimler temsili animasyondur. */
-const petriNames={cyanidin:"Siyanidin-3-glukozit (karadut)",ellagic:"Ellajik asit (nar)",curcumin:"Kurkumin (zerdeçal)",quercetin:"Kuersetin",naringenin:"Naringenin"};
-const petriSelect=byId("petriCompound"),petriAdd=byId("addToPetri"),petriTime=byId("petriTime");
-const petriTimeValue=byId("petriTimeValue"),petriDrops=byId("petriDrops"),petriLiquid=byId("petriLiquid");
-const petriAdded=byId("petriAdded"),petriResult=byId("petriResult"),petriCells=byId("petriCells");
-let petriCompoundAdded="";
+/* Görsel doğal bileşik seçimi ve temsili Petri kabı modeli. */
+const petriInfo={
+ cyanidin:{name:"Siyanidin-3-glukozit",food:"Karadut",desc:"2020 tarihli hücre kültürü araştırması, MDA-MB-231 ve MDA-MB-468 hücrelerinde EMT, göç ve invazyon süreçlerini inceledi.",url:"https://pubmed.ncbi.nlm.nih.gov/33240028/"},
+ ellagic:{name:"Ellajik asit",food:"Nar",desc:"2015 tarihli çalışma ellajik asidi PI3K inhibitörüyle birlikte değerlendirdi. Bulgular yalnızca ellajik asidin tek başına etkisi olarak yorumlanamaz.",url:"https://pubmed.ncbi.nlm.nih.gov/25941816/"},
+ curcumin:{name:"Kurkumin",food:"Zerdeçal",desc:"2014 tarihli araştırma meme kanseri kök hücre modelinde göç ve hücre yapışması gibi süreçleri inceledi.",url:"https://pubmed.ncbi.nlm.nih.gov/25315241/"},
+ quercetin:{name:"Kuersetin",food:"Soğan / elma",desc:"2021 tarihli araştırma üçlü negatif meme kanseri hücrelerinde hücre yapışması ve göçüyle ilişkili mekanizmaları inceledi.",url:"https://pubmed.ncbi.nlm.nih.gov/34278888/"},
+ naringenin:{name:"Naringenin",food:"Turunçgil",desc:"2015 tarihli hücre çalışmasında MDA-MB-231 hücrelerinde göç ve invazyon süreçleri incelendi.",url:"https://pubmed.ncbi.nlm.nih.gov/26226761/"}
+};
+const petriTiles=document.querySelectorAll(".compound-tile");
+const petriAdd=byId("addToPetri"),petriTime=byId("petriTime");
+const petriTimeValue=byId("petriTimeValue"),petriDrops=byId("petriDrops");
+const petriLiquid=byId("petriLiquid"),petriAdded=byId("petriAdded");
+const petriResult=byId("petriResult"),petriCells=byId("petriCells");
+const selectedCompound=byId("selectedCompound"),petriEvidence=byId("petriEvidence");
+let selectedPetriCompound="curcumin";
+let addedPetriCompounds=[];
+function selectPetriCompound(key){
+ const info=petriInfo[key];if(!info)return;
+ selectedPetriCompound=key;
+ petriTiles.forEach(tile=>{const active=tile.dataset.compound===key;tile.classList.toggle("active",active);tile.setAttribute("aria-pressed",String(active));});
+ if(selectedCompound)selectedCompound.innerHTML="<strong>"+info.name+"</strong><span>"+info.food+" kaynağıyla ilişkilendirilen bileşik.</span>";
+ if(petriEvidence)petriEvidence.innerHTML="<strong>Makale notu • "+info.name+"</strong><p>"+info.desc+" Bu, insanlarda tedavi etkisi göstermez.</p><a href='"+info.url+"' target='_blank' rel='noopener noreferrer'>İlgili PubMed kaydını incele ↗</a>";
+}
+petriTiles.forEach(tile=>tile.addEventListener("click",()=>selectPetriCompound(tile.dataset.compound)));
+function renderPetriDrops(){
+ if(!petriDrops)return;
+ petriDrops.innerHTML=addedPetriCompounds.map((key,index)=>"<span class='petri-drop' title='"+petriInfo[key].name+"' style='left:"+(25+(index%3)*22)+"%;top:"+(25+Math.floor(index/3)*22)+"%;background:"+["#d49a43","#bd5c68","#4d789c","#6b9a77","#cf874c"][index%5]+"'></span>").join("");
+ if(petriAdded)petriAdded.textContent=addedPetriCompounds.length?addedPetriCompounds.map(k=>petriInfo[k].name).join(" • ")+" kaba eklendi (şematik gösterim).":"Henüz kaba bileşik eklenmedi.";
+ if(petriLiquid)petriLiquid.style.opacity=addedPetriCompounds.length?".8":"0";
+}
 function updatePetriTime(){
-  if(!petriTime)return;
-  const t=Number(petriTime.value);
-  if(petriTimeValue)petriTimeValue.textContent=t+" saat";
-  if(petriCells)petriCells.style.transform="scale("+(1+t/240)+")";
-  if(petriLiquid)petriLiquid.style.background=t<8?"radial-gradient(circle,#f5d5e1aa,#fbeaf0aa)":t<16?"radial-gradient(circle,#e8c0d2aa,#f7e5ecaa)":"radial-gradient(circle,#dcb0c6aa,#f2dce6aa)";
-  if(petriResult)petriResult.textContent=!petriCompoundAdded
-    ?"Önce bir bileşik seçip kaba ekle. Görsel gerçek hücre görüntüsü değildir."
-    :"Model zamanı "+t+" saat. "+petriNames[petriCompoundAdded]+" kaba eklenmiş olarak gösteriliyor. Renk ve görünüm değişimleri yalnızca animasyondur; gerçek etki verisi değildir.";
+ if(!petriTime)return;
+ const t=Number(petriTime.value);
+ if(petriTimeValue)petriTimeValue.textContent=t+" saat";
+ if(petriCells)petriCells.style.transform="scale("+(1+t/300)+")";
+ if(petriResult)petriResult.textContent=addedPetriCompounds.length
+  ?"Model zaman çizelgesi: "+t+" saat. "+addedPetriCompounds.length+" bileşik simgesi kapta gösteriliyor. Bu animasyon ölçülmüş hücre göçü veya canlılık verisi değildir."
+  :"Önce bir bileşik seçip kaba ekle. Zaman çizelgesi yalnızca temsili görselleştirmeyi kontrol eder.";
 }
-if(petriAdd&&petriSelect){
-  petriAdd.addEventListener("click",()=>{
-    petriCompoundAdded=petriSelect.value;
-    if(petriAdded)petriAdded.textContent=petriNames[petriCompoundAdded]+" kaba eklendi (şematik gösterim).";
-    if(petriDrops)petriDrops.innerHTML='<span class="petri-drop" style="left:46%;top:25%"></span><span class="petri-drop" style="left:57%;top:48%;animation-delay:.1s"></span><span class="petri-drop" style="left:35%;top:59%;animation-delay:.2s"></span>';
-    if(petriLiquid)petriLiquid.style.opacity=".8";
-    updatePetriTime();
-  });
-}
+petriAdd?.addEventListener("click",()=>{
+ if(!addedPetriCompounds.includes(selectedPetriCompound))addedPetriCompounds.push(selectedPetriCompound);
+ renderPetriDrops();updatePetriTime();
+});
 petriTime?.addEventListener("input",updatePetriTime);
 byId("resetPetri")?.addEventListener("click",()=>{
-  petriCompoundAdded="";if(petriTime)petriTime.value="0";
-  if(petriDrops)petriDrops.innerHTML="";if(petriLiquid)petriLiquid.style.opacity="0";
-  if(petriAdded)petriAdded.textContent="Henüz kaba bileşik eklenmedi.";
-  updatePetriTime();
+ addedPetriCompounds=[];if(petriTime)petriTime.value="0";renderPetriDrops();updatePetriTime();
 });
+selectPetriCompound(selectedPetriCompound);renderPetriDrops();updatePetriTime();
 
 /* Farklı öğrenme etkinlikleri: evre seçimi, kanıt düzeyi ve grafik okuma. */
 const phaseInfo={
