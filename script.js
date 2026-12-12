@@ -166,11 +166,11 @@ const compoundInterpretation = byId("compoundInterpretation");
 const migrationGap = byId("migrationGap");
 const migrationCells = byId("migrationCells");
 const compoundInfo = {
-  cyanidin: {name:"Siyanidin-3-glukozit",source:"Antosiyanin grubunda yer alan bir bitki pigmentidir. Koyu renkli meyvelerde bulunabilir; hücre modellerinde çeşitli biyolojik etkileri araştırılmıştır.",url:"https://pubmed.ncbi.nlm.nih.gov/?term=cyanidin-3-glucoside+breast+cancer+cell+migration"},
-  ellagic: {name:"Ellajik asit",source:"Nar ve bazı meyvelerde bulunan bir polifenoldür. Farklı hücre modellerinde araştırılmıştır; sonuçlar kullanılan modele göre değişebilir.",url:"https://pubmed.ncbi.nlm.nih.gov/?term=ellagic+acid+breast+cancer+cell+migration"},
-  curcumin: {name:"Kurkumin",source:"Zerdeçalda bulunan sarı renkli polifenolik bileşiktir. Meme kanseri hücre modellerinde çeşitli biyolojik süreçler bakımından incelenmiştir.",url:"https://pubmed.ncbi.nlm.nih.gov/?term=curcumin+breast+cancer+cell+migration"},
-  quercetin: {name:"Kuersetin",source:"Soğan, elma ve farklı bitkilerde bulunan bir flavonoiddir. Hücre kültürü araştırmalarında farklı etkileri incelenmiştir.",url:"https://pubmed.ncbi.nlm.nih.gov/?term=quercetin+breast+cancer+cell+migration"},
-  naringenin: {name:"Naringenin",source:"Turunçgillerde bulunan bir flavonoiddir. Meme kanseri hücre modellerinde araştırma konusu olmuştur.",url:"https://pubmed.ncbi.nlm.nih.gov/?term=naringenin+breast+cancer+cell+migration"}
+  cyanidin: {name:"Siyanidin-3-glukozit",source:"Antosiyanin grubunda yer alan bir bitki pigmentidir. 2020 tarihli bir hücre kültürü çalışması, MDA-MB-231 ve MDA-MB-468 hücrelerinde EMT, göç ve invazyonu inceledi. Bu, insanlarda tedavi etkisi göstermez.",url:"https://pubmed.ncbi.nlm.nih.gov/33240028/"},
+  ellagic: {name:"Ellajik asit",source:"Nar ve bazı meyvelerde bulunan bir polifenoldür. 2015 çalışması, meme kanseri hücrelerinde ellajik asidi PI3K inhibitörüyle birlikte inceledi; sonuç tek başına ellajik asidin etkisi olarak sunulmamalıdır.",url:"https://pubmed.ncbi.nlm.nih.gov/25941816/"},
+  curcumin: {name:"Kurkumin",source:"Zerdeçalda bulunan sarı renkli polifenolik bileşiktir. 2014 araştırması meme kanseri kök hücre modelinde göç ve hücre yapışması gibi süreçleri inceledi.",url:"https://pubmed.ncbi.nlm.nih.gov/25315241/"},
+  quercetin: {name:"Kuersetin",source:"Soğan, elma ve farklı bitkilerde bulunan bir flavonoiddir. 2021 araştırması üçlü negatif meme kanseri hücrelerinde hücre yapışması ve göçüyle ilişkili mekanizmaları inceledi.",url:"https://pubmed.ncbi.nlm.nih.gov/34278888/"},
+  naringenin: {name:"Naringenin",source:"Turunçgillerde bulunan bir flavonoiddir. 2015 çalışmasında MDA-MB-231 hücrelerinde göç ve invazyon deneyleri incelendi.",url:"https://pubmed.ncbi.nlm.nih.gov/26226761/"}
 };
 function updateCompoundModel(){
   if(!compoundSelect || !compoundIndex) return;
