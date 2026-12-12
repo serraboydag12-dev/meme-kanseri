@@ -399,3 +399,11 @@ body{background:var(--paper);color:var(--ink);line-height:1.7}
 .direction-track{height:38px;border-radius:999px;background:linear-gradient(90deg,#dcebe9,#f3e7ed,#dcebe9);position:relative;margin:18px 0}
 .direction-track span{position:absolute;left:50%;top:50%;width:25px;height:25px;border-radius:50%;background:#bd6688;border:4px solid #fff;transform:translate(-50%,-50%);transition:left .35s ease;box-shadow:0 2px 8px #20304030}
 @media(max-width:760px){.extra-labs{grid-template-columns:1fr}}
+
+
+/* Lotus + clearly visible awareness ribbon brand mark */
+.brand{display:flex;align-items:center;gap:11px;white-space:nowrap}
+.brand-logo{width:58px;height:54px;object-fit:contain;flex:0 0 auto}
+.brand-copy{display:block;line-height:1.25}
+.brand-copy>span{display:block;margin-top:5px}
+@media(max-width:520px){.brand-logo{width:48px;height:46px}.brand{gap:8px}.brand-copy{font-size:1rem}.brand-copy>span{font-size:.52rem;letter-spacing:.08em}}
