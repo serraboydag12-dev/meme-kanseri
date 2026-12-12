@@ -129,31 +129,14 @@
       </div>
     </section>
 
-    <section class="content-section" id="kesif">
-      <div class="section-heading"><p class="eyebrow">07 / ETKİLEŞİMLİ KEŞİF</p><h2>Hücre göçünü görsel olarak keşfet.</h2><p>Aşağıdaki alan, Scratch Assay (yara kapanma) deneyinin mantığını anlatan basitleştirilmiş bir eğitim simülasyonudur. Gerçek deney verisi değildir.</p></div>
-      <div class="simulation-card">
-        <div class="simulation-top"><div><span class="simulation-label">EĞİTİM AMAÇLI SİMÜLASYON</span><h3>Hücreler aradaki boşluğu nasıl kapatır?</h3></div><span class="live-dot">Canlı görselleştirme</span></div>
-        <p class="simulation-description">Modelde hücreler boşluğun iki kenarından merkeze doğru hareket eder. Kaydırıcıyı değiştirerek simüle edilen ilerlemeyi gözlemle.</p>
-        <div class="assay" id="assay" role="img" aria-label="İki hücre tabakası arasında kalan boşluğun simülasyonu"><div class="cell-field left-field"></div><div class="gap-zone"></div><div class="cell-field right-field"></div><div class="assay-center-line"></div></div>
-        <div class="range-row"><label for="progressRange">Simüle edilen zaman / ilerleme</label><output id="progressValue" for="progressRange">0%</output></div>
-        <input id="progressRange" class="range-control" type="range" min="0" max="100" value="0">
-        <div class="simulation-bottom"><span>Başlangıç</span><span>Boşluk kapanması artıyor →</span><span>İlerleme</span></div>
-        <p class="simulation-note" id="simulationNote" aria-live="polite">Başlangıç: Hücre tabakaları arasında belirgin bir boşluk bulunuyor.</p>
-        <button class="text-button" id="resetSimulation" type="button">Simülasyonu sıfırla ↺</button>
-      </div>
-      <div class="card-grid three research-cards">
-        <article class="info-card"><span class="card-number">A</span><h3>Hücre göçü</h3><p>Hücrelerin çevreleri içinde yer değiştirmesini ifade eder. Scratch Assay bu süreci incelemek için kullanılan modellerden biridir.</p></article>
-        <article class="info-card"><span class="card-number">B</span><h3>EMT</h3><p>Epitel hücre özelliklerinin değiştiği biyolojik süreçleri kapsar. Kanser biyolojisinde hücre hareketliliği ve yayılım ile ilişkisi araştırılır.</p></article>
-        <article class="info-card"><span class="card-number">C</span><h3>Hücre canlılığı</h3><p>Bir deney koşulunda canlı hücrelerin durumunu değerlendirmeye yönelik ölçümlerdir. Tek başına göç veya tedavi etkinliği anlamına gelmez.</p></article>
-      </div>
-    </section>
+
 
 
       <section class="content-section mini-lab-section" id="deneyler">
         <div class="section-heading">
-          <p class="eyebrow">08 / SANAL LABORATUVAR — 5 EĞİTİM DENEYİ</p>
+          <p class="eyebrow">08 / SANAL LABORATUVAR — 9 ETKİLEŞİMLİ ETKİNLİK</p>
           <h2>Bir soruyu değiştir, modelin nasıl yanıt verdiğini gözlemle.</h2>
-          <p>Bu laboratuvarda beş ayrı etkileşimli model bulunur. Kaydırıcılar yalnızca eğitim amaçlı, varsayımsal modelleri değiştirir; gerçek hücre, hasta veya laboratuvar verisi değildir.</p>
+          <p>Bu laboratuvarda birbirinden farklı dokuz etkileşimli öğrenme etkinliği bulunur. Kaydırıcılar yalnızca eğitim amaçlı, varsayımsal modelleri değiştirir; gerçek hücre, hasta veya laboratuvar verisi değildir.</p>
         </div>
         <div class="lab-guide">
           <h3>Bu laboratuvarı nasıl kullanacaksın?</h3>
@@ -190,8 +173,61 @@
             <p class="lab-explain" id="graphFeedback" aria-live="polite">Yanıtını seç.</p>
           </article>
         </div>
+
+        <div class="lab-grid extra-labs">
+          <article class="lab-card">
+            <div class="lab-card-head"><span class="lab-index">DENEY 06</span><span class="lab-tag">Hücreyi tanı</span></div>
+            <h3>Hücrenin bölümünü keşfet</h3>
+            <p>Bir hücre bölümünü seç ve temel görevini öğren.</p>
+            <div class="cell-part-buttons"><button type="button" data-part="nucleus">Çekirdek</button><button type="button" data-part="membrane">Hücre zarı</button><button type="button" data-part="mitochondria">Mitokondri</button></div>
+            <div class="cell-part-visual" id="cellPartVisual"><span>●</span></div>
+            <p class="lab-explain" id="cellPartExplain" aria-live="polite">Çekirdek: Hücrenin DNA'sının büyük bölümü burada bulunur.</p>
+          </article>
+          <article class="lab-card">
+            <div class="lab-card-head"><span class="lab-index">DENEY 07</span><span class="lab-tag">Deney tasarımı</span></div>
+            <h3>Adil karşılaştırmayı kur</h3>
+            <p>İki grubu karşılaştırırken hangi yaklaşım daha güvenilirdir?</p>
+            <div class="design-choices"><button type="button" data-design="one">Aynı anda birçok koşulu değiştirmek</button><button type="button" data-design="two">Tek değişkeni değiştirmek, diğerlerini sabit tutmak</button></div>
+            <p class="lab-explain" id="designExplain" aria-live="polite">Bir yanıt seç.</p>
+          </article>
+          <article class="lab-card">
+            <div class="lab-card-head"><span class="lab-index">DENEY 08</span><span class="lab-tag">Hücre hareketi</span></div>
+            <h3>Hareket yönünü incele</h3>
+            <p>Şematik alanda yön seç; hücrelerin konum göstergesinin nasıl değiştiğini izle.</p>
+            <div class="direction-controls"><button type="button" data-direction="left">← Sol</button><button type="button" data-direction="center">Merkez</button><button type="button" data-direction="right">Sağ →</button></div>
+            <div class="direction-track"><span id="directionCell"></span></div>
+            <p class="lab-explain" id="directionExplain" aria-live="polite">Hücre konumu başlangıçta merkezde gösterilir. Bu yalnızca yön kavramını anlatan şemadır.</p>
+          </article>
+          <article class="lab-card">
+            <div class="lab-card-head"><span class="lab-index">DENEY 09</span><span class="lab-tag">Bilimsel yorum</span></div>
+            <h3>Sonuçtan ne çıkarabiliriz?</h3>
+            <p>Bir hücre kültürü çalışmasında gözlenen değişim insanlarda tedavi etkisini kanıtlar mı?</p>
+            <div class="inference-choices"><button type="button" data-inference="yes">Evet, doğrudan kanıtlar</button><button type="button" data-inference="no">Hayır, tek başına kanıtlamaz</button></div>
+            <p class="lab-explain" id="inferenceExplain" aria-live="polite">Bir yanıt seç.</p>
+          </article>
+        </div>
         <div class="lab-principle"><strong>Bu deneylerden ne öğrenmelisin?</strong><p>Bir koşulda hücrelerin daha az hareket etmesi, tek başına o koşulun göçü özel olarak engellediğini göstermez. Hücre sayısı veya canlılığı da değişmiş olabilir. Bilim insanları bu nedenle farklı ölçümleri ve kontrol gruplarını birlikte değerlendirir.</p></div>
       </section>
+
+    <section class="content-section" id="kesif">
+      <div class="section-heading"><p class="eyebrow">10 / ETKİLEŞİMLİ KEŞİF</p><h2>Hücre göçünü görsel olarak keşfet.</h2><p>Aşağıdaki alan, Scratch Assay (yara kapanma) deneyinin mantığını anlatan basitleştirilmiş bir eğitim simülasyonudur. Gerçek deney verisi değildir.</p></div>
+      <div class="simulation-card">
+        <div class="simulation-top"><div><span class="simulation-label">EĞİTİM AMAÇLI SİMÜLASYON</span><h3>Hücreler aradaki boşluğu nasıl kapatır?</h3></div><span class="live-dot">Canlı görselleştirme</span></div>
+        <p class="simulation-description">Modelde hücreler boşluğun iki kenarından merkeze doğru hareket eder. Kaydırıcıyı değiştirerek simüle edilen ilerlemeyi gözlemle.</p>
+        <div class="assay" id="assay" role="img" aria-label="İki hücre tabakası arasında kalan boşluğun simülasyonu"><div class="cell-field left-field"></div><div class="gap-zone"></div><div class="cell-field right-field"></div><div class="assay-center-line"></div></div>
+        <div class="range-row"><label for="progressRange">Simüle edilen zaman / ilerleme</label><output id="progressValue" for="progressRange">0%</output></div>
+        <input id="progressRange" class="range-control" type="range" min="0" max="100" value="0">
+        <div class="simulation-bottom"><span>Başlangıç</span><span>Boşluk kapanması artıyor →</span><span>İlerleme</span></div>
+        <p class="simulation-note" id="simulationNote" aria-live="polite">Başlangıç: Hücre tabakaları arasında belirgin bir boşluk bulunuyor.</p>
+        <button class="text-button" id="resetSimulation" type="button">Simülasyonu sıfırla ↺</button>
+      </div>
+      <div class="card-grid three research-cards">
+        <article class="info-card"><span class="card-number">A</span><h3>Hücre göçü</h3><p>Hücrelerin çevreleri içinde yer değiştirmesini ifade eder. Scratch Assay bu süreci incelemek için kullanılan modellerden biridir.</p></article>
+        <article class="info-card"><span class="card-number">B</span><h3>EMT</h3><p>Epitel hücre özelliklerinin değiştiği biyolojik süreçleri kapsar. Kanser biyolojisinde hücre hareketliliği ve yayılım ile ilişkisi araştırılır.</p></article>
+        <article class="info-card"><span class="card-number">C</span><h3>Hücre canlılığı</h3><p>Bir deney koşulunda canlı hücrelerin durumunu değerlendirmeye yönelik ölçümlerdir. Tek başına göç veya tedavi etkinliği anlamına gelmez.</p></article>
+      </div>
+    </section>
+
     <section class="content-section lab-section" id="dogal-bilesikler">
       <div class="section-heading">
         <p class="eyebrow">09 / ETKİLEŞİMLİ BİLİMSEL LABORATUVAR</p>
