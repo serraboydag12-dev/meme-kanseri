@@ -147,52 +147,30 @@
           </div>
           <p><strong>Küçük sözlük:</strong> <em>Kontrol grubu</em>, karşılaştırma için kullanılan temel gruptur. <em>Canlılık</em>, hücrelerin canlı kalma durumunu anlatır. <em>Göç</em>, hücrelerin yer değiştirmesidir.</p>
         </div>
-        <div class="lab-grid">
+        <div class="lab-grid distinct-labs">
           <article class="lab-card">
-            <div class="lab-card-head"><span class="lab-index">DENEY 02</span><span class="lab-tag">Çoğalma modeli</span></div>
-            <h3>Hücre çoğalması nasıl değişir?</h3>
-            <p>Başlangıç hücre sayısı ve varsayımsal çoğalma hızını değiştirerek zaman içindeki model eğrisini incele.</p>
-            <label for="growthRate">Modeldeki çoğalma hızı <output id="growthRateValue">1.5</output></label>
-            <input id="growthRate" type="range" min="0.5" max="3" step="0.1" value="1.5">
-            <label for="growthTime">Model süresi <output id="growthTimeValue">6</output></label>
-            <input id="growthTime" type="range" min="1" max="10" step="1" value="6">
-            <div class="lab-result"><span>Başlangıç: 100 birim</span><strong id="growthResult">—</strong></div>
-            <div class="mini-chart" id="growthChart" role="img" aria-label="Varsayımsal hücre çoğalması grafiği"><div class="chart-bars"></div></div>
-            <p class="lab-explain" id="growthExplain" aria-live="polite">Kaydırıcıları değiştirerek modelin eğrisini gözlemle.</p>
+            <div class="lab-card-head"><span class="lab-index">DENEY 02</span><span class="lab-tag">Hücre döngüsü keşfi</span></div>
+            <h3>Hücre döngüsünün evrelerini keşfet</h3>
+            <p>Bir evreye tıkla; o aşamada hücrede neler olduğunu öğren.</p>
+            <div class="cycle-buttons"><button type="button" class="cycle-step active" data-phase="g1">G1</button><button type="button" class="cycle-step" data-phase="s">S</button><button type="button" class="cycle-step" data-phase="g2">G2</button><button type="button" class="cycle-step" data-phase="m">M</button></div>
+            <div class="cycle-visual" id="cycleVisual"><span>G1</span></div>
+            <p class="lab-explain" id="cycleExplain" aria-live="polite">G1: Hücre büyür ve normal işlevlerini sürdürür.</p>
           </article>
           <article class="lab-card">
-            <div class="lab-card-head"><span class="lab-index">DENEY 03</span><span class="lab-tag">Canlılık modeli</span></div>
-            <h3>Hücre canlılığı nasıl okunur?</h3>
-            <p>Varsayımsal bir ölçümde kontrol grubuna göre canlılık yüzdesinin nasıl yorumlandığını keşfet.</p>
-            <label for="viabilityValue">Örnek canlılık değeri <output id="viabilityValueLabel">85%</output></label>
-            <input id="viabilityValue" type="range" min="10" max="120" step="1" value="85">
-            <div class="meter-track"><div class="meter-fill" id="viabilityMeter"></div></div>
-            <div class="lab-result"><span>Kontrole göre</span><strong id="viabilityResult">%85</strong></div>
-            <p class="lab-explain" id="viabilityExplain" aria-live="polite">Bu değer tek başına hücre göçü, kanser tedavisi veya klinik etki anlamına gelmez.</p>
+            <div class="lab-card-head"><span class="lab-index">DENEY 03</span><span class="lab-tag">Kanıtı sınıflandır</span></div>
+            <h3>Bir araştırma neyi kanıtlayabilir?</h3>
+            <p>Kanıt düzeyini seç; neleri gösterebildiğini ve sınırını öğren.</p>
+            <div class="evidence-choice"><button type="button" class="evidence-option" data-evidence="cell">Hücre kültürü</button><button type="button" class="evidence-option" data-evidence="animal">Hayvan modeli</button><button type="button" class="evidence-option" data-evidence="human">İnsan araştırması</button></div>
+            <p class="lab-explain" id="evidenceExplain" aria-live="polite">Bir kanıt düzeyi seç.</p>
           </article>
           <article class="lab-card">
-            <div class="lab-card-head"><span class="lab-index">DENEY 04</span><span class="lab-tag">EMT kavram modeli</span></div>
-            <h3>Hücre özellikleri bir spektrumda değişebilir mi?</h3>
-            <p>Epitel benzeri ve mezenkimal benzeri özellikleri kavramsal bir spektrum üzerinde karşılaştır.</p>
-            <label for="emtRange">Modeldeki özellik geçişi <output id="emtValue">50 / 100</output></label>
-            <input id="emtRange" type="range" min="0" max="100" value="50">
-            <div class="emt-spectrum"><span>Epitel benzeri</span><div class="emt-track"><div id="emtMarker"></div></div><span>Mezenkimal benzeri</span></div>
-            <div class="lab-result"><span>Gösterim</span><strong id="emtResult">Ara özellikler</strong></div>
-            <p class="lab-explain">EMT tek bir aç/kapa düğmesi değildir. Bu çizim, karmaşık biyolojinin basitleştirilmiş kavramsal anlatımıdır.</p>
-          </article>
-          <article class="lab-card">
-            <div class="lab-card-head"><span class="lab-index">DENEY 05</span><span class="lab-tag">Göç karşılaştırması</span></div>
-            <h3>İki koşulun göç grafiği nasıl karşılaştırılır?</h3>
-            <p>İki varsayımsal koşul için model parametresini değiştir. Sonuç, gerçek bir bileşiğin etkisi hakkında kanıt değildir.</p>
-            <label for="conditionA">Koşul A — model parametresi <output id="conditionAValue">40</output></label>
-            <input id="conditionA" type="range" min="0" max="100" value="40">
-            <label for="conditionB">Koşul B — model parametresi <output id="conditionBValue">65</output></label>
-            <input id="conditionB" type="range" min="0" max="100" value="65">
-            <div class="compare-bars">
-              <div><span>Koşul A</span><div class="compare-track"><i id="conditionABar"></i></div><strong id="conditionAResult">40</strong></div>
-              <div><span>Koşul B</span><div class="compare-track"><i id="conditionBBar"></i></div><strong id="conditionBResult">65</strong></div>
-            </div>
-            <p class="lab-explain" id="compareExplain" aria-live="polite">Bu modeldeki sayılar ölçüm değil, yalnızca karşılaştırma alıştırmasıdır.</p>
+            <div class="lab-card-head"><span class="lab-index">DENEY 04</span><span class="lab-tag">Veri okuryazarlığı</span></div>
+            <h3>Örnek grafiği yorumla</h3>
+            <p>Grafikteki grupları karşılaştır. Sayılar yalnızca grafik okuma alıştırmasıdır.</p>
+            <div class="data-bars"><div><span>Kontrol</span><i><b style="width:80%"></b></i><strong>80</strong></div><div><span>Örnek A</span><i><b style="width:55%"></b></i><strong>55</strong></div><div><span>Örnek B</span><i><b style="width:70%"></b></i><strong>70</strong></div></div>
+            <label for="graphQuestion">En yüksek değer hangi grupta?</label>
+            <select id="graphQuestion"><option value="">Yanıt seç</option><option value="control">Kontrol</option><option value="a">Örnek A</option><option value="b">Örnek B</option></select>
+            <p class="lab-explain" id="graphFeedback" aria-live="polite">Yanıtını seç.</p>
           </article>
         </div>
         <div class="lab-principle"><strong>Bu deneylerden ne öğrenmelisin?</strong><p>Bir koşulda hücrelerin daha az hareket etmesi, tek başına o koşulun göçü özel olarak engellediğini göstermez. Hücre sayısı veya canlılığı da değişmiş olabilir. Bilim insanları bu nedenle farklı ölçümleri ve kontrol gruplarını birlikte değerlendirir.</p></div>
