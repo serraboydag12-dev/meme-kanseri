@@ -53,19 +53,73 @@ function cabinet(x,z){const g=new THREE.Group();g.position.set(x,0,z);scene.add(
 cabinet(-11,3);cabinet(11,3);cabinet(-10,-8);cabinet(10,-8);
 function cart(x,z){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);mesh(new THREE.BoxGeometry(1.25,.1,.75),mat(0xe3eaed,.3,.35),0,1,0,g);for(const x1 of [-.52,.52])for(const z1 of [-.28,.28])mesh(new THREE.CylinderGeometry(.025,.03,.92,10),mat(0x718894,.3,.65),x1,.48,z1,g);for(let i=0;i<3;i++)mesh(new THREE.CylinderGeometry(.09,.1,.32,16),new THREE.MeshPhysicalMaterial({color:0x9cc4d1,transparent:true,opacity:.7}),-.3+i*.3,1.2,0,g)}
 cart(-3,-10);cart(3,-10);cart(-10,8);cart(10,8);
-// Detailed stylized human researchers: coats, hair, faces, articulated elbows, forearms and fingers.
-function researcher(x,z,rot,shirt=0xe9eef0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);const skin=mat(0xc58f75),coat=mat(shirt,.86),hair=mat(0x302a28),pants=mat(0x3d4f5b),shoe=mat(0x26343d),shirtM=mat(0x9cb2bd);
-mesh(new THREE.CapsuleGeometry(.28,.64,8,18),coat,0,1.15,0,g).scale.set(1,.94,.78);
-mesh(new THREE.BoxGeometry(.14,.68,.035),shirtM,0,1.17,-.22,g);
-mesh(new THREE.SphereGeometry(.22,28,22),skin,0,1.88,0,g).scale.set(.85,1.1,.9);
-mesh(new THREE.SphereGeometry(.226,28,20,0,Math.PI*2,0,Math.PI*.58),hair,0,2.02,-.02,g);
-for(let s of [-1,1]){mesh(new THREE.SphereGeometry(.047,14,12),skin,s*.19,1.9,0,g);mesh(new THREE.SphereGeometry(.025,12,10),mat(0xf4eee8),s*.08,1.94,-.19,g);mesh(new THREE.SphereGeometry(.012,10,8),mat(0x27333a),s*.08,1.94,-.214,g)}
-const arms=[];for(let s of [-1,1]){const arm=new THREE.Group();arm.position.set(s*.28,1.42,-.01);g.add(arm);mesh(new THREE.CapsuleGeometry(.095,.35,6,12),coat,s*.07,-.18,-.05,arm).rotation.x=-.5;const fore=mesh(new THREE.CapsuleGeometry(.073,.32,6,12),coat,s*.17,-.42,-.3,arm);fore.rotation.x=-.6;mesh(new THREE.SphereGeometry(.075,16,12),skin,s*.18,-.61,-.48,arm);for(let j=0;j<4;j++){const f=mesh(new THREE.CapsuleGeometry(.014,.1,4,8),skin,s*.18+(j-1.5)*.026,-.69,-.55,arm);f.rotation.x=-.25}arms.push(arm)}
-for(let s of [-1,1]){const leg=mesh(new THREE.CapsuleGeometry(.12,.44,6,12),pants,s*.15,.43,0,g);leg.rotation.x=.15;mesh(new THREE.BoxGeometry(.19,.12,.32),shoe,s*.15,.13,-.13,g)}
-g.userData.arms=arms;g.userData.phase=Math.random()*6;return g}
-const people=[researcher(-2.3,-5.1,.25),researcher(8,-1.8,Math.PI),researcher(3.3,6.1,Math.PI),researcher(-8,-1.8,Math.PI/2),researcher(-4.8,6.5,0)];
+// Diverse student/researcher group with distinct appearance and note-taking poses.
+function researcher(x,z,rot=0,variant=0){
+ const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);
+ const skinColors=[0xc58f75,0x8b5d45,0xe0b397,0x6e4938,0xb8795c];
+ const hairColors=[0x302a28,0x201b19,0x68452f,0x17191c,0x9a7650];
+ const skin=mat(skinColors[variant%skinColors.length],.72),coat=mat(variant%2?0xf2f4f5:0xe5edf0,.88),hair=mat(hairColors[variant%hairColors.length],.9),pants=mat(variant%2?0x344653:0x52616a),shoe=mat(0x26343d),shirtM=mat(variant%2?0x9bb6c4:0x7897a7);
+ const torso=mesh(new THREE.CapsuleGeometry(.28,.64,8,18),coat,0,1.15,0,g);torso.scale.set(1,.94,.78);
+ mesh(new THREE.BoxGeometry(.14,.68,.035),shirtM,0,1.17,-.22,g);
+ mesh(new THREE.SphereGeometry(.22,32,24),skin,0,1.88,0,g).scale.set(.86,1.08,.9);
+ // Hair silhouette varies: short cap, longer back hair, or tied-back style.
+ const hairCap=mesh(new THREE.SphereGeometry(.229,28,20,0,Math.PI*2,0,Math.PI*.62),hair,0,2.02,-.02,g);
+ if(variant===1||variant===3){mesh(new THREE.SphereGeometry(.12,18,14),hair,0,1.83,.13,g).scale.set(1,1.35,.8);for(const side of [-1,1])mesh(new THREE.CapsuleGeometry(.045,.22,6,12),hair,side*.19,1.84,.025,g).rotation.z=side*.12}
+ if(variant===2){mesh(new THREE.SphereGeometry(.075,16,12),hair,0,2.22,.02,g)}
+ for(const side of [-1,1]){
+  mesh(new THREE.SphereGeometry(.045,14,12),skin,side*.19,1.9,0,g);
+  mesh(new THREE.SphereGeometry(.026,12,10),mat(0xf4eee8),side*.08,1.94,-.19,g);
+  mesh(new THREE.SphereGeometry(.012,10,8),mat(0x27333a),side*.08,1.94,-.214,g);
+  mesh(new THREE.SphereGeometry(.025,12,10),skin,side*.045,1.82,-.2,g);
+ }
+ const arms=[];
+ for(const side of [-1,1]){
+  const arm=new THREE.Group();arm.position.set(side*.28,1.42,-.01);g.add(arm);
+  const upper=mesh(new THREE.CapsuleGeometry(.095,.35,6,12),coat,side*.07,-.18,-.05,arm);upper.rotation.x=-.5;
+  const fore=mesh(new THREE.CapsuleGeometry(.073,.32,6,12),coat,side*.17,-.42,-.3,arm);fore.rotation.x=-.6;
+  mesh(new THREE.SphereGeometry(.075,16,12),skin,side*.18,-.61,-.48,arm);
+  for(let j=0;j<4;j++){const f=mesh(new THREE.CapsuleGeometry(.014,.1,4,8),skin,side*.18+(j-1.5)*.026,-.69,-.55,arm);f.rotation.x=-.25}
+  arms.push(arm);
+ }
+ for(const side of [-1,1]){const leg=mesh(new THREE.CapsuleGeometry(.12,.44,6,12),pants,side*.15,.43,0,g);leg.rotation.x=.15;mesh(new THREE.BoxGeometry(.19,.12,.32),shoe,side*.15,.13,-.13,g)}
+ // Some students hold a clipboard and pen; the angled forearms make the pose read as note-taking.
+ if(variant===1||variant===3||variant===4){
+  const board=mesh(new THREE.BoxGeometry(.42,.58,.035),mat(0x9b8060,.75),.22,1.02,-.48,g);board.rotation.x=-.28;board.rotation.z=-.12;
+  const paper=mesh(new THREE.BoxGeometry(.35,.49,.012),mat(0xfaf9f4,.95),.22,1.03,-.505,g);paper.rotation.x=-.28;paper.rotation.z=-.12;
+  for(let k=0;k<5;k++){const line=mesh(new THREE.BoxGeometry(.24,.008,.006),mat(0x9aa8ad),.22,1.19-k*.065,-.516,g);line.rotation.z=-.12}
+  const pen=mesh(new THREE.CylinderGeometry(.009,.009,.27,8),mat(0x315d78,.35,.25),.39,1.04,-.55,g);pen.rotation.z=-.25;
+ }
+ g.userData.arms=arms;g.userData.phase=variant*1.37+.8;g.userData.variant=variant;return g;
+}
+const people=[
+ researcher(-2.3,-5.1,.25,0),researcher(8,-1.8,Math.PI,1),
+ researcher(3.3,6.1,Math.PI,2),researcher(-8,-1.8,Math.PI/2,3),
+ researcher(-4.8,6.5,0,4),researcher(5.4,-7.2,Math.PI,2)
+];
 // Camera-mounted first-person hands with articulated finger groups and a wrist/forearm silhouette.
-function hand(side){const root=new THREE.Group();root.position.set(side*.37,-.31,-.57);root.rotation.set(-.2,side*.15,side*-.24);camera.add(root);const skin=new THREE.MeshStandardMaterial({color:0xc99078,roughness:.58});const sleeve=mat(0xe9eef0,.85);mesh(new THREE.CylinderGeometry(.105,.13,.24,24),sleeve,0,-.2,0,root);mesh(new THREE.BoxGeometry(.19,.23,.085),skin,0,-.035,0,root);for(let i=0;i<4;i++){const x=(i-1.5)*.047,len=[.14,.17,.18,.15][i],f=new THREE.Group();f.position.set(x,.07,0);root.add(f);mesh(new THREE.CapsuleGeometry(.019,len*.47,5,10),skin,0,len*.42,0,f);mesh(new THREE.SphereGeometry(.02,12,10),skin,0,len*.83,0,f);mesh(new THREE.SphereGeometry(.012,10,8),mat(0xe8c8bb),0,len*.87,-.016,f);root.userData.fingers??=[];root.userData.fingers.push(f)}const thumb=new THREE.Group();thumb.position.set(side*-.105,-.07,0);thumb.rotation.z=side*-.72;root.add(thumb);mesh(new THREE.CapsuleGeometry(.023,.13,5,10),skin,0,.055,0,thumb);mesh(new THREE.SphereGeometry(.023,12,10),skin,0,.12,0,thumb);root.userData.thumb=thumb;return root}
+function hand(side){
+ const root=new THREE.Group();root.position.set(side*.37,-.31,-.57);root.rotation.set(-.2,side*.15,side*-.24);camera.add(root);
+ const glove=new THREE.MeshPhysicalMaterial({color:0x167fbd,roughness:.3,metalness:0,clearcoat:.42,clearcoatRoughness:.28});
+ const gloveDark=new THREE.MeshStandardMaterial({color:0x075b91,roughness:.42});
+ const cuffMat=new THREE.MeshStandardMaterial({color:0x0b659d,roughness:.48});
+ const sleeve=mat(0xe9eef0,.85);
+ // Lab-coat sleeve, elastic cuff, palm and five individually articulated fingers.
+ mesh(new THREE.CylinderGeometry(.105,.13,.25,28),sleeve,0,-.22,0,root);
+ mesh(new THREE.CylinderGeometry(.119,.119,.09,28),cuffMat,0,-.085,0,root);
+ mesh(new THREE.BoxGeometry(.205,.235,.095),glove,0,.025,-.005,root);
+ const fingers=[];
+ for(let i=0;i<4;i++){
+  const x=(i-1.5)*.048,len=[.135,.17,.18,.15][i],finger=new THREE.Group();finger.position.set(x,.125,-.005);root.add(finger);
+  mesh(new THREE.CapsuleGeometry(.021,len*.45,6,12),glove,0,len*.36,0,finger);
+  mesh(new THREE.SphereGeometry(.021,14,12),glove,0,len*.72,0,finger);
+  mesh(new THREE.CapsuleGeometry(.018,len*.22,5,10),glove,0,len*.88,-.002,finger);
+  fingers.push(finger);
+ }
+ const thumb=new THREE.Group();thumb.position.set(side*-.112,-.015,-.015);thumb.rotation.z=side*-.72;root.add(thumb);
+ mesh(new THREE.CapsuleGeometry(.025,.12,6,12),glove,0,.06,0,thumb);
+ mesh(new THREE.SphereGeometry(.024,14,12),glove,0,.125,-.005,thumb);
+ root.userData.fingers=fingers;root.userData.thumb=thumb;root.userData.glove=glove;return root;
+}
 const hands=[hand(-1),hand(1)];
 let yaw=0,pitch=0,locked=false;const keys={};let nearby=null,activeStation=null;
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE')useStation()});document.addEventListener('keyup',e=>keys[e.code]=false);
@@ -76,7 +130,7 @@ const ray=new THREE.Raycaster();
 function useStation(){if(nearby){openStation(nearby.station);document.exitPointerLock?.();hands.forEach(h=>h.visible=false)}}
 function animate(){requestAnimationFrame(animate);if(locked){const f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw)),v=new THREE.Vector3();if(keys.KeyW||keys.ArrowUp)v.add(f);if(keys.KeyS||keys.ArrowDown)v.sub(f);if(keys.KeyD||keys.ArrowRight)v.add(r);if(keys.KeyA||keys.ArrowLeft)v.sub(r);if(v.lengthSq()){v.normalize().multiplyScalar(.095);camera.position.add(v)}camera.position.x=Math.max(-11.3,Math.min(11.3,camera.position.x));camera.position.z=Math.max(-11.3,Math.min(11.3,camera.position.z))}
 ray.setFromCamera(new THREE.Vector2(0,0),camera);let best=null,dist=99;for(const item of interactables){const d=camera.position.distanceTo(item.position);const dir=item.position.clone().sub(camera.position).normalize();if(d<4.2&&dir.dot(new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion))>.35&&d<dist){best=item;dist=d}}nearby=best;const p=document.querySelector('#prompt');p.style.display=best?'block':'none';if(best)p.textContent='E — '+best.station.name+' masasını kullan';
-hands.forEach((h,i)=>{h.position.y=-.31+Math.sin(performance.now()*.002+i)*.008;h.rotation.z=(i?1:-1)*(.02+Math.sin(performance.now()*.0015+i)*.012)});
+hands.forEach((h,i)=>{const t=performance.now()*.001;h.position.y=-.31+Math.sin(t*1.5+i)*.008;h.rotation.z=(i?1:-1)*(.02+Math.sin(t*1.1+i)*.012);h.userData.fingers?.forEach((f,j)=>{f.rotation.x=Math.sin(t*1.8+j*.45+i)*.035});if(h.userData.thumb)h.userData.thumb.rotation.z=(i?1:-1)*(-.72+Math.sin(t*1.3+i)*.025)});
 people.forEach((p,i)=>p.userData.arms.forEach((a,j)=>{a.rotation.x=Math.sin(performance.now()*.0015+i+j)*.12;a.rotation.z=(j?1:-1)*(.18+Math.sin(performance.now()*.001+i)*.06)}));
 renderer.render(scene,camera)}
 animate();
