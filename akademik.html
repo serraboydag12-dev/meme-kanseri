@@ -34,7 +34,7 @@
 <div class="controls"><b>HAREKET</b><br>W A S D : Yürü &nbsp; • &nbsp; Fare: Etrafa bak<br>E : Önündeki istasyona gir &nbsp; • &nbsp; ESC: Fareyi serbest bırak<br><span style="opacity:.7">Başlamak için ekrana tıkla.</span></div>
 <div id="toast"></div>
 <div class="overlay" id="welcome"><div class="panel"><div class="tag">DİJİTAL BİYOLOJİ ARAŞTIRMA MERKEZİ</div><h2>Akademik laboratuvara hoş geldin.</h2><p>Geniş, beyaz ve steril tasarımlı biyoloji araştırma salonundasın. Büyük çift cam kapıdan Hücre Laboratuvarı çalışma alanına geçebilirsin. Diğer istasyonlar sonraki aşamalar için kapalı.</p><div class="option"><strong>Kontroller</strong><span>WASD ile yürü, fareyle çevrene bak. Hücre Laboratuvarı girişine yaklaşınca E tuşuna bas.</span></div><button id="start">Laboratuvara gir</button><button class="secondary" id="closeWelcome">Şimdilik incele</button></div></div>
-<div class="overlay" id="cellPanel" style="display:none"><div class="panel"><div class="tag">İSTASYON 01 • AKTİF</div><h2>Hücre Laboratuvarı</h2><p>Bu istasyon artık ayrı bir araştırma alanı olarak açılıyor. 3B hücre modelini döndürebilir, organelleri yakınlaştırabilir, gerçek mikroskop görüntülerine bakabilir ve eğitim vakalarını değerlendirebilirsin.</p><a href="hucre-laboratuvari.html" style="display:inline-block;padding:12px 18px;border-radius:999px;background:#315e78;color:white;text-decoration:none;font-weight:800">Hücre laboratuvarına geç ↗</a></div></div>
+<div class="overlay" id="cellPanel" style="display:none"><div class="panel"><div class="tag">İSTASYON 01 • AKTİF</div><h2>Hücre Laboratuvarı</h2><p>Kapıdan geçince doğrudan birinci şahıs bakışla hücre laboratuvarının içinde başlayacaksın. Masalar ve ekipmanlarla etkileşebilirsin.</p><a href="hucre-laboratuvari.html" style="display:inline-block;padding:12px 18px;border-radius:999px;background:#315e78;color:white;text-decoration:none;font-weight:800">Hücre laboratuvarına geç ↗</a></div></div>
 <script>
 /* Arayüz düğmeleri 3B kütüphanesi yüklenemese bile çalışsın. */
 document.addEventListener('DOMContentLoaded', () => {
@@ -110,6 +110,27 @@ function labCart(x,z){
  for(let i=0;i<3;i++){const vial=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.34,16),new THREE.MeshPhysicalMaterial({color:0x9fc6d3,transparent:true,opacity:.65}));vial.position.set(-.35+i*.32,1.28,.05);g.add(vial)}
 }
 for(const p of [[-12,-1,.2],[12,-1,-.2],[-11,9,.4],[11,9,-.4]]){chair(p[0],p[1],p[2])}
+
+function researcher(x,z,rot=0,coat=0xe8edf0){
+ const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);
+ const skin=new THREE.MeshStandardMaterial({color:0xc99d82,roughness:.8});
+ const coatMat=new THREE.MeshStandardMaterial({color:coat,roughness:.8});
+ const dark=new THREE.MeshStandardMaterial({color:0x354b59,roughness:.8});
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.28,.62,5,10),coatMat);torso.position.set(0,1.05,0);g.add(torso);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),skin);head.position.set(0,1.68,-.02);g.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.205,16,10,0,Math.PI*2,0,Math.PI*.58),dark);hair.position.set(0,1.73,-.02);g.add(hair);
+ const armL=new THREE.Group(),armR=new THREE.Group();
+ for(const [arm,x] of [[armL,-.34],[armR,.34]]){arm.position.set(x,1.32,0);const limb=new THREE.Mesh(new THREE.CapsuleGeometry(.085,.48,4,8),coatMat);limb.position.y=-.28;limb.rotation.z=x<0?-.5:.5;arm.add(limb);g.add(arm)}
+ const legs=new THREE.Mesh(new THREE.BoxGeometry(.38,.58,.3),dark);legs.position.set(0,.32,0);g.add(legs);
+ // Small repeated movement gives the seated researchers a working posture.
+ g.userData.workArms=[armL,armR];g.userData.phase=Math.random()*6.28;return g;
+}
+const researchers=[
+ researcher(-8, -5,0),researcher(8, 4,Math.PI),
+ researcher(-8, 4,0),researcher(8,-5,Math.PI),
+ researcher(-5, 9,Math.PI/2),researcher(5,9,-Math.PI/2)
+];
+
 for(const p of [[-11,-4,Math.PI/2],[11,-4,-Math.PI/2],[-11,5,Math.PI/2],[11,5,-Math.PI/2]]){monitor(p[0],2.05,p[1],p[2])}
 cabinet(-15,2,Math.PI/2);cabinet(15,2,-Math.PI/2);cabinet(-5,13,0);cabinet(5,13,0);
 labCart(-5,-8);labCart(5,-8);labCart(-5,8);labCart(5,8);
@@ -142,7 +163,7 @@ function goHall(){inCell=false;document.getElementById('cellPanel').style.displa
 document.getElementById('start').onclick=()=>{document.getElementById('welcome').style.display='none';lock()};
 document.getElementById('closeWelcome').onclick=()=>document.getElementById('welcome').style.display='none';
 const clock=new THREE.Clock();
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(locked&&!inCell){const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const move=new THREE.Vector3();if(keys.KeyW||keys.ArrowUp)move.add(forward);if(keys.KeyS||keys.ArrowDown)move.sub(forward);if(keys.KeyD||keys.ArrowRight)move.add(right);if(keys.KeyA||keys.ArrowLeft)move.sub(right);if(move.lengthSq()>0){move.normalize().multiplyScalar(3.4*dt);camera.position.add(move)}camera.position.x=Math.max(-15.5,Math.min(15.5,camera.position.x));camera.position.z=Math.max(-15.5,Math.min(15.5,camera.position.z));
+function animate(){requestAnimationFrame(animate);const t=clock.elapsedTime;researchers.forEach((p,i)=>{p.userData.workArms.forEach((arm,j)=>{arm.rotation.x=Math.sin(t*1.7+p.userData.phase+j)*.12;arm.rotation.z=(j?1:-1)*(.25+Math.sin(t*1.4+p.userData.phase)*.08)})});const dt=Math.min(clock.getDelta(),.04);if(locked&&!inCell){const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const move=new THREE.Vector3();if(keys.KeyW||keys.ArrowUp)move.add(forward);if(keys.KeyS||keys.ArrowDown)move.sub(forward);if(keys.KeyD||keys.ArrowRight)move.add(right);if(keys.KeyA||keys.ArrowLeft)move.sub(right);if(move.lengthSq()>0){move.normalize().multiplyScalar(3.4*dt);camera.position.add(move)}camera.position.x=Math.max(-15.5,Math.min(15.5,camera.position.x));camera.position.z=Math.max(-15.5,Math.min(15.5,camera.position.z));
 // Basit çarpışma: merkez bankosu ve çevre çalışma masaları.
 const obstacles=[{x:0,z:0,r:2.8},{x:-8,z:-4,r:1.5},{x:8,z:-4,r:1.5},{x:-8,z:5,r:1.5},{x:8,z:5,r:1.5}];for(const o of obstacles){const ox=camera.position.x-o.x,oz=camera.position.z-o.z,d=Math.hypot(ox,oz);if(d<o.r){const n=d||1;camera.position.x=o.x+ox/n*o.r;camera.position.z=o.z+oz/n*o.r}}camera.position.y=1.65}
 if(!inCell){const dx=camera.position.x-cellDoor.x,dz=camera.position.z-cellDoor.z;const near=Math.hypot(dx,dz)<4.2&&camera.position.z< -8;prompt.style.display=near?'block':'none'}else prompt.style.display='none';
