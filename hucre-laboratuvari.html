@@ -180,7 +180,7 @@
 const tabButtons=[...document.querySelectorAll('.tab-btn')];
 tabButtons.forEach(button=>button.addEventListener('click',()=>{
   tabButtons.forEach(item=>item.classList.toggle('active',item===button));
-  document.querySelectorAll('.panel').forEach(panel=>panel.classList.toggle('active',panel.id==='panel-'+button.dataset.tab));
+  document.querySelectorAll('.panel').forEach(panel=>panel.classList.toggle('active',panel.id==='panel-'+button.dataset.tab));if(button.dataset.tab==='cases')requestAnimationFrame(()=>drawMarks());
 }));
 const imageSamples={
   normal:{title:'Normal meme dokusu — H&E boyama',caption:'Normal meme dokusunun gerçek histolojik kesiti. H&E, hematoksilen ve eozin boyamasıdır.',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Normal_breast_histology.png?width=1600',alt:'Normal meme dokusu histoloji mikrografı',source:'Görsel: Mikael Häggström, Wikimedia Commons. CC BY 4.0.',link:'https://commons.wikimedia.org/wiki/File:Normal_breast_histology.png'},
@@ -242,9 +242,6 @@ document.getElementById('saveObservation').addEventListener('click',()=>{
  result.innerHTML='<strong>Gözlem kaydı hazır</strong><br>Örnek: '+sample+'<br>İşaretlenen alan sayısı: '+marks.length+'<br>Seçilen gözlemler: '+(checked.length?checked.join('; '):'Henüz özellik seçilmedi')+'<br>Not: '+(notes||'Not eklenmedi')+'<br><small>Bu kayıt yalnızca bu oturumdaki eğitim etkinliğini özetler; tanı değildir.</small>';
 });
 drawMarks();
-
-});
-renderCase();
 </script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
