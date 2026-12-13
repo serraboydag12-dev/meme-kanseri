@@ -55,7 +55,18 @@ document.addEventListener('DOMContentLoaded', () => {
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const host=document.getElementById('world');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xeaf0f3);scene.fog=new THREE.Fog(0xeaf0f3,30,72);
-const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,180);camera.position.set(0,1.65,14);
+
+const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,180);camera.position.set(0,1.65,14);scene.add(camera);
+function hallHand(side){
+ const g=new THREE.Group();g.position.set(side*.34,-.34,-.68);g.rotation.set(-.12,side*.08,side*-.12);camera.add(g);
+ const skin=new THREE.MeshStandardMaterial({color:side<0?0xc58f75:0xb8795c,roughness:.78}),coat=new THREE.MeshStandardMaterial({color:0xeaf0f2,roughness:.9});
+ const sleeve=new THREE.Mesh(new THREE.CylinderGeometry(.105,.13,.48,16),coat);sleeve.rotation.x=-.55;sleeve.position.y=-.16;g.add(sleeve);
+ const palm=new THREE.Mesh(new THREE.SphereGeometry(.105,20,16),skin);palm.scale.set(.86,1.25,.55);palm.position.set(0,.045,-.12);g.add(palm);
+ for(let j=0;j<4;j++){const f=new THREE.Mesh(new THREE.CapsuleGeometry(.025,.105,5,10),skin);f.position.set((j-1.5)*.047,.145,-.17);f.rotation.x=-.28;g.add(f)}
+ const thumb=new THREE.Mesh(new THREE.CapsuleGeometry(.03,.09,5,10),skin);thumb.position.set(side*.115,.035,-.12);thumb.rotation.z=side*.75;g.add(thumb);return g;
+}
+const hallHands=[hallHand(-1),hallHand(1)];
+
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xffffff,0x9aabb5,2.35));
 const key=new THREE.DirectionalLight(0xffffff,2.7);key.position.set(-5,9,6);key.castShadow=true;scene.add(key);
@@ -147,7 +158,21 @@ for(let i=0;i<5;i++){const x=-12+i*6;box(1.5,.12,.55,x,.95,12,0xd8e2e7);for(let 
 
 const cellDoor={x:0,z:-13.2};
 const extraDoors=[{x:0,z:13.2,file:'dijital-mikroskop.html',name:'DİJİTAL MİKROSKOP'},{x:-13.2,z:0,file:'doku-patoloji.html',name:'DOKU VE PATOLOJİ'},{x:9.4,z:-9.4,file:'molekul-laboratuvari.html',name:'MOLEKÜL LABORATUVARI'},{x:-9.4,z:-9.4,file:'arastirma-verileri.html',name:'ARAŞTIRMA VERİLERİ'},{x:9.4,z:9.4,file:'hucre-gocu-metastaz.html',name:'HÜCRE GÖÇÜ VE METASTAZ'}];
-for(const d of extraDoors){box(2.5,2.8,.18,d.x,1.45,d.z,0xe8eef1);label(d.name,d.x,3.35,d.z-.13,true);box(2.2,.08,.25,d.x,.18,d.z-.4,0x547c91)}
+
+const labGlass=new THREE.MeshPhysicalMaterial({color:0xcce8ef,transparent:true,opacity:.34,roughness:.12,metalness:.12,side:THREE.DoubleSide});
+const labFrame=new THREE.MeshStandardMaterial({color:0x8299a5,metalness:.55,roughness:.35});
+function glassLabDoor(d){
+ const g=new THREE.Group();g.position.set(d.x,0,d.z);g.rotation.y=(Math.abs(d.x)>Math.abs(d.z))?Math.PI/2:0;scene.add(g);
+ for(const x of [-1.22,1.22]){const pane=new THREE.Mesh(new THREE.BoxGeometry(1.12,2.65,.09),labGlass);pane.position.set(x,1.42,0);pane.castShadow=true;g.add(pane);
+  const handle=new THREE.Mesh(new THREE.BoxGeometry(.045,.55,.07),labFrame);handle.position.set(x+(x<0?.48:-.48),1.4,-.07);g.add(handle);
+  for(const y of [.1,2.75]){const rail=new THREE.Mesh(new THREE.BoxGeometry(1.18,.055,.14),labFrame);rail.position.set(x,y,0);g.add(rail)}
+ }
+ for(const x of [-2.48,2.48]){const post=new THREE.Mesh(new THREE.BoxGeometry(.12,3.05,.2),labFrame);post.position.set(x,1.52,0);g.add(post)}
+ const top=new THREE.Mesh(new THREE.BoxGeometry(5.05,.12,.22),labFrame);top.position.y=3.05;g.add(top);
+ const sign=label(d.name,d.x,3.75,d.z-.15,true);return g;
+}
+for(const d of extraDoors){glassLabDoor(d);box(2.25,.07,.22,d.x,.08,d.z,0x547c91)}
+
 // Geniş, beyaz araştırma merkezine uygun çift cam kapı girişi.
 box(.34,5.9,.42,-4.35,2.95,-13.68,0x8fa3ae);
 box(.34,5.9,.42,4.35,2.95,-13.68,0x8fa3ae);
@@ -184,7 +209,7 @@ function goHall(){inCell=false;document.getElementById('cellPanel').style.displa
 document.getElementById('start').onclick=()=>{document.getElementById('welcome').style.display='none';lock()};
 document.getElementById('closeWelcome').onclick=()=>document.getElementById('welcome').style.display='none';
 const clock=new THREE.Clock();
-function animate(){requestAnimationFrame(animate);const t=clock.elapsedTime;researchers.forEach((p,i)=>{p.userData.workArms.forEach((arm,j)=>{arm.rotation.x=Math.sin(t*1.7+p.userData.phase+j)*.12;arm.rotation.z=(j?1:-1)*(.25+Math.sin(t*1.4+p.userData.phase)*.08)})});const dt=Math.min(clock.getDelta(),.04);if(locked&&!inCell){const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const move=new THREE.Vector3();if(keys.KeyW||keys.ArrowUp)move.add(forward);if(keys.KeyS||keys.ArrowDown)move.sub(forward);if(keys.KeyD||keys.ArrowRight)move.add(right);if(keys.KeyA||keys.ArrowLeft)move.sub(right);if(move.lengthSq()>0){move.normalize().multiplyScalar(3.4*dt);camera.position.add(move)}camera.position.x=Math.max(-15.5,Math.min(15.5,camera.position.x));camera.position.z=Math.max(-15.5,Math.min(15.5,camera.position.z));
+function animate(){requestAnimationFrame(animate);const t=clock.elapsedTime;hallHands.forEach((h,j)=>{h.position.y=-.34+Math.sin(t*1.5+j)*.008;h.rotation.z=(j?1:-1)*(.02+Math.sin(t*1.1+j)*.012)});researchers.forEach((p,i)=>{p.userData.workArms.forEach((arm,j)=>{arm.rotation.x=Math.sin(t*1.7+p.userData.phase+j)*.12;arm.rotation.z=(j?1:-1)*(.25+Math.sin(t*1.4+p.userData.phase)*.08)})});const dt=Math.min(clock.getDelta(),.04);if(locked&&!inCell){const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const move=new THREE.Vector3();if(keys.KeyW||keys.ArrowUp)move.add(forward);if(keys.KeyS||keys.ArrowDown)move.sub(forward);if(keys.KeyD||keys.ArrowRight)move.add(right);if(keys.KeyA||keys.ArrowLeft)move.sub(right);if(move.lengthSq()>0){move.normalize().multiplyScalar(3.4*dt);camera.position.add(move)}camera.position.x=Math.max(-15.5,Math.min(15.5,camera.position.x));camera.position.z=Math.max(-15.5,Math.min(15.5,camera.position.z));
 // Basit çarpışma: merkez bankosu ve çevre çalışma masaları.
 const obstacles=[{x:0,z:0,r:2.8},{x:-8,z:-4,r:1.5},{x:8,z:-4,r:1.5},{x:-8,z:5,r:1.5},{x:8,z:5,r:1.5}];for(const o of obstacles){const ox=camera.position.x-o.x,oz=camera.position.z-o.z,d=Math.hypot(ox,oz);if(d<o.r){const n=d||1;camera.position.x=o.x+ox/n*o.r;camera.position.z=o.z+oz/n*o.r}}camera.position.y=1.65}
 if(!inCell){const dx=camera.position.x-cellDoor.x,dz=camera.position.z-cellDoor.z;const nearCell=Math.hypot(dx,dz)<4.2&&camera.position.z< -8;const nearDna=Math.hypot(camera.position.x-13.2,camera.position.z)<4.2&&camera.position.x>8;const nearExtra=extraDoors.find(d=>Math.hypot(camera.position.x-d.x,camera.position.z-d.z)<4.2);dnaPrompt=nearDna;prompt.textContent=nearDna?'E — DNA ve Genetik Laboratuvarına gir':nearCell?'E — Hücre Laboratuvarına gir':nearExtra?'E — '+nearExtra.name+' laboratuvarına gir':'';prompt.style.display=(nearCell||nearDna||nearExtra)?'block':'none'}else prompt.style.display='none';
