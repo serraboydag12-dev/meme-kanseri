@@ -6,18 +6,22 @@
 </style></head><body>
 <div id="world"></div><header class="top"><a href="akademik.html">← ARAŞTIRMA MERKEZİ</a><a href="index.html">ANA SAYFA</a></header>
 <div class="cross"></div><div class="hud"><b>HÜCRE LABORATUVARI · 3B ARAŞTIRMA ALANI</b>W A S D: yürü · Fare: etrafa bak<br>E: baktığın masayı kullan · ESC: fareyi serbest bırak<br><span id="status">Bir araştırma masasına yaklaş ve nişangâhı masaya yönelt.</span></div><div class="prompt" id="prompt">E — Araştırma istasyonunu kullan</div>
-<div class="panel" id="station"><div class="sheet"><button class="close" id="close">Laboratuvara dön ✕</button><div class="view"><div class="station-tag" id="viewTag">3B BİYOLOJİK MODEL</div><canvas id="model"></canvas></div><section class="info"><div class="kicker" id="kicker">ARAŞTIRMA İSTASYONU</div><h2 id="heading">Hücre atlası</h2><p id="description"></p><div class="tools"><button class="action" id="zoomIn">＋ Yakınlaştır</button><button class="action" id="zoomOut">－ Uzaklaştır</button><button class="action" id="reset">Görünümü sıfırla</button></div><div class="parts" id="parts"></div><p id="detail">Modeli sürükleyerek döndür. Yapıları seçerek ayrıntılarını incele.</p><label for="notes" class="kicker">ARAŞTIRMA NOTLARI</label><textarea class="notes" id="notes" placeholder="Gözlemlerini buraya yaz..."></textarea><p class="hint">Bu, eğitim amaçlı dijital simülasyondur; gerçek deney veya tıbbi tanı değildir.</p></section></div></div>
+<div class="panel" id="station"><div class="sheet"><button class="close" id="close">Laboratuvara dön ✕</button><div class="view"><div class="station-tag" id="viewTag">3B BİYOLOJİK MODEL</div><canvas id="model"></canvas></div><section class="info"><div class="kicker" id="kicker">ARAŞTIRMA İSTASYONU</div><h2 id="heading">Hücre atlası</h2><p id="description"></p><div class="tools"><button class="action" id="zoomIn">＋ Yakınlaştır</button><button class="action" id="zoomOut">－ Uzaklaştır</button><button class="action" id="reset">Görünümü sıfırla</button></div><div class="parts" id="parts"></div><div id="specimenTools" style="display:none;margin:14px 0;padding:12px;border:1px solid #d5e0e5;border-radius:10px;background:#fff"><div class="kicker">MİKROSKOP ÖRNEK ARŞİVİ</div><div id="specimenButtons" class="tools" style="margin:8px 0"></div><div id="specimenAnalysis" style="font-size:12px;line-height:1.6;color:#536b79"></div></div><p id="detail">Modeli sürükleyerek döndür. Yapıları seçerek ayrıntılarını incele.</p><label for="notes" class="kicker">ARAŞTIRMA NOTLARI</label><textarea class="notes" id="notes" placeholder="Gözlemlerini buraya yaz..."></textarea><p class="hint">Bu, eğitim amaçlı dijital simülasyondur; gerçek deney veya tıbbi tanı değildir.</p></section></div></div>
 <div class="error" id="error"><div><h2>3B laboratuvar yüklenemedi</h2><p>Görüntüleme motoru yüklenirken bağlantı sorunu oluştu. Sayfayı yenileyebilirsin.</p><button class="action primary" onclick="location.reload()">Yeniden yükle</button></div></div>
 <script type="module">
 try{
 const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
 const world=document.querySelector('#world'),scene=new THREE.Scene();scene.background=new THREE.Color(0xe2eaee);scene.fog=new THREE.Fog(0xe2eaee,25,52);
 const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,100);camera.position.set(0,1.68,-4.45);
-scene.add(camera); // Kamera altındaki birinci şahıs ellerinin render edilebilmesi için kamera sahneye eklenir.\nconst renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;world.appendChild(renderer.domElement);
+scene.add(camera); // Kamera altındaki birinci şahıs ellerinin render edilebilmesi için kamera sahneye eklenir.
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;world.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xffffff,0x8499a4,2));const key=new THREE.DirectionalLight(0xffffff,2.6);key.position.set(-5,10,5);key.castShadow=true;scene.add(key);const fill=new THREE.PointLight(0xdceef5,28,30);fill.position.set(0,5,0);scene.add(fill);
 const mat=(c,r=.5,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 function mesh(g,m,x,y,z,parent=scene){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-const floor=mesh(new THREE.CylinderGeometry(14,14,.35,96),mat(0xe6ecef,.8),0,-.2,0);\n// Büyük laboratuvar zemini: dairesel derzler ve metal çevre şeritleri.\nfor(let r=2;r<=13;r+=2){const ring=mesh(new THREE.TorusGeometry(r,.012,6,128),mat(0xc8d4da,.8,.18),0,-.015,0);ring.rotation.x=Math.PI/2;}\nfor(let a=0;a<32;a++){const ang=a*Math.PI/16;const line=mesh(new THREE.BoxGeometry(.018,.008,25),mat(0xd4dee3,.9),0,-.012,0);line.rotation.y=ang;}const wall=mesh(new THREE.CylinderGeometry(14,14,6.5,96,1,true),mat(0xf9fbfc,.85),0,3,0);wall.material.side=THREE.BackSide;mesh(new THREE.CylinderGeometry(13.9,13.9,.2,96),mat(0xfafcfd),0,6.3,0);
+const floor=mesh(new THREE.CylinderGeometry(14,14,.35,96),mat(0xe6ecef,.8),0,-.2,0);
+// Büyük laboratuvar zemini: dairesel derzler ve metal çevre şeritleri.
+for(let r=2;r<=13;r+=2){const ring=mesh(new THREE.TorusGeometry(r,.012,6,128),mat(0xc8d4da,.8,.18),0,-.015,0);ring.rotation.x=Math.PI/2;}
+for(let a=0;a<32;a++){const ang=a*Math.PI/16;const line=mesh(new THREE.BoxGeometry(.018,.008,25),mat(0xd4dee3,.9),0,-.012,0);line.rotation.y=ang;}const wall=mesh(new THREE.CylinderGeometry(14,14,6.5,96,1,true),mat(0xf9fbfc,.85),0,3,0);wall.material.side=THREE.BackSide;mesh(new THREE.CylinderGeometry(13.9,13.9,.2,96),mat(0xfafcfd),0,6.3,0);
 for(let i=0;i<24;i++){const a=i*Math.PI/12,x=Math.sin(a)*13.35,z=Math.cos(a)*13.35;mesh(new THREE.BoxGeometry(1.12,4.5,.15),mat(0xd8e2e6,.35,.15),x,2.3,z);mesh(new THREE.BoxGeometry(1.05,.07,.2),mat(0x91a8b2,.3,.3),x,4.5,z)}
 for(let i=0;i<14;i++){const a=i*Math.PI/7,x=Math.sin(a)*8.5,z=Math.cos(a)*8.5;mesh(new THREE.BoxGeometry(2.5,.07,.55),new THREE.MeshBasicMaterial({color:0xffffff}),x,6.18,z)}
 mesh(new THREE.CylinderGeometry(1.4,1.6,.4,48),mat(0xc4d0d5,.3,.3),0,.05,0);
@@ -77,7 +81,7 @@ people.forEach((p,i)=>p.userData.arms.forEach((a,j)=>{a.rotation.x=Math.sin(perf
 renderer.render(scene,camera)}
 animate();
 document.querySelector('#close').onclick=()=>{document.querySelector('#station').classList.remove('open');hands.forEach(h=>h.visible=true);renderer.domElement.requestPointerLock?.()};
-let modelRenderer=null,modelScene=null,modelCamera=null,modelRoot=null,modelRay=null,modelParts=[],modelFrame=0,modelTopic='';
+let modelRenderer=null,modelScene=null,modelCamera=null,modelRoot=null,modelRay=null,modelParts=[],modelFrame=0,modelTopic='',selectedSpecimen='normal';
 const descriptions={
 membrane:'Hücre zarı fosfolipit çift tabakadan oluşur. Hidrofilik başlar sulu ortama, hidrofobik kuyruklar tabakanın iç kısmına yönelir. Zar proteinleri taşınma ve hücre iletişiminde görev alır.',
 cytoplasm:'Sitoplazma, organellerin yer aldığı hücre içi ortamdır. Sitozol ve hücre iskeletiyle birlikte hücre içi düzenin korunmasına katkı verir.',
@@ -101,7 +105,35 @@ function cell(){add('membrane',new THREE.SphereGeometry(2.15,64,48),m.mem,0,0,0,
 function nucleus(){add('nucleus',new THREE.SphereGeometry(1.55,64,48),m.nuc,0,0,0);add('nucleolus',new THREE.SphereGeometry(.48,36,28),m.nuc2,.25,.18,.9);for(let i=0;i<4;i++){const tor=add('pore',new THREE.TorusGeometry(1.57,.09,12,64),m.lipid,0,0,0);tor.rotation.x=i*Math.PI/2;tor.scale.set(1,1,.55)}for(let i=0;i<6;i++){const a=i*Math.PI/3;const dna=add('chromatin',new THREE.TorusKnotGeometry(.28,.07,90,10,2,3),m.dna,Math.cos(a)*.75,Math.sin(a)*.65,.25);dna.rotation.set(a,.4,a)}}
 function membrane(){for(let row=0;row<2;row++)for(let i=0;i<15;i++){const x=(i-7)*.25,y=row?-.14:.14;add('phospholipid',new THREE.SphereGeometry(.075,14,12),m.lipid,x,y,0);const tail=add('phospholipid',new THREE.CylinderGeometry(.025,.035,.25,10),m.mem,x,y+(row?-.17:.17),0);tail.rotation.z=(i%3-1)*.12}for(let i=0;i<5;i++){const p=add('protein',new THREE.CapsuleGeometry(.12,.46,8,16),m.protein,-1+i*.5,0,.05);p.rotation.z=(i%2)*.2}}
 function organelles(){for(let i=0;i<4;i++){const a=i*Math.PI/2,x=Math.cos(a)*1.1,y=Math.sin(a)*.7,o=add('mitochondria',new THREE.CapsuleGeometry(.2,.75,10,24),m.mito,x,y,0);o.rotation.z=a+.5;for(let j=0;j<5;j++)add('mitochondria',new THREE.TorusGeometry(.1,.025,8,18),m.lipid,x+(j-2)*.07,y,.16)}for(let i=0;i<5;i++){const o=add('er',new THREE.TorusGeometry(.6-i*.07,.055,10,48),m.er,-.2,.15,-.3);o.scale.set(1,.55,1)}for(let i=0;i<5;i++){const o=add('golgi',new THREE.TorusGeometry(.42-i*.06,.06,10,40),m.gol,.8,-.4+i*.13,.3);o.scale.set(1,.48,1)}for(let i=0;i<12;i++)add('ribosome',new THREE.SphereGeometry(.07,12,10),m.nuc2,Math.cos(i*2.4)*1.3,Math.sin(i*2.4)*.8,.45);for(let i=0;i<4;i++)add('lysosome',new THREE.SphereGeometry(.16,18,14),m.ves,-1+i*.6,-.9,.35)}
-function microscopeScene(){const board=mesh(new THREE.BoxGeometry(4.8,3.3,.12),mat(0xfafcfc),0,0,0,modelRoot);board.position.z=-.45;const tissue=new THREE.Group();modelRoot.add(tissue);for(let i=0;i<120;i++){const x=(Math.random()-.5)*4.3,y=(Math.random()-.5)*2.8;const shape=new THREE.EllipseCurve(x,y,.07+Math.random()*.13,.05+Math.random()*.12,0,Math.PI*2,false,0);const pts=shape.getPoints(18);const geo=new THREE.BufferGeometry().setFromPoints(pts);const line=new THREE.LineLoop(geo,new THREE.LineBasicMaterial({color:i%4===0?0x9b6b9e:0xd69aa8,transparent:true,opacity:.85}));tissue.add(line);const dot=mesh(new THREE.SphereGeometry(.035,10,8),mat(i%3===0?0x72568e:0xa77b9f),x,y,.12,tissue);dot.scale.set(1.2,.8,.5)}}
+const specimenInfo={
+normal:{title:'Normal meme dokusu · şematik',analysis:'Gözlem: Düzgün sınırlı kanal ve lobül yapıları, çevresinde düzenli bağ dokusu alanları görülür. Karşılaştırma odağı: kanal/lobül mimarisi ve düzenli hücresel dizilim.',pattern:'normal'},
+fibro:{title:'Fibroadenom · iyi huylu örnek şeması',analysis:'Gözlem: İyi huylu fibroepitelyal lezyonlarda kanal yapıları, artmış fibröz stroma içinde sıkışmış veya uzamış görünebilir. Karşılaştırma odağı: stromanın miktarı ve kanal biçimi.',pattern:'fibro'},
+ductal:{title:'İnvaziv duktal karsinom · eğitim şeması',analysis:'Gözlem: Bu temsili şemada düzensiz kanal/küme biçimleri ve çevre dokuya yayılan hücre grupları vurgulanır. Karşılaştırma odağı: mimari düzensizlik ve doku sınırlarının değişimi. Bu çizim tanı koydurmaz.',pattern:'ductal'},
+adipose:{title:'Yağ dokusu · karşılaştırma örneği',analysis:'Gözlem: Büyük, açık görünümlü yağ hücresi boşlukları ve ince aralardaki bağ dokusu seçilir. Karşılaştırma odağı: yağ hücrelerinin geniş alan kaplaması ve çekirdeklerin kenara itilmiş görünümüdür.',pattern:'adipose'}
+};
+function drawSpecimen(){
+ while(modelRoot.children.length){const o=modelRoot.children.pop();if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}}
+ modelParts=[];const info=specimenInfo[selectedSpecimen];
+ const board=new THREE.Mesh(new THREE.BoxGeometry(4.8,3.3,.12),mat(0xfafcfc));board.position.z=-.45;modelRoot.add(board);
+ const tissue=new THREE.Group();modelRoot.add(tissue);
+ const outline=(x,y,rx,ry,color)=>{const curve=new THREE.EllipseCurve(x,y,rx,ry,0,Math.PI*2,false,0);const geo=new THREE.BufferGeometry().setFromPoints(curve.getPoints(32));const line=new THREE.LineLoop(geo,new THREE.LineBasicMaterial({color,transparent:true,opacity:.9}));line.position.z=.12;tissue.add(line)};
+ const dot=(x,y,color=0x795a91,size=.045)=>{const o=new THREE.Mesh(new THREE.CircleGeometry(size,12),new THREE.MeshBasicMaterial({color}));o.position.set(x,y,.15);tissue.add(o)};
+ if(selectedSpecimen==='normal'){
+   for(let row=0;row<3;row++)for(let col=0;col<4;col++){const x=(col-1.5)*.92+(row%2)*.18,y=(row-1)*.78;outline(x,y,.29,.22,0xb77c9c);outline(x,y,.12,.085,0x8c679f);for(let n=0;n<9;n++){const a=n*Math.PI*2/9;dot(x+Math.cos(a)*.2,y+Math.sin(a)*.14,0x795b91,.035)}}
+ }else if(selectedSpecimen==='fibro'){
+   for(let i=0;i<7;i++){const x=(i%3-1)*1.15,y=(Math.floor(i/3)-1)*.78;outline(x,y,.42,.28,0xb77c9c);outline(x,y,.13,.09,0x8c679f);for(let n=0;n<22;n++){const a=n*2.4,r=.2+(n%4)*.035;dot(x+Math.cos(a)*r,y+Math.sin(a)*r,0x9b6b9e,.028)}}
+   for(let i=0;i<45;i++){const x=(Math.random()-.5)*4,y=(Math.random()-.5)*2.6;outline(x,y,.09,.018,0xc28a9d)}
+ }else if(selectedSpecimen==='ductal'){
+   for(let i=0;i<11;i++){const x=(Math.random()-.5)*3.7,y=(Math.random()-.5)*2.4;const rx=.12+Math.random()*.2,ry=.1+Math.random()*.18;outline(x,y,rx,ry,0x80558f);for(let n=0;n<8;n++){const a=n*Math.PI/4;dot(x+Math.cos(a)*rx*.7,y+Math.sin(a)*ry*.7,0x69477f,.05)}}
+   for(let i=0;i<30;i++){const x=(Math.random()-.5)*4.1,y=(Math.random()-.5)*2.7;dot(x,y,0x80558f,.035)}
+ }else{
+   for(let i=0;i<22;i++){const x=(Math.random()-.5)*4.1,y=(Math.random()-.5)*2.7;outline(x,y,.24+Math.random()*.12,.2+Math.random()*.1,0xd6a7a0);dot(x+.13,y+.06,0x795b91,.035)}
+ }
+ document.querySelector('#specimenAnalysis').textContent=info.analysis;
+ document.querySelectorAll('[data-specimen]').forEach(b=>b.classList.toggle('primary',b.dataset.specimen===selectedSpecimen));
+ document.querySelector('#detail').textContent=info.title;
+}
+function microscopeScene(){drawSpecimen();}
 if(topic==='cell'||topic==='organelles')cell();if(topic==='nucleus')nucleus();if(topic==='membrane')membrane();if(topic==='microscope')microscopeScene();
 const sets={
 cell:[['membrane','Hücre zarı'],['cytoplasm','Sitoplazma'],['nucleus','Çekirdek'],['mitochondria','Mitokondri'],['er','Endoplazmik retikulum'],['golgi','Golgi aygıtı'],['ribosome','Ribozom'],['lysosome','Lizozom']],
@@ -111,6 +143,12 @@ membrane:[['phospholipid','Fosfolipit'],['protein','Zar proteini']],
 microscope:[['tissue','Doku görüntüsü'],['magnification','Büyütme']]
 };
 const parts=document.querySelector('#parts');parts.replaceChildren();(sets[topic]||sets.cell).forEach(([k,label])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>selectPart(k);parts.append(b)});
+const specimenTools=document.querySelector('#specimenTools');
+specimenTools.style.display=topic==='microscope'?'block':'none';
+if(topic==='microscope'){
+ const specimenButtons=document.querySelector('#specimenButtons');specimenButtons.replaceChildren();
+ [['normal','Normal meme'],['fibro','Fibroadenom'],['ductal','İnvaziv duktal'],['adipose','Yağ dokusu']].forEach(([id,label])=>{const b=document.createElement('button');b.className='action';b.textContent=label;b.dataset.specimen=id;b.onclick=()=>{selectedSpecimen=id;drawSpecimen()};specimenButtons.append(b)});
+}
 const titles={cell:'HÜCRE ATLASI',organelles:'ORGANELLER',nucleus:'ÇEKİRDEK & DNA',membrane:'HÜCRE ZARI',microscope:'DİJİTAL MİKROSKOP'};
 document.querySelector('#viewTag').textContent=topic==='microscope'?'TEMSiLİ DOKU KESİTİ':'ETKİLEŞİMLİ 3B MODEL';
 document.querySelector('#kicker').textContent=activeStation.topic;document.querySelector('#heading').textContent=titles[topic];document.querySelector('#description').textContent=activeStation.desc;
