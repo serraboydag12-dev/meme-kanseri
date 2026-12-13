@@ -145,7 +145,9 @@ tabButtons.forEach(button=>button.addEventListener('click',()=>{
 }));
 const imageSamples={
   normal:{title:'Normal meme dokusu — H&E boyama',caption:'Normal meme dokusunun gerçek histolojik kesiti. H&E, hematoksilen ve eozin boyamasıdır.',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Normal_breast_histology.png?width=1600',alt:'Normal meme dokusu histoloji mikrografı',source:'Görsel: Mikael Häggström, Wikimedia Commons. CC BY 4.0.',link:'https://commons.wikimedia.org/wiki/File:Normal_breast_histology.png'},
-  tumor:{title:'Meme tümörü dokusu — H&E boyama',caption:'Meme tümörü dokusundan gerçek tüm-kesit mikrografı. Bu görsel tek başına tanı koymak için kullanılamaz.',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Whole_slide_image_of_H%26E_stained_breast_tumour_tissue.png?width=1600',alt:'H&E boyalı meme tümörü histoloji kesiti',source:'Görsel: Kajsa Møllersen ve Masoud Tafavogghi, Wikimedia Commons. CC BY-SA 4.0.',link:'https://commons.wikimedia.org/wiki/File:Whole_slide_image_of_H%26E_stained_breast_tumour_tissue.png'}
+  tumor:{title:'Meme tümörü dokusu — H&E boyama',caption:'Meme tümörü dokusundan gerçek tüm-kesit mikrografı. Bu görsel tek başına tanı koymak için kullanılamaz.',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Whole_slide_image_of_H%26E_stained_breast_tumour_tissue.png?width=1600',alt:'H&E boyalı meme tümörü histoloji kesiti',source:'Görsel: Kajsa Møllersen ve Masoud Tafavogghi, Wikimedia Commons. CC BY-SA 4.0.',link:'https://commons.wikimedia.org/wiki/File:Whole_slide_image_of_H%26E_stained_breast_tumour_tissue.png'},
+  cancerCells:{title:'Meme kanseri hücreleri — H&E',caption:'Ulusal Kanser Enstitüsü arşivinden gerçek histolojik görüntü. Görseldeki tek alan tanı koymak için yeterli değildir.',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Breast_cancer_cells.jpg?width=1600',alt:'H&E boyalı meme kanseri hücreleri mikrografı',source:'Görsel: Dr. Cecil Fox / National Cancer Institute, Wikimedia Commons. Kamu malı.',link:'https://commons.wikimedia.org/wiki/File:Breast_cancer_cells.jpg'},
+  lactating:{title:'Laktasyon dönemi meme dokusu — H&E',caption:'Laktasyon dönemindeki meme dokusunun histolojik görünümü; normal meme dokusunun farklı fizyolojik durumunu gösteren karşılaştırma örneği.',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Histology_of_lactating_breast.jpg?width=1400',alt:'Laktasyon dönemi meme dokusu H&E mikrografı',source:'Görsel: Mikael Häggström, Wikimedia Commons; Michigan Histology kaynaklı.',link:'https://commons.wikimedia.org/wiki/File:Histology_of_lactating_breast.jpg'}
 };
 let activeSample='normal';
 function setSample(key){
@@ -232,7 +234,7 @@ function addMesh(geometry,material,position,scale,part){
  const mesh=new THREE.Mesh(geometry,material);mesh.position.set(position[0],position[1],position[2]);if(scale)mesh.scale.set(scale[0],scale[1],scale[2]);mesh.userData.part=part;cell.add(mesh);clickable.push(mesh);return mesh;
 }
 function partMaterial(color,roughness=.38,metalness=.04){return new THREE.MeshStandardMaterial({color,roughness,metalness})}
-const cytoplasm=addMesh(new THREE.SphereGeometry(4.65,64,48,0,Math.PI*1.72),new THREE.MeshPhysicalMaterial({color:0x9bd1df,transparent:true,opacity:.32,roughness:.28,metalness:0,side:THREE.DoubleSide,depthWrite:false}),[0,0,0],[1.12,.82,.73],'cytoplasm');
+const cytoplasm=addMesh(new THREE.SphereGeometry(4.65,64,48,0,Math.PI*1.5),new THREE.MeshPhysicalMaterial({color:0x9bd1df,transparent:true,opacity:.32,roughness:.28,metalness:0,side:THREE.DoubleSide,depthWrite:false}),[0,0,0],[1.12,.82,.73],'cytoplasm');
 const membrane=addMesh(new THREE.SphereGeometry(4.95,64,48,0,Math.PI*1.72),new THREE.MeshPhysicalMaterial({color:0x5c9bb5,transparent:true,opacity:.23,roughness:.22,metalness:.1,side:THREE.DoubleSide,depthWrite:false}),[0,0,0],[1.12,.82,.73],'membrane');
 const nucleus=addMesh(new THREE.SphereGeometry(1.42,48,36),partMaterial(0x746bb0,.28),[.2,.1,.1],[1.05,1,.92],'nucleus');
 // Şeffaf zar ve sitoplazma, iç organellere tıklamayı engellemesin.
@@ -286,7 +288,7 @@ document.getElementById('zoomOut').addEventListener('click',()=>{radius=Math.min
 let nucleusOnly=false;
 function setNucleusOnly(on){
  nucleusOnly=on;
- cell.children.forEach(obj=>{if(obj.userData.part)obj.visible=!on||obj.userData.part==='nucleus'||obj.userData.part==='nucleolus'});
+ cell.traverse(obj=>{if(obj.isMesh&&obj.userData.part)obj.visible=!on||obj.userData.part==='nucleus'||obj.userData.part==='nucleolus'});
  if(on){target.set(.2,.1,.1);radius=4.1;document.getElementById('partName').textContent='Çekirdek — büyütülmüş görünüm';document.getElementById('partDesc').textContent='Çekirdeğin zarfını ve içindeki çekirdekçiği ayrı ayrı incele. Bu yakın görünüm, hücre içindeki gerçek boyut oranını temsil etmez.'}
  updateCamera();
 }
