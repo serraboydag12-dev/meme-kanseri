@@ -2,37 +2,37 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7eeeb">
+<meta name="theme-color" content="#f1f3f4">
 <title>Akademik Araştırma Merkezi | Hücre Laboratuvarı</title>
 <link rel="stylesheet" href="lab.css">
 <style>
-:root{--ink:#302832;--rose:#a95d78;--gold:#b99a69}
+:root{--ink:#302832;--rose:#607786;--gold:#b99a69}
 *{box-sizing:border-box}body{margin:0;background:#17171b;color:#fff;font-family:'DM Sans',system-ui,sans-serif;overflow:hidden}
 #world{position:fixed;inset:0}canvas{display:block}
 .topbar{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:13px 22px;background:linear-gradient(#17171bdc,transparent);pointer-events:none}
 .topbar a,.topbar span{pointer-events:auto;color:#fff;text-decoration:none;text-shadow:0 2px 8px #000;font-size:14px}
 .brand{font-weight:800;letter-spacing:.04em}.brand small{display:block;font-size:10px;opacity:.75;font-weight:500}
 .hud{position:fixed;z-index:4;left:22px;top:88px;max-width:280px;padding:15px 17px;border:1px solid #ffffff36;border-radius:14px;background:#211e20c9;backdrop-filter:blur(12px);box-shadow:0 12px 35px #0003}
-.eyebrow{font-size:10px;letter-spacing:.18em;color:#e5bdc9;font-weight:800}.hud h1{font:800 22px/1.15 Manrope,system-ui;margin:7px 0}.hud p{font-size:12px;line-height:1.55;color:#e2dadd;margin:7px 0 0}
+.eyebrow{font-size:10px;letter-spacing:.18em;color:#d5dce1;font-weight:800}.hud h1{font:800 22px/1.15 Manrope,system-ui;margin:7px 0}.hud p{font-size:12px;line-height:1.55;color:#e2dadd;margin:7px 0 0}
 .controls{position:fixed;z-index:4;bottom:20px;left:22px;padding:11px 14px;border-radius:12px;background:#211e20c9;border:1px solid #ffffff36;color:#f7edf0;font-size:11px;line-height:1.7}
 .controls b{color:#f2cbd7}.crosshair{position:fixed;z-index:3;left:50%;top:50%;width:8px;height:8px;border:1px solid #fff;border-radius:50%;transform:translate(-50%,-50%);opacity:.8;pointer-events:none}
-.prompt{position:fixed;z-index:6;left:50%;bottom:82px;transform:translateX(-50%);padding:10px 16px;border-radius:30px;background:#fff8f1;color:#49323d;font-size:13px;font-weight:800;box-shadow:0 8px 24px #0003;display:none;white-space:nowrap}
+.prompt{position:fixed;z-index:6;left:50%;bottom:82px;transform:translateX(-50%);padding:10px 16px;border-radius:30px;background:#f5f7f8;color:#35424a;font-size:13px;font-weight:800;box-shadow:0 8px 24px #0003;display:none;white-space:nowrap}
 .overlay{position:fixed;z-index:10;inset:0;background:#17171bdc;display:grid;place-items:center;padding:20px}
-.panel{width:min(580px,100%);max-height:85vh;overflow:auto;background:#fffaf6;color:#352b30;border:1px solid #d9c3ca;border-radius:22px;padding:26px;box-shadow:0 24px 90px #0008}
-.panel h2{font:800 27px/1.15 Manrope,system-ui;margin:8px 0}.panel p{color:#766971;line-height:1.6}.panel .tag{font-size:10px;letter-spacing:.15em;color:#98516c;font-weight:800}.panel button{border:0;border-radius:999px;padding:11px 17px;background:#914a66;color:white;font-weight:800;cursor:pointer;margin:6px 6px 0 0}.panel button.secondary{background:#eadde1;color:#593b49}
-.option{padding:13px 14px;margin:10px 0;border:1px solid #e5d2d8;border-radius:13px;background:#fff}.option strong{display:block;margin-bottom:4px}.option span{font-size:13px;color:#786b72}
-#toast{position:fixed;z-index:8;top:75px;left:50%;transform:translateX(-50%);background:#fff8f1;color:#4c3740;border-radius:20px;padding:9px 14px;font-size:12px;display:none}
+.panel{width:min(580px,100%);max-height:85vh;overflow:auto;background:#fffaf6;color:#303a40;border:1px solid #d9c3ca;border-radius:22px;padding:26px;box-shadow:0 24px 90px #0008}
+.panel h2{font:800 27px/1.15 Manrope,system-ui;margin:8px 0}.panel p{color:#68757c;line-height:1.6}.panel .tag{font-size:10px;letter-spacing:.15em;color:#536c79;font-weight:800}.panel button{border:0;border-radius:999px;padding:11px 17px;background:#4e6572;color:white;font-weight:800;cursor:pointer;margin:6px 6px 0 0}.panel button.secondary{background:#e2e7e9;color:#40545f}
+.option{padding:13px 14px;margin:10px 0;border:1px solid #d7dfe2;border-radius:13px;background:#fff}.option strong{display:block;margin-bottom:4px}.option span{font-size:13px;color:#786b72}
+#toast{position:fixed;z-index:8;top:75px;left:50%;transform:translateX(-50%);background:#f5f7f8;color:#35434b;border-radius:20px;padding:9px 14px;font-size:12px;display:none}
 @media(max-width:600px){.hud{left:12px;top:75px;max-width:220px}.hud h1{font-size:18px}.controls{left:12px;bottom:12px;max-width:calc(100% - 24px)}.topbar{padding:12px}}
 </style>
 </head>
 <body>
 <div id="world" aria-label="Birinci şahıs 3B araştırma laboratuvarı"></div>
 <header class="topbar"><a class="brand" href="laboratuvar.html">Meme Kanseri <small>DİJİTAL BİYOLOJİ ARAŞTIRMA MERKEZİ</small></a><a href="index.html">Ana site ↗</a></header>
-<section class="hud"><div class="eyebrow">BİRİNCİ ŞAHIS • 3B ORTAM</div><h1 id="roomTitle">Akademik Araştırma Merkezi</h1><p id="roomDesc">Dairesel araştırma salonundasın. Hücre Laboratuvarı şimdilik açık olan tek istasyon.</p></section>
+<section class="hud"><div class="eyebrow">BİRİNCİ ŞAHIS • 3B ORTAM</div><h1 id="roomTitle">Akademik Araştırma Merkezi</h1><p id="roomDesc">Dairesel araştırma salonundasın. Nötr tonlarda, gerçekçi bir biyoloji laboratuvarı. Şimdilik yalnızca Hücre Laboratuvarı açık.</p></section>
 <div class="crosshair"></div><div class="prompt" id="prompt">E — Hücre Laboratuvarına gir</div>
 <div class="controls"><b>HAREKET</b><br>W A S D : Yürü &nbsp; • &nbsp; Fare: Etrafa bak<br>E : Önündeki istasyona gir &nbsp; • &nbsp; ESC: Fareyi serbest bırak<br><span style="opacity:.7">Başlamak için ekrana tıkla.</span></div>
 <div id="toast"></div>
-<div class="overlay" id="welcome"><div class="panel"><div class="tag">DİJİTAL ARAŞTIRMA MERKEZİ</div><h2>Akademik laboratuvara hoş geldin.</h2><p>Bu ilk geliştirme sürümünde dairesel araştırma salonunda birinci şahıs olarak dolaşabilirsin. Hücre Laboratuvarı aktif; diğer istasyonlar şimdilik tanıtım tabelası olarak duruyor.</p><div class="option"><strong>Kontroller</strong><span>WASD ile yürü, fareyle çevrene bak. Hücre Laboratuvarı girişine yaklaşınca E tuşuna bas.</span></div><button id="start">Laboratuvara gir</button><button class="secondary" id="closeWelcome">Şimdilik incele</button></div></div>
+<div class="overlay" id="welcome"><div class="panel"><div class="tag">DİJİTAL BİYOLOJİ ARAŞTIRMA MERKEZİ</div><h2>Akademik laboratuvara hoş geldin.</h2><p>Bu ilk geliştirme sürümünde dairesel araştırma salonunda birinci şahıs olarak dolaşabilirsin. Hücre Laboratuvarı aktif; diğer istasyonlar şimdilik tanıtım tabelası olarak duruyor.</p><div class="option"><strong>Kontroller</strong><span>WASD ile yürü, fareyle çevrene bak. Hücre Laboratuvarı girişine yaklaşınca E tuşuna bas.</span></div><button id="start">Laboratuvara gir</button><button class="secondary" id="closeWelcome">Şimdilik incele</button></div></div>
 <div class="overlay" id="cellPanel" style="display:none"><div class="panel"><div class="tag">İSTASYON 01 • AKTİF</div><h2>Hücre Laboratuvarı</h2><p>Bu laboratuvarda hücre biyolojisini farklı araştırma araçlarıyla inceleyeceksin. İlk aşamada üç çalışma masası bulunuyor.</p>
 <div class="option"><strong>01 — Mikroskopla gerçek hücre görüntülerini incele</strong><span>Bilimsel görüntü koleksiyonu, yakınlaştırma ve yapı etiketleme aracı bir sonraki geliştirme adımında bağlanacak.</span></div>
 <div class="option"><strong>02 — Hücrenin yapısını keşfet</strong><span>Hücre zarı, çekirdek ve organellerin etkileşimli modeli.</span></div>
@@ -55,7 +55,7 @@ const wall=new THREE.Mesh(new THREE.CylinderGeometry(11,11,6.5,64,1,true),wallMa
 const ceiling=new THREE.Mesh(new THREE.CylinderGeometry(10.95,10.95,.22,64),new THREE.MeshStandardMaterial({color:0xf3eee9,roughness:.8}));ceiling.position.y=6.35;scene.add(ceiling);
 function box(w,h,d,x,y,z,color,rough=.65){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,roughness:rough}));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
 function cylinder(rt,rb,h,x,y,z,color){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,32),new THREE.MeshStandardMaterial({color,roughness:.55}));m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m}
-function label(text,x,y,z,active=false){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle=active?'#6e3d50':'#575054';ctx.fillRect(0,0,512,128);ctx.fillStyle='#fffaf5';ctx.font='bold 38px Arial';ctx.textAlign='center';ctx.fillText(text,256,78);const tex=new THREE.CanvasTexture(c);const mesh=new THREE.Mesh(new THREE.PlaneGeometry(3.2,.8),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));mesh.position.set(x,y,z);mesh.lookAt(0,y,0);scene.add(mesh);return mesh}
+function label(text,x,y,z,active=false){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle=active?'#405460':'#575054';ctx.fillRect(0,0,512,128);ctx.fillStyle='#f8fafb';ctx.font='bold 38px Arial';ctx.textAlign='center';ctx.fillText(text,256,78);const tex=new THREE.CanvasTexture(c);const mesh=new THREE.Mesh(new THREE.PlaneGeometry(3.2,.8),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));mesh.position.set(x,y,z);mesh.lookAt(0,y,0);scene.add(mesh);return mesh}
 function desk(x,z,angle=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=angle;scene.add(g);const top=new THREE.Mesh(new THREE.BoxGeometry(2.6,.16,1.15),new THREE.MeshStandardMaterial({color:0xf1e9e1,roughness:.4}));top.position.y=1.05;top.castShadow=true;g.add(top);for(const sx of [-1,1])for(const sz of [-1,1]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.09,1,.09),new THREE.MeshStandardMaterial({color:0x777174,metalness:.45,roughness:.4}));leg.position.set(sx*1.15,.5,sz*.48);g.add(leg)}return g}
 function microscope(x,z){const base=box(.65,.12,.48,x,1.2,z,0x77777b);const arm=cylinder(.07,.1,.72,x,1.58,z,0x77777b);arm.rotation.z=-.35;box(.16,.16,.45,x+.18,1.9,z,0x514e52);cylinder(.13,.13,.35,x-.12,1.35,z,0xaaa0a0)}
 // Ring details and ceiling light panels
