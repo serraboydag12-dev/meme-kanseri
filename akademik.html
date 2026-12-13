@@ -97,7 +97,7 @@ document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockEl
 document.addEventListener('mousemove',e=>{if(!locked)return;yaw-=e.movementX*.0022;pitch-=e.movementY*.0018;pitch=Math.max(-1.15,Math.min(1.15,pitch));camera.rotation.set(pitch,yaw,0,'YXZ')});
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE'&&prompt.style.display==='block'){if(!inCell){inCell=true;document.getElementById('cellPanel').style.display='grid';document.exitPointerLock?.()} }});
 document.addEventListener('keyup',e=>keys[e.code]=false);
-function goHall(){inCell=false;document.getElementById('cellPanel').style.display='none';camera.position.set(0,1.65,12);yaw=0;camera.rotation.set(0,0,0);notify('Araştırma salonuna döndün.')}
+function goHall(){inCell=false;document.getElementById('cellPanel').style.display='none';camera.position.set(0,1.65,12);yaw=0;camera.rotation.set(0,0,0);notify('Araştırma salonuna döndün.');lock()}
 document.getElementById('backToHall').onclick=goHall;document.getElementById('closeCell').onclick=()=>{document.getElementById('cellPanel').style.display='none';lock()};
 document.getElementById('start').onclick=()=>{document.getElementById('welcome').style.display='none';lock()};
 document.getElementById('closeWelcome').onclick=()=>document.getElementById('welcome').style.display='none';
