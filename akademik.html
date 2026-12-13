@@ -39,6 +39,22 @@
 <div class="option"><strong>03 — Hücre tiplerini karşılaştır</strong><span>Hayvan, bitki, mantar ve bakteri hücrelerinin karşılaştırmalı incelemesi.</span></div>
 <p><b>Bilimsel not:</b> Bu menü şu an çalışma alanlarının başlangıç tasarımıdır; henüz gerçek mikroskopi verisi veya deney sonucu göstermez.</p>
 <button id="backToHall">Araştırma salonuna dön</button><button class="secondary" id="closeCell">Kapat</button></div></div>
+<script>
+/* Arayüz düğmeleri 3B kütüphanesi yüklenemese bile çalışsın. */
+document.addEventListener('DOMContentLoaded', () => {
+  const welcome = document.getElementById('welcome');
+  const start = document.getElementById('start');
+  const close = document.getElementById('closeWelcome');
+  if (start) start.addEventListener('click', () => {
+    if (welcome) welcome.style.display = 'none';
+    const canvas = document.querySelector('#world canvas');
+    if (canvas && canvas.requestPointerLock) canvas.requestPointerLock();
+  });
+  if (close) close.addEventListener('click', () => {
+    if (welcome) welcome.style.display = 'none';
+  });
+});
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const host=document.getElementById('world');
