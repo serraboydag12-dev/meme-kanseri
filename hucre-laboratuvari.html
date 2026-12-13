@@ -26,11 +26,10 @@ for(let i=0;i<24;i++){const a=i*Math.PI/12,x=Math.sin(a)*13.35,z=Math.cos(a)*13.
 for(let i=0;i<14;i++){const a=i*Math.PI/7,x=Math.sin(a)*8.5,z=Math.cos(a)*8.5;mesh(new THREE.BoxGeometry(2.5,.07,.55),new THREE.MeshBasicMaterial({color:0xffffff}),x,6.18,z)}
 mesh(new THREE.CylinderGeometry(1.4,1.6,.4,48),mat(0xc4d0d5,.3,.3),0,.05,0);
 const stations=[
-{id:'cell',name:'HÜCRE ATLASI',topic:'01 · HÜCRENİN GENEL YAPISI',desc:'Hayvan hücresinin genel organizasyonunu, hücre zarını, sitoplazmayı ve organellerin konumlarını keşfet.',x:0,z:-6.8,c:0x699bb0},
-{id:'organelles',name:'ORGANELLER',topic:'02 · ORGANEL İNCELEMESİ',desc:'Mitokondri, endoplazmik retikulum, Golgi aygıtı, ribozom ve lizozom gibi yapıların biçimlerini ve görevlerini karşılaştır.',x:6.6,z:-1.5,c:0x79a78f},
-{id:'nucleus',name:'ÇEKİRDEK & DNA',topic:'03 · GENETİK MATERYAL',desc:'Çekirdek zarfını, çekirdekçik ve kromatin yapısını büyütülmüş ayrı bir görünümde incele.',x:4.6,z:5.3,c:0x9585ad},
-{id:'membrane',name:'HÜCRE ZARI',topic:'04 · MADDE ALIŞVERİŞİ',desc:'Fosfolipit çift tabakayı, zar proteinlerini ve seçici geçirgenlik fikrini katmanlı model üzerinde incele.',x:-4.6,z:5.3,c:0xc39b73},
-{id:'microscope',name:'DİJİTAL MİKROSKOP',topic:'05 · DOKU GÖRÜNTÜLERİ',desc:'Eğitim amaçlı temsili doku kesitlerini farklı büyütmelerde gözlemle; gerçek hasta görüntüsü değildir.',x:-6.6,z:-1.5,c:0x7e9aa9}
+{id:'cell',name:'HÜCRE ATLASI',topic:'01 · BİLİMSEL HÜCRE KESİTİ',desc:'Hayvan hücresini bilimsel kesit, gerçekçi doku ve katmanlı atlas görünümlerinde keşfet. Modeli döndür, yakınlaştır ve organelleri seç.',x:0,z:-6.8,c:0x699bb0},
+{id:'organelles',name:'ORGANEL İNCELEME',topic:'02 · AYRINTILI 3B ORGANELLER',desc:'Organelleri tek tek büyütülmüş 3B model ve akademik açıklama paneliyle incele; farklı açılardan döndür ve yakınlaştır.',x:6.6,z:-1.5,c:0x79a78f},
+{id:'microscope',name:'MİKROSKOP MASASI',topic:'03 · MİKROSKOP VE BÜYÜTME',desc:'Mikroskop görüntülerini büyütme kontrolleriyle incele. Örnekler eğitim amaçlıdır; tek başına tanı koymak için kullanılamaz.',x:-6.6,z:-1.5,c:0x7e9aa9},
+{id:'analysis',name:'KARŞILAŞTIRMALI ANALİZ',topic:'04 · DOKU KARŞILAŞTIRMASI',desc:'Normal meme dokusu, iyi huylu örnekler ve farklı tümör tiplerinin histolojik özelliklerini eğitim amacıyla karşılaştır.',x:0,z:6.6,c:0xb28b9c}
 ];
 const interactables=[];
 function desk(s){const g=new THREE.Group();g.position.set(s.x,0,s.z);g.rotation.y=Math.atan2(-s.x,-s.z);scene.add(g);
@@ -188,32 +187,32 @@ function drawSpecimen(){
  document.querySelector('#detail').textContent=info.title;
 }
 function microscopeScene(){drawSpecimen();}
-if(topic==='cell'||topic==='organelles')cell();if(topic==='nucleus')nucleus();if(topic==='membrane')membrane();if(topic==='microscope')microscopeScene();
+if(topic==='cell'||topic==='organelles')cell();if(topic==='nucleus')nucleus();if(topic==='membrane')membrane();if(topic==='microscope'||topic==='analysis')microscopeScene();
 const sets={
 cell:[['membrane','Hücre zarı'],['cytoplasm','Sitoplazma'],['nucleus','Çekirdek'],['mitochondria','Mitokondri'],['er','Endoplazmik retikulum'],['golgi','Golgi aygıtı'],['ribosome','Ribozom'],['lysosome','Lizozom']],
 organelles:[['mitochondria','Mitokondri'],['er','Endoplazmik retikulum'],['golgi','Golgi aygıtı'],['ribosome','Ribozom'],['lysosome','Lizozom']],
 nucleus:[['nucleus','Çekirdek zarfı'],['nucleolus','Çekirdekçik'],['chromatin','Kromatin'],['pore','Çekirdek poru']],
 membrane:[['phospholipid','Fosfolipit'],['protein','Zar proteini']],
-microscope:[['tissue','Doku görüntüsü'],['magnification','Büyütme']]
+microscope:[['tissue','Doku görüntüsü'],['magnification','Büyütme']],analysis:[['tissue','Doku görüntüsü'],['magnification','Büyütme']]
 };
 const parts=document.querySelector('#parts');parts.replaceChildren();(sets[topic]||sets.cell).forEach(([k,label])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>selectPart(k);parts.append(b)});
 const specimenTools=document.querySelector('#specimenTools');
-specimenTools.style.display=topic==='microscope'?'block':'none';
+specimenTools.style.display=(topic==='microscope'||topic==='analysis')?'block':'none';
 if(topic==='microscope'){
  const specimenButtons=document.querySelector('#specimenButtons');specimenButtons.replaceChildren();
  [['normal','Normal meme'],['fibro','Fibroadenom'],['ductal','İnvaziv duktal'],['adipose','Yağ dokusu']].forEach(([id,label])=>{const b=document.createElement('button');b.className='action';b.textContent=label;b.dataset.specimen=id;b.onclick=()=>{selectedSpecimen=id;drawSpecimen()};specimenButtons.append(b)});
 }
-const titles={cell:'HÜCRE ATLASI',organelles:'ORGANELLER',nucleus:'ÇEKİRDEK & DNA',membrane:'HÜCRE ZARI',microscope:'DİJİTAL MİKROSKOP'};
-document.querySelector('#viewTag').textContent=topic==='microscope'?'TEMSiLİ DOKU KESİTİ':'ETKİLEŞİMLİ 3B MODEL';
+const titles={cell:'HÜCRE ATLASI',organelles:'ORGANELLER',nucleus:'ÇEKİRDEK & DNA',membrane:'HÜCRE ZARI',microscope:'MİKROSKOP MASASI',analysis:'KARŞILAŞTIRMALI ANALİZ'};
+document.querySelector('#viewTag').textContent=(topic==='microscope'||topic==='analysis')?'DOKU GÖRÜNTÜSÜ':'ETKİLEŞİMLİ 3B MODEL';
 document.querySelector('#kicker').textContent=activeStation.topic;document.querySelector('#heading').textContent=titles[topic];document.querySelector('#description').textContent=activeStation.desc;
 modelRay=new THREE.Raycaster();let dragging=false,lastX=0,lastY=0;canvas.onpointerdown=e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)};canvas.onpointerup=()=>dragging=false;canvas.onpointercancel=()=>dragging=false;canvas.onpointermove=e=>{if(dragging){modelRoot.rotation.y+=(e.clientX-lastX)*.008;modelRoot.rotation.x+=(e.clientY-lastY)*.008;lastX=e.clientX;lastY=e.clientY}};canvas.onwheel=e=>{modelCamera.position.z=Math.max(2.8,Math.min(13,modelCamera.position.z+e.deltaY*.008))};canvas.onclick=e=>{if(dragging)return;const r=canvas.getBoundingClientRect();modelRay.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1)),modelCamera);const hit=modelRay.intersectObjects(modelParts,true)[0];if(hit)selectPart(hit.object.userData.key)};
-if(topic==='nucleus')modelCamera.position.set(0,.2,5.2);if(topic==='membrane')modelCamera.position.set(0,0,6);if(topic==='microscope')modelCamera.position.set(0,0,7);
+if(topic==='nucleus')modelCamera.position.set(0,.2,5.2);if(topic==='membrane')modelCamera.position.set(0,0,6);if(topic==='microscope'||topic==='analysis')modelCamera.position.set(0,0,7);
 if(modelFrame)cancelAnimationFrame(modelFrame);const render=()=>{if(!document.querySelector('#station').classList.contains('open'))return;modelFrame=requestAnimationFrame(render);modelRenderer.render(modelScene,modelCamera)};render();
 selectPart(sets[topic][0][0]);
 }
 function selectPart(k){document.querySelectorAll('#parts button').forEach(b=>b.classList.toggle('active',b.textContent===document.querySelector('#parts button.active')?.textContent&&false));const names={tissue:'Temsili doku kesiti: hücre benzeri alanlar ve çekirdekler eğitim amacıyla şematik olarak gösterilir.',magnification:'Büyütmeyi fare tekerleği veya yakınlaştırma düğmeleriyle değiştir. Bu görsel gerçek hasta örneği değildir.'};document.querySelector('#detail').textContent=descriptions[k]||names[k]||'Seçilen yapıyı model üzerinde döndürerek incele. Bu istasyon eğitim amaçlı görselleştirme sunar.';const b=[...document.querySelectorAll('#parts button')].find(x=>x.textContent.toLocaleLowerCase('tr').includes(({membrane:'hücre zarı',cytoplasm:'sitoplazma',nucleus:'çekirdek',nucleolus:'çekirdekçik',mitochondria:'mitokondri',ribosome:'ribozom',er:'endoplazmik',golgi:'golgi',lysosome:'lizozom',phospholipid:'fosfolipit',protein:'zar proteini',chromatin:'kromatin',pore:'çekirdek poru',tissue:'doku',magnification:'büyütme'})[k]||'___'));if(b)b.classList.add('active')}
 function openStation(s){activeStation=s;document.querySelector('#station').classList.add('open');buildModel(s.id)}
-document.querySelector('#zoomIn').onclick=()=>{if(modelCamera)modelCamera.position.z=Math.max(2.6,modelCamera.position.z-.65)};document.querySelector('#zoomOut').onclick=()=>{if(modelCamera)modelCamera.position.z=Math.min(13,modelCamera.position.z+.65)};document.querySelector('#reset').onclick=()=>{if(modelRoot)modelRoot.rotation.set(0,0,0);if(modelCamera)modelCamera.position.set(0,0,modelTopic==='nucleus'?5.2:modelTopic==='microscope'?7:8)};
+document.querySelector('#zoomIn').onclick=()=>{if(modelCamera)modelCamera.position.z=Math.max(2.6,modelCamera.position.z-.65)};document.querySelector('#zoomOut').onclick=()=>{if(modelCamera)modelCamera.position.z=Math.min(13,modelCamera.position.z+.65)};document.querySelector('#reset').onclick=()=>{if(modelRoot)modelRoot.rotation.set(0,0,0);if(modelCamera)modelCamera.position.set(0,0,modelTopic==='nucleus'?5.2:(modelTopic==='microscope'||modelTopic==='analysis')?7:8)};
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);if(modelRenderer&&document.querySelector('#station').classList.contains('open')){const c=document.querySelector('#model');modelCamera.aspect=c.clientWidth/c.clientHeight;modelCamera.updateProjectionMatrix();modelRenderer.setSize(c.clientWidth,c.clientHeight,false)}});
 }catch(err){console.error(err);document.querySelector('#error').classList.add('show')}
 </script></body></html>
