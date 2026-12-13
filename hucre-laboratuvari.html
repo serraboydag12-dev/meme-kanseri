@@ -28,6 +28,18 @@
 @media(max-width:620px){.wrap{width:calc(100% - 24px)}.top{padding:12px}.nav{gap:9px;font-size:11px}.brand{font-size:13px}.brand small{font-size:8px}.hero{padding-top:24px}.stage{min-height:480px}#cellCanvas{height:410px}.hint{display:none}.micro-view,.micro-view img{height:290px;min-height:290px}.card{padding:15px}}
 
 .lab-sim{position:relative;height:min(72vh,680px);min-height:480px;margin:18px 0 26px;border:1px solid #a9bdc8;border-radius:22px;overflow:hidden;background:#dce7ec;box-shadow:0 24px 65px #142c3b26}
+.lab-hud{position:absolute;inset:0;pointer-events:none;z-index:4;color:#fff;text-shadow:0 2px 8px #102532}
+.lab-hud .lab-title{position:absolute;top:16px;left:18px;padding:10px 13px;border:1px solid #ffffff55;border-radius:12px;background:#183344a8;font-size:12px;font-weight:800;letter-spacing:.08em}
+.lab-hud .lab-help{position:absolute;bottom:16px;left:18px;padding:10px 13px;border:1px solid #ffffff55;border-radius:12px;background:#183344b8;font-size:11px;line-height:1.7}
+.lab-hud .lab-prompt{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:24px;background:#183344df;font-size:12px;font-weight:800;display:none}
+.lab-hud .lab-cross{position:absolute;left:50%;top:50%;width:10px;height:10px;border:1px solid #fff;border-radius:50%;transform:translate(-50%,-50%)}
+.lab-hand{position:absolute;bottom:-8px;width:90px;height:150px;pointer-events:none;z-index:3;filter:drop-shadow(0 6px 8px #10253255)}
+.lab-hand.left{left:calc(50% - 118px);transform:rotate(8deg)}
+.lab-hand.right{left:calc(50% + 28px);transform:rotate(-8deg)}
+.lab-hand:before{content:"";position:absolute;bottom:0;left:20px;width:52px;height:100px;border-radius:28px 28px 12px 12px;background:linear-gradient(90deg,#b9856d,#e0b39a 45%,#c9957d);border:2px solid #f0c9b0}
+.lab-hand:after{content:"";position:absolute;top:20px;left:6px;width:32px;height:72px;border-radius:20px;background:linear-gradient(90deg,#b9856d,#e0b39a);transform:rotate(-24deg);transform-origin:bottom}
+@media(max-width:620px){.lab-hand{transform:scale(.72);transform-origin:bottom}.lab-hand.left{left:calc(50% - 95px)}.lab-hand.right{left:calc(50% + 8px)}}
+
 #labWorld{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lab-sim:after{content:"HÜCRE LABORATUVARI  /  3B ÇALIŞMA ALANI";position:absolute;top:18px;left:20px;color:#274456;font:800 11px ui-monospace,monospace;letter-spacing:.16em;text-shadow:0 1px #fff}
 .room-hud{position:absolute;left:20px;bottom:20px;max-width:360px;padding:15px 18px;border:1px solid #ffffffa8;border-radius:15px;background:#f7fbf2e8;backdrop-filter:blur(12px);box-shadow:0 12px 30px #17334422}
@@ -58,7 +70,10 @@
 </header>
 <main class="wrap">
 <section class="lab-sim" aria-label="3B hücre laboratuvarı odası">
- <canvas id="labWorld"></canvas>
+ <canvas id="labWorld">
+<div class="lab-hud" aria-hidden="true"><div class="lab-title">HÜCRE LABORATUVARI • BİRİNCİ ŞAHIS</div><div class="lab-cross"></div><div class="lab-help">W A S D: Yürü · Fare: Bak<br>E: Ekipmanla etkileş · ESC: Fareyi bırak<br>Başlamak için laboratuvar alanına tıkla.</div><div class="lab-prompt" id="labPrompt">E — Çalışma istasyonunu kullan</div></div>
+<div class="lab-hand left" aria-hidden="true"></div><div class="lab-hand right" aria-hidden="true"></div>
+</canvas>
  <div class="lab-instructions">FAREYLE SÜRÜKLE · ODAYI İNCELE</div>
  <div class="room-hud"><b>Hücre Laboratuvarı / Çalışma Odası</b><span>Cam bölmelerin, numune tezgâhlarının ve görüntüleme istasyonlarının bulunduğu dijital araştırma alanı. Sağdaki istasyonlardan birini seçerek çalışmaya başla.</span></div>
  <div class="room-actions">
@@ -239,123 +254,54 @@ document.getElementById('saveObservation').addEventListener('click',()=>{
  const checked=[...document.querySelectorAll('.observation-list input:checked')].map(x=>x.value);
  const notes=document.getElementById('analysisNotes').value.trim();
  const result=document.getElementById('analysisResult');
- result.innerHTML='<strong>Gözlem kaydı hazır</strong><br>Örnek: '+sample+'<br>İşaretlenen alan sayısı: '+marks.length+'<br>Seçilen gözlemler: '+(checked.length?checked.join('; '):'Henüz özellik seçilmedi')+'<br>Not: '+(notes||'Not eklenmedi')+'<br><small>Bu kayıt yalnızca bu oturumdaki eğitim etkinliğini özetler; tanı değildir.</small>';
+ result.replaceChildren();
+ const heading=document.createElement('strong');heading.textContent='Gözlem kaydı hazır';result.appendChild(heading);
+ const lines=[ 'Örnek: '+sample,'İşaretlenen alan sayısı: '+marks.length,'Seçilen gözlemler: '+(checked.length?checked.join('; '):'Henüz özellik seçilmedi'),'Not: '+(notes||'Not eklenmedi'),'Bu kayıt yalnızca bu oturumdaki eğitim etkinliğini özetler; tanı değildir.' ];
+ lines.forEach(value=>{const row=document.createElement('div');row.textContent=value;result.appendChild(row)});
 });
 drawMarks();
 </script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const host=document.getElementById('cellCanvas');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0xf0f5f7);
-const camera=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,.1,100);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff,0x8d9eaa,2.2));
-const keyLight=new THREE.DirectionalLight(0xffffff,2.6);keyLight.position.set(7,9,8);scene.add(keyLight);
-const fillLight=new THREE.PointLight(0x9ed7ed,65,30);fillLight.position.set(-5,2,5);scene.add(fillLight);
-const rimLight=new THREE.PointLight(0xf1c7cb,45,30);rimLight.position.set(4,-3,-5);scene.add(rimLight);
-const cell=new THREE.Group();scene.add(cell);
-const clickable=[];
-const info={
- membrane:['Hücre zarı','Hücreyi çevreleyen seçici geçirgen sınırdır. Hücre ile dış ortam arasındaki madde alışverişini ve hücre sinyallerini düzenler.'],
- cytoplasm:['Sitoplazma','Hücre zarının içini dolduran sıvı ve yapılardan oluşan bölgedir. Birçok hücresel tepkime burada gerçekleşir.'],
- nucleus:['Çekirdek','DNA’nın büyük bölümünü barındırır ve gen ifadesi ile hücrenin faaliyetlerinin düzenlenmesinde merkezi rol oynar.'],
- nucleolus:['Çekirdekçik','Çekirdek içinde ribozom alt birimlerinin üretiminde görev alan yoğun bölgedir.'],
- mitochondria:['Mitokondri','Hücresel solunumla ATP üretiminde önemli rol oynar. Hücrenin enerji dönüşüm merkezlerinden biridir.'],
- ribosome:['Ribozom','mRNA’daki genetik bilgiye göre protein sentezler. Sitoplazmada serbest bulunabilir veya granüllü ER’ye bağlı olabilir.'],
- er:['Endoplazmik retikulum','Granüllü ER proteinlerin işlenmesi ve taşınmasında; granülsüz ER ise lipid üretimi ve başka hücresel işlevlerde görev alır.'],
- golgi:['Golgi aygıtı','Protein ve lipidleri işler, sınıflandırır ve hücre içinde hedeflerine gönderilmek üzere paketler.'],
- lysosome:['Lizozom','Hücre içindeki bazı büyük moleküllerin ve eskimiş bileşenlerin parçalanmasına yardımcı olan enzimli keseciktir.']
-};
-function addMesh(geometry,material,position,scale,part){
- const mesh=new THREE.Mesh(geometry,material);mesh.position.set(position[0],position[1],position[2]);if(scale)mesh.scale.set(scale[0],scale[1],scale[2]);mesh.userData.part=part;cell.add(mesh);clickable.push(mesh);return mesh;
+const host=document.getElementById('labWorld');
+if(host){
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0xdce8ed);scene.fog=new THREE.Fog(0xdce8ed,22,52);
+ const camera=new THREE.PerspectiveCamera(72,1,.1,100);camera.position.set(0,1.68,8);
+ const renderer=new THREE.WebGLRenderer({canvas:host,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+ scene.add(new THREE.HemisphereLight(0xf4fbff,0x687b86,2.1));
+ const key=new THREE.DirectionalLight(0xffffff,2.5);key.position.set(-7,12,8);key.castShadow=true;scene.add(key);
+ const fill=new THREE.PointLight(0xb9e2f0,45,30);fill.position.set(0,6,-4);scene.add(fill);
+ const mat=(color,roughness=.55,metalness=.12)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+ function cube(w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
+ cube(24,.3,22,0,-.2,0,mat(0xe5ecef,.8));cube(24,7,.25,0,3.3,-10.8,mat(0xf2f6f7));cube(.25,7,22,-12,3.3,0,mat(0xe8eff2));cube(.25,7,22,12,3.3,0,mat(0xe8eff2));cube(24,.25,22,0,7,0,mat(0xf8fbfc));
+ const glass=new THREE.MeshPhysicalMaterial({color:0xb8dce8,transparent:true,opacity:.2,roughness:.12,metalness:.08});
+ for(const x of [-7.8,7.8]){const p=new THREE.Mesh(new THREE.BoxGeometry(.12,4.8,16),glass);p.position.set(x,2.4,-.5);scene.add(p);cube(.18,.12,16,x,4.85,-.5,mat(0x8ba5b1,.3,.55))}
+ for(let x=-8;x<=8;x+=4){cube(2.6,.08,.8,x,6.82,-2,mat(0xffffff,.3));const l=new THREE.PointLight(0xf4fbff,10,10);l.position.set(x,6.3,-2);scene.add(l)}
+ function bench(x,z,rot=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);const top=new THREE.Mesh(new THREE.BoxGeometry(4.4,.22,1.7),mat(0xf4f7f8,.3,.2));top.position.y=1.15;g.add(top);for(const sx of [-1.9,1.9])for(const sz of [-.65,.65]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,1.15,.12),mat(0x718792,.35,.65));leg.position.set(sx,.56,sz);g.add(leg)}return g}
+ function microscope(x,z){const m=mat(0x3d5868,.32,.55),silver=mat(0xb8c6cc,.28,.7);const base=new THREE.Mesh(new THREE.BoxGeometry(.95,.18,.72),m);base.position.set(x,1.38,z);scene.add(base);const arm=new THREE.Mesh(new THREE.TorusGeometry(.38,.09,12,32,Math.PI*1.15),silver);arm.position.set(x,1.85,z);arm.rotation.z=-.5;scene.add(arm);const tube=new THREE.Mesh(new THREE.CylinderGeometry(.12,.15,.72,24),m);tube.position.set(x+.22,2.2,z);tube.rotation.z=-.25;scene.add(tube);const eyepiece=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.24,20),mat(0x243d4b,.25,.6));eyepiece.position.set(x+.31,2.58,z);eyepiece.rotation.z=-.25;scene.add(eyepiece)}
+ function monitor(x,z){cube(1.55,1.05,.12,x,2.15,z,mat(0x253b48,.3,.5));cube(1.36,.84,.025,x,2.16,z+.075,mat(0x69a5ba,.25))}
+ bench(-5,-2,.05);bench(5,-2,-.05);bench(0,5,0);microscope(-5,-2);microscope(5,-2);microscope(0,5);monitor(-4.2,-2.4);monitor(5.7,-2.4);monitor(.8,4.1);
+ for(let i=0;i<5;i++){const vial=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.58,18),new THREE.MeshPhysicalMaterial({color:[0x86bdcf,0xc58aa0,0x9cbf9f,0xd6b77e][i%4],transparent:true,opacity:.72,roughness:.18}));vial.position.set(-6.4+i*.48,1.58,-1.8);scene.add(vial)}
+ for(const x of [-10,10]){cube(1.1,2.8,.8,x,1.4,-7,mat(0xd5e0e5,.55));for(let y=.65;y<2.6;y+=.55)cube(1.02,.035,.82,x,y,-6.58,mat(0x879ca7,.4,.4))}
+ // Interactive research staff at benches.
+ const people=[];
+ function person(x,z,rot=0,coat=0xe8edf0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);const skin=mat(0xc99d82),cloth=mat(coat),dark=mat(0x354b59);const body=new THREE.Mesh(new THREE.CapsuleGeometry(.27,.62,5,10),cloth);body.position.y=1.05;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),skin);head.position.set(0,1.68,-.02);g.add(head);const hair=new THREE.Mesh(new THREE.SphereGeometry(.205,16,10,0,Math.PI*2,0,Math.PI*.58),dark);hair.position.set(0,1.73,-.02);g.add(hair);const arms=[];for(const x of [-.34,.34]){const pivot=new THREE.Group();pivot.position.set(x,1.35,0);const limb=new THREE.Mesh(new THREE.CapsuleGeometry(.08,.48,4,8),cloth);limb.position.y=-.28;limb.rotation.z=x<0?-.5:.5;pivot.add(limb);g.add(pivot);arms.push(pivot)}people.push({arms,phase:Math.random()*6.28})}
+ person(-5,-3.2,0,0xe9eff2);person(5,-3.2,Math.PI,0xdce8ed);person(0,4,Math.PI,0xe6e4dc);
+ const prompt=document.getElementById('labPrompt'),keys={};let yaw=0,pitch=0,locked=false,active=false;
+ const ray=new THREE.Raycaster();const interactables=[];scene.traverse(o=>{if(o.isMesh&&o.geometry.type==='BoxGeometry'&&o.position.y>1)o.userData.interact=true});
+ renderer.domElement.addEventListener('click',()=>{if(!document.pointerLockElement)renderer.domElement.requestPointerLock?.()});
+ document.addEventListener('pointerlockchange',()=>locked=document.pointerLockElement===renderer.domElement);
+ document.addEventListener('mousemove',e=>{if(!locked)return;yaw-=e.movementX*.0022;pitch=Math.max(-1.1,Math.min(1.1,pitch-e.movementY*.0018));camera.rotation.set(pitch,yaw,0,'YXZ')});
+ document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE'&&active){const target=scene.getObjectByName('activeBench');document.dispatchEvent(new CustomEvent('lab-equipment-use'));const tip=document.querySelector('.lab-hud .lab-help');if(tip)tip.textContent='Etkileşim: Çalışma istasyonunu inceledin. Araştırma faaliyetleri sonraki aşamada eklenecek.'}});
+ document.addEventListener('keyup',e=>keys[e.code]=false);
+ const clock=new THREE.Clock();
+ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;people.forEach(p=>p.arms.forEach((a,i)=>a.rotation.x=Math.sin(t*1.8+p.phase+i)*.16));if(locked){const f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw)),m=new THREE.Vector3();if(keys.KeyW)m.add(f);if(keys.KeyS)m.sub(f);if(keys.KeyD)m.add(r);if(keys.KeyA)m.sub(r);if(m.lengthSq()){m.normalize().multiplyScalar(3.1*dt);camera.position.add(m)}camera.position.x=Math.max(-10,Math.min(10,camera.position.x));camera.position.z=Math.max(-9,Math.min(9,camera.position.z));camera.position.y=1.68}
+ const near=Math.hypot(camera.position.x,camera.position.z+2)<3.4;active=near;prompt.style.display=near?'block':'none';renderer.render(scene,camera)}
+ animate();
+ function resize(){const r=host.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(host);resize();
 }
-function partMaterial(color,roughness=.38,metalness=.04){return new THREE.MeshStandardMaterial({color,roughness,metalness})}
-const cytoplasm=addMesh(new THREE.SphereGeometry(4.65,64,48,0,Math.PI*1.5),new THREE.MeshPhysicalMaterial({color:0x9bd1df,transparent:true,opacity:.32,roughness:.28,metalness:0,side:THREE.DoubleSide,depthWrite:false}),[0,0,0],[1.12,.82,.73],'cytoplasm');
-const membrane=addMesh(new THREE.SphereGeometry(4.95,64,48,0,Math.PI*1.72),new THREE.MeshPhysicalMaterial({color:0x5c9bb5,transparent:true,opacity:.23,roughness:.22,metalness:.1,side:THREE.DoubleSide,depthWrite:false}),[0,0,0],[1.12,.82,.73],'membrane');
-const nucleus=addMesh(new THREE.SphereGeometry(1.48,48,36),new THREE.MeshPhysicalMaterial({color:0x8e82c5,transparent:true,opacity:.42,roughness:.2,metalness:.08,side:THREE.DoubleSide}),[.2,.1,.1],[1.05,1,.92],'nucleus');
-const nucleoplasm=addMesh(new THREE.SphereGeometry(1.22,40,30),partMaterial(0x7166a7,.48),[.2,.1,.1],[1.05,1,.92],'nucleus');
-// Şeffaf zar ve sitoplazma, iç organellere tıklamayı engellemesin.
-clickable.splice(0,3);
-const nucleolus=addMesh(new THREE.SphereGeometry(.43,32,24),partMaterial(0xc58aaf,.3),[.55,.18,.82],[1,1,1],'nucleolus');
-function addMito(x,y,z,rotation){
- const g=new THREE.Group();g.position.set(x,y,z);g.rotation.z=rotation;cell.add(g);
- const body=new THREE.Mesh(new THREE.SphereGeometry(.72,32,24),partMaterial(0xe59b55,.36));body.scale.set(1.45,.57,.52);body.userData.part='mitochondria';g.add(body);clickable.push(body);
- for(let j=0;j<3;j++){const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.65,-.12+j*.12,.18),new THREE.Vector3(-.25,.16-j*.1,.18),new THREE.Vector3(.12,-.12+j*.12,.18),new THREE.Vector3(.58,.13-j*.1,.18)]);const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,24,.035,6,false),partMaterial(0x8e4d39));tube.userData.part='mitochondria';g.add(tube);clickable.push(tube)}
- return g;
-}
-const mito1=addMito(-2.65,-1.0,.3,-.4),mito2=addMito(2.45,1.35,-.55,.65),mito3=addMito(-1.6,2.0,-1.25,.2);
-function addTube(points,radius,color,part){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(p[0],p[1],p[2])));const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,60,radius,8,false),partMaterial(color,.42));mesh.userData.part=part;cell.add(mesh);clickable.push(mesh);return mesh}
-function cutEdge(phi){
- const pts=[];for(let i=0;i<=32;i++){const t=.08+(Math.PI-.16)*i/32;pts.push([Math.sin(t)*5.55*Math.cos(phi),Math.cos(t)*4.05,Math.sin(t)*3.62*Math.sin(phi)])}
- addTube(pts,.075,0x4f9fb7,'membrane');
-}
-cutEdge(0);cutEdge(Math.PI*1.5);
-// Çekirdek içinde kromatin ipliklerini temsil eden ince, şematik lifler.
-addTube([[-.75,.55,.55],[-.4,.82,.38],[.05,.5,.72],[.45,.72,.3],[.82,.35,.18]],.035,0xd7b7dc,'nucleus');
-addTube([[-.72,-.18,.5],[-.35,-.5,.68],[.08,-.28,.85],[.42,-.52,.54],[.78,-.22,.42]],.035,0xd7b7dc,'nucleus');
-addTube([[-.5,.08,-.55],[-.18,.42,-.68],[.22,.12,-.72],[.55,.35,-.45]],.03,0xc5b5e0,'nucleus');
-
-addTube([[-1.1,.8,.55],[-1.8,1.3,.6],[-2.1,.75,.1],[-1.6,.15,-.1],[-1.2,-.2,.25]],.09,0x55a2b1,'er');
-addTube([[-1.2,-.2,.25],[-1.8,-.65,.45],[-1.7,-1.1,.5],[-1.15,-1.25,.25]],.09,0x55a2b1,'er');
-addTube([[.8,1.05,-.1],[1.35,1.5,-.4],[1.65,1.0,-.85],[1.2,.5,-.65]],.08,0x55a2b1,'er');
-for(let j=0;j<4;j++){
- const torus=new THREE.Mesh(new THREE.TorusGeometry(.48+j*.11,.065,8,48,Math.PI*1.5),partMaterial(0xd98291,.38));
- torus.position.set(1.45,-1.25+j*.16,.35-j*.08);torus.rotation.set(.25,.4,j*.16);torus.userData.part='golgi';cell.add(torus);clickable.push(torus);
-}
-for(let i=0;i<6;i++){
- const a=i*2.3;const p=[Math.sin(a)*3.1,Math.cos(a*1.7)*2.15,Math.cos(a)*2.0];
- addMesh(new THREE.SphereGeometry(.25,20,16),partMaterial(0x80b7a7),p,[1,1,1],'lysosome');
-}
-for(let i=0;i<70;i++){
- const a=i*2.399,rr=1.85+(i%7)*.19;
- const x=Math.cos(a)*rr,y=Math.sin(a*1.71)*2.35,z=Math.sin(a)*1.75;
- if(x*x+y*y+z*z<15 && (x*x+y*y+z*z)>2.8)
-  addMesh(new THREE.SphereGeometry(.065,10,8),partMaterial(0xb18a54,.55),[x,y,z],[1,1,1],'ribosome');
-}
-const points={
- membrane:new THREE.Vector3(5.25,0,0),cytoplasm:new THREE.Vector3(-3.2,-1.7,0),
- nucleus:new THREE.Vector3(.2,.1,.1),nucleolus:new THREE.Vector3(.55,.18,.82),
- mitochondria:new THREE.Vector3(-2.65,-1,.3),ribosome:new THREE.Vector3(2.1,-1.0,1.2),
- er:new THREE.Vector3(-1.4,.5,.4),golgi:new THREE.Vector3(1.45,-1.0,.35),
- lysosome:new THREE.Vector3(2.9,-1.8,-1.8)
-};
-let radius=13,theta=.68,phi=1.28,target=new THREE.Vector3(0,0,0),dragging=false,lastX=0,lastY=0,downX=0,downY=0,moved=false;
-function updateCamera(){camera.position.set(target.x+radius*Math.sin(phi)*Math.sin(theta),target.y+radius*Math.cos(phi),target.z+radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(target)}
-updateCamera();
-function showPart(id){
- const data=info[id]||info.membrane;
- document.getElementById('partName').textContent=data[0];document.getElementById('partDesc').textContent=data[1];
- document.querySelectorAll('.part-btn').forEach(b=>b.classList.toggle('selected',b.dataset.key===id));
- target.copy(points[id]||new THREE.Vector3(0,0,0));radius=id==='membrane'?8:6.2;updateCamera();
-}
-window.focusCellPart=showPart;
-document.querySelectorAll('.part-btn').forEach(b=>b.addEventListener('click',()=>showPart(b.dataset.key)));
-document.getElementById('zoomIn').addEventListener('click',()=>{radius=Math.max(5.2,radius-1.1);updateCamera()});
-document.getElementById('zoomOut').addEventListener('click',()=>{radius=Math.min(23,radius+1.1);updateCamera()});
-let nucleusOnly=false;
-function setNucleusOnly(on){
- nucleusOnly=on;
- cell.traverse(obj=>{if(obj.isMesh&&obj.userData.part)obj.visible=!on||obj.userData.part==='nucleus'||obj.userData.part==='nucleolus'});
- if(on){target.set(.2,.1,.1);radius=4.1;document.getElementById('partName').textContent='Çekirdek — büyütülmüş görünüm';document.getElementById('partDesc').textContent='Çekirdeğin zarfını ve içindeki çekirdekçiği ayrı ayrı incele. Bu yakın görünüm, hücre içindeki gerçek boyut oranını temsil etmez.'}
- updateCamera();
-}
-document.getElementById('nucleusView').addEventListener('click',()=>setNucleusOnly(!nucleusOnly));
-document.getElementById('resetView').addEventListener('click',()=>{setNucleusOnly(false);target.set(0,0,0);radius=13;theta=.68;phi=1.28;updateCamera();document.getElementById('partName').textContent='Hücre bütünü';document.getElementById('partDesc').textContent='Hücre zarını, sitoplazmayı ve organellerin birbirlerine göre konumunu birlikte incele. Bir organel seçerek yakınlaşabilirsin.';document.querySelectorAll('.part-btn').forEach(b=>b.classList.remove('selected'))});
-const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
-renderer.domElement.addEventListener('pointerdown',e=>{dragging=true;moved=false;lastX=e.clientX;lastY=e.clientY;downX=e.clientX;downY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
-renderer.domElement.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY)>4)moved=true;theta-=dx*.007;phi=Math.max(.22,Math.min(Math.PI-.22,phi+dy*.007));lastX=e.clientX;lastY=e.clientY;updateCamera()});
-renderer.domElement.addEventListener('pointerup',e=>{
- dragging=false;if(moved)return;const rect=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(clickable,false);
- if(hits.length){const id=hits[0].object.userData.part;if(id)showPart(id)}
-});
-renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();radius=Math.max(5.2,Math.min(23,radius+e.deltaY*.012));updateCamera()},{passive:false});
-function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
-window.addEventListener('resize',resize);if('ResizeObserver'in window)new ResizeObserver(resize).observe(host);
-function animate(){requestAnimationFrame(animate);cell.rotation.y+=.0014;renderer.render(scene,camera)}
-showPart('membrane');animate();
-</script>
-
-<script type="module">
+document.querySelectorAll('[data-open-tab]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.openTab;document.querySelector('[data-tab="'+id+'"]').click();document.getElementById('panel-'+id).scrollIntoView({behavior:'smooth',block:'start'})}));
+</script><script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const host=document.getElementById('labWorld');
 if(host){
