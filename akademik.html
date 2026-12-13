@@ -80,6 +80,40 @@ const stations=[['HÜCRE LABORATUVARI',0,-14,true],['DNA & GENETİK',14,0,false]
 for(const [name,x,z,active] of stations){box(2.5,2.8,.18,x,1.45,z,0xe8eef1);label(name,x,3.35,z-.13,active);if(active){box(2.2,.08,.25,x,.18,z-.4,0x547c91)}}
 desk(-8,-4,.4);desk(8,-4,-.4);desk(-8,5,-.3);desk(8,5,.3);
 microscope(-8, -4);microscope(8,5);
+
+// Dolu araştırma salonu: çevresel çalışma istasyonları ve ekipmanlar.
+function chair(x,z,rot=0){
+ const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);
+ const metal=new THREE.MeshStandardMaterial({color:0x7c8d97,metalness:.55,roughness:.35});
+ const seat=new THREE.Mesh(new THREE.BoxGeometry(.9,.14,.85),new THREE.MeshStandardMaterial({color:0x607b8b,roughness:.55}));seat.position.y=.62;g.add(seat);
+ const back=new THREE.Mesh(new THREE.BoxGeometry(.88,.9,.12),new THREE.MeshStandardMaterial({color:0x849aa5,roughness:.55}));back.position.set(0,1.08,-.34);g.add(back);
+ for(const sx of [-.34,.34])for(const sz of [-.28,.28]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,.58,10),metal);leg.position.set(sx,.3,sz);g.add(leg)}
+ return g;
+}
+function monitor(x,y,z,rot=0){
+ const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rot;scene.add(g);
+ const frame=new THREE.Mesh(new THREE.BoxGeometry(1.25,.82,.12),new THREE.MeshStandardMaterial({color:0x354b59,metalness:.35,roughness:.35}));g.add(frame);
+ const screen=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.66),new THREE.MeshBasicMaterial({color:0x8fb9c8}));screen.position.z=.067;g.add(screen);
+ const stand=new THREE.Mesh(new THREE.BoxGeometry(.12,.32,.12),new THREE.MeshStandardMaterial({color:0x8798a1,metalness:.5}));stand.position.y=-.55;g.add(stand);
+ const foot=new THREE.Mesh(new THREE.BoxGeometry(.48,.06,.28),new THREE.MeshStandardMaterial({color:0x8798a1,metalness:.5}));foot.position.y=-.72;g.add(foot);
+}
+function cabinet(x,z,rot=0){
+ const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);
+ const body=new THREE.Mesh(new THREE.BoxGeometry(1.4,2.4,.65),new THREE.MeshStandardMaterial({color:0xd6e0e5,roughness:.55}));body.position.y=1.2;g.add(body);
+ for(let y=.55;y<2.2;y+=.55){const line=new THREE.Mesh(new THREE.BoxGeometry(1.28,.035,.68),new THREE.MeshStandardMaterial({color:0x8296a1,metalness:.35}));line.position.y=y;g.add(line)}
+}
+function labCart(x,z){
+ const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ const top=new THREE.Mesh(new THREE.BoxGeometry(1.35,.12,.8),new THREE.MeshStandardMaterial({color:0xe4ebee,metalness:.25,roughness:.35}));top.position.y=1.05;g.add(top);
+ for(const sx of [-.58,.58])for(const sz of [-.3,.3]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,1,10),new THREE.MeshStandardMaterial({color:0x83949d,metalness:.6}));leg.position.set(sx,.5,sz);g.add(leg);const wheel=new THREE.Mesh(new THREE.SphereGeometry(.09,12,10),new THREE.MeshStandardMaterial({color:0x425965}));wheel.position.set(sx,.08,sz);g.add(wheel)}
+ for(let i=0;i<3;i++){const vial=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.34,16),new THREE.MeshPhysicalMaterial({color:0x9fc6d3,transparent:true,opacity:.65}));vial.position.set(-.35+i*.32,1.28,.05);g.add(vial)}
+}
+for(const p of [[-12,-1,.2],[12,-1,-.2],[-11,9,.4],[11,9,-.4]]){chair(p[0],p[1],p[2])}
+for(const p of [[-11,-4,Math.PI/2],[11,-4,-Math.PI/2],[-11,5,Math.PI/2],[11,5,-Math.PI/2]]){monitor(p[0],2.05,p[1],p[2])}
+cabinet(-15,2,Math.PI/2);cabinet(15,2,-Math.PI/2);cabinet(-5,13,0);cabinet(5,13,0);
+labCart(-5,-8);labCart(5,-8);labCart(-5,8);labCart(5,8);
+for(let i=0;i<5;i++){const x=-12+i*6;box(1.5,.12,.55,x,.95,12,0xd8e2e7);for(let j=0;j<3;j++){cylinder(.09,.09,.32,x-.42+j*.42,1.17,12,0x9ab9c6)}}
+
 const cellDoor={x:0,z:-13.2};
 // Geniş, beyaz araştırma merkezine uygun çift cam kapı girişi.
 box(.34,5.9,.42,-4.35,2.95,-13.68,0x8fa3ae);
