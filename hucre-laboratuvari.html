@@ -170,6 +170,7 @@ function drawSpecimen(){
  ductal:{title:'İnvaziv duktal karsinom · H&E',src:'https://upload.wikimedia.org/wikipedia/commons/e/ef/Histopathology_of_invasive_ductal_carcinoma_of_the_breast.jpg',note:'Bu örnekte düzensiz tümör hücresi yuvaları yağlı doku içinde izlenir. Görüntü histopatoloji eğitimine yöneliktir; tanı koymak için kullanılamaz.',source:'Mikael Häggström · CC0',link:'https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma_of_the_breast.jpg'}
  };
  const keys=['normal','fibro','ductal'];
+ const tools=document.querySelector('#specimenTools');
  if(modelTopic==='analysis'){
   const captions={normal:'Düzenli kanal ve lobül mimarisi; çevrede stromal doku.',fibro:'İyi huylu fibroepitelyal örnek; fibröz stroma kanalları sıkıştırabilir.',ductal:'İnvaziv örnekte düzensiz tümör yuvaları yağ dokusu içinde izlenebilir.'};
   tools.innerHTML='<div class="kicker">YAN YANA KARŞILAŞTIRMA · H&E MİKROGRAFLARI</div><div class="compare-grid">'+keys.map(k=>'<article class="compare-card"><img loading="lazy" src="'+data[k].src+'" alt="'+data[k].title+'"><strong>'+data[k].title+'</strong><p>'+captions[k]+'</p><a href="'+data[k].link+'" target="_blank" rel="noopener">Görsel kaynağı ↗</a></article>').join('')+'</div><p class="hint">Örnekler eğitim amaçlıdır. Görüntüler tek başına iyi huylu/kötü huylu tanısı koymak veya kişisel sağlık durumunu değerlendirmek için kullanılamaz.</p>';
@@ -177,7 +178,6 @@ function drawSpecimen(){
   return;
  }
  const active=data[selectedSpecimen]||data.normal;
- const tools=document.querySelector('#specimenTools');
  tools.innerHTML='<div class="kicker">GERÇEK HİSTOLOJİ FOTOĞRAFLARI · H&E</div><div class="photo-grid">'+keys.map(k=>'<button class="photo-card '+(k===selectedSpecimen?'selected':'')+'" data-specimen="'+k+'"><img loading="lazy" src="'+data[k].src+'" alt="'+data[k].title+'"><span>'+data[k].title+'</span></button>').join('')+'</div><div class="photo-viewer"><div class="tools"><button class="action" id="photoMinus">− Küçült</button><button class="action" id="photoPlus">＋ Büyüt</button><button class="action" id="photoReset">Sıfırla</button><a class="action" href="'+active.link+'" target="_blank" rel="noopener">Kaynak sayfası ↗</a></div><div class="photo-frame"><img id="photoLarge" src="'+active.src+'" alt="'+active.title+'"></div><strong id="photoTitle">'+active.title+'</strong><p id="photoNote">'+active.note+'</p><small id="photoSource">Görsel: '+active.source+'. Kaynak ve lisans ayrıntısı için kaynak sayfasını aç.</small></div><p class="hint">Eğitim amaçlı arşiv görüntüleridir. Tek başına kişisel değerlendirme veya tıbbi tanı için kullanılamaz.</p>';
  let zoom=1;const photo=document.querySelector('#photoLarge');
  document.querySelector('#photoPlus').onclick=()=>{zoom=Math.min(4,zoom+.25);photo.style.transform='scale('+zoom+')'};
