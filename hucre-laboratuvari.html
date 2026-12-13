@@ -214,6 +214,8 @@ function partMaterial(color,roughness=.38,metalness=.04){return new THREE.MeshSt
 const cytoplasm=addMesh(new THREE.SphereGeometry(4.65,64,48),new THREE.MeshPhysicalMaterial({color:0x9bd1df,transparent:true,opacity:.32,roughness:.28,metalness:0,side:THREE.DoubleSide,depthWrite:false}),[0,0,0],[1.12,.82,.73],'cytoplasm');
 const membrane=addMesh(new THREE.SphereGeometry(4.95,64,48),new THREE.MeshPhysicalMaterial({color:0x5c9bb5,transparent:true,opacity:.23,roughness:.22,metalness:.1,side:THREE.DoubleSide,depthWrite:false}),[0,0,0],[1.12,.82,.73],'membrane');
 const nucleus=addMesh(new THREE.SphereGeometry(1.42,48,36),partMaterial(0x746bb0,.28),[.2,.1,.1],[1.05,1,.92],'nucleus');
+// Şeffaf zar ve sitoplazma, iç organellere tıklamayı engellemesin.
+clickable.splice(0,3);
 const nucleolus=addMesh(new THREE.SphereGeometry(.43,32,24),partMaterial(0xc58aaf,.3),[.55,.18,.82],[1,1,1],'nucleolus');
 function addMito(x,y,z,rotation){
  const g=new THREE.Group();g.position.set(x,y,z);g.rotation.z=rotation;cell.add(g);
