@@ -301,5 +301,39 @@ if(host){
 }
 document.querySelectorAll('[data-open-tab]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.openTab;document.querySelector('[data-tab="'+id+'"]').click();document.getElementById('panel-'+id).scrollIntoView({behavior:'smooth',block:'start'})}));
 </script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const host=document.getElementById('cellCanvas');if(host){
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0xf0f4f6);const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,1.3,10);
+ const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,530);host.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x75828c,2));const light=new THREE.DirectionalLight(0xffffff,2.5);light.position.set(-5,8,7);scene.add(light);
+ const root=new THREE.Group();scene.add(root);const M=c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.4,clearcoat:.2});
+ const add=(p,geo,m,pos,scale=[1,1,1],name='')=>{const o=new THREE.Mesh(geo,m);o.position.set(...pos);o.scale.set(...scale);o.name=name;p.add(o);return o};
+ const bodyMat=M(0xe5c69c),shellMat=M(0x8fb9c8),purple=M(0x75659d),mito=M(0xd58c55),golgi=M(0xd68c9a),er=M(0x6b9cad),rib=M(0x5b4a40),lyso=M(0x82a477);
+ const body=add(root,new THREE.SphereGeometry(2.5,64,48),bodyMat,[0,0,0],[1.28,.9,.82],'cytoplasm');body.material.transparent=true;body.material.opacity=.72;
+ const shell=add(root,new THREE.SphereGeometry(2.55,64,48),shellMat,[0,0,0],[1.28,.9,.82],'membrane');shell.material.transparent=true;shell.material.opacity=.28;shell.material.side=THREE.DoubleSide;
+ add(root,new THREE.SphereGeometry(2.56,64,48,0,Math.PI*1.55,.1,Math.PI*.78),M(0x77a6b7),[0,0,0],[1.28,.9,.82]);
+ add(root,new THREE.SphereGeometry(1,48,36),purple,[-.48,.05,.12],[.92,.82,.82],'nucleus');add(root,new THREE.SphereGeometry(.3,32,24),M(0x4c3d78),[-.38,.08,.82],[1,1,.85],'nucleolus');
+ for(let i=0;i<7;i++){const a=i*2.4,g=new THREE.Group();g.position.set(Math.cos(a)*1.45,Math.sin(a)*.82,(i%3)*.38-.4);root.add(g);add(g,new THREE.SphereGeometry(.34,28,20),mito,[0,0,0],[1.55,.72,.72],'mitochondria');for(let j=-2;j<=2;j++)add(g,new THREE.TorusGeometry(.17,.018,6,24),M(0xf0c18d),[j*.09,0,.12],[.8,.58,.5])}
+ for(let i=0;i<5;i++){const curve=new THREE.CatmullRomCurve3(Array.from({length:30},(_,j)=>{const t=j/29*Math.PI*2;return new THREE.Vector3(-.48+Math.cos(t)*(.95+i*.08),.05+Math.sin(t)*(.48+i*.04),.22-i*.09)}));const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,90,.035,8,false),er);tube.name='er';root.add(tube)}
+ for(let i=0;i<6;i++)add(root,new THREE.SphereGeometry(1,32,20),golgi,[1.25+i*.025,-.2+i*.075,.35],[.55,.075,.16],'golgi');
+ for(let i=0;i<24;i++){const a=i*2.4;add(root,new THREE.SphereGeometry(.11,14,10),lyso,[Math.cos(a)*1.8,Math.sin(a)*1.05,.45],[1,1,.85],'lysosome')}
+ for(let i=0;i<100;i++){const a=i*2.399,r=.7+(i%7)/7*1.2;add(root,new THREE.SphereGeometry(.025,8,6),rib,[Math.cos(a)*r,Math.sin(a)*r*.62,.6],[1,1,1],'ribosome')}
+ const nView=new THREE.Group();scene.add(nView);nView.visible=false;add(nView,new THREE.SphereGeometry(1,48,36),purple,[0,0,0],[1.6,1.45,1.45]);add(nView,new THREE.SphereGeometry(.3,32,24),M(0x4c3d78),[0,0,.9],[1.5,1.5,1.2]);
+ const desc={membrane:['Hücre zarı','Seçici geçirgen fosfolipit çift tabaka ve zar proteinlerinden oluşur.'],cytoplasm:['Sitoplazma','Organellerin bulunduğu hücre içi ortam.'],nucleus:['Çekirdek','DNA’nın büyük bölümünü taşıyan çift zarlı hücresel bölüm.'],nucleolus:['Çekirdekçik','Ribozom alt birimlerinin üretiminde görev alır.'],mitochondria:['Mitokondri','Hücresel solunumla ATP üretiminde görev alır.'],ribosome:['Ribozom','Protein sentezinin gerçekleştiği yapıdır.'],er:['Endoplazmik retikulum','Protein ve lipit üretimi/işlenmesinde görevli zar ağıdır.'],golgi:['Golgi aygıtı','Molekülleri işler, sınıflandırır ve paketler.'],lysosome:['Lizozom','Hücre içi sindirimde görevli enzim keseciğidir.']};
+ function choose(k){document.querySelectorAll('.part-btn').forEach(b=>b.classList.toggle('selected',b.dataset.key===k));document.getElementById('partName').textContent=desc[k][0];document.getElementById('partDesc').textContent=desc[k][1]}
+ document.querySelectorAll('.part-btn').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.key)));
+ const ray=new THREE.Raycaster(),pt=new THREE.Vector2();let drag=null,zoom=1,solo=false;
+ renderer.domElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,rx:root.rotation.x,ry:root.rotation.y};renderer.domElement.setPointerCapture(e.pointerId)});
+ renderer.domElement.addEventListener('pointermove',e=>{if(drag){root.rotation.y=drag.ry+(e.clientX-drag.x)*.008;root.rotation.x=Math.max(-.55,Math.min(.55,drag.rx+(e.clientY-drag.y)*.005))}});
+ renderer.domElement.addEventListener('pointerup',e=>{if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5){const r=renderer.domElement.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(pt,camera);const hit=ray.intersectObjects(root.children,true)[0];if(hit){let o=hit.object;while(o.parent&&o.parent!==root)o=o.parent;if(desc[o.name])choose(o.name)}}drag=null});
+ renderer.domElement.addEventListener('wheel',e=>{zoom=Math.max(.7,Math.min(1.5,zoom+(e.deltaY<0?.08:-.08)));camera.position.z=10/zoom},{passive:true});
+ document.getElementById('zoomIn').onclick=()=>{zoom=Math.min(1.5,zoom+.12);camera.position.z=10/zoom};document.getElementById('zoomOut').onclick=()=>{zoom=Math.max(.7,zoom-.12);camera.position.z=10/zoom};
+ document.getElementById('resetView').onclick=()=>{solo=false;root.visible=true;nView.visible=false;zoom=1;camera.position.set(0,1.3,10);root.rotation.set(0,0,0);choose('membrane')};
+ document.getElementById('nucleusView').onclick=()=>{solo=!solo;root.visible=!solo;nView.visible=solo;camera.position.set(0,0,solo?6:10);choose('nucleus')};
+ function resize(){const w=host.clientWidth;renderer.setSize(w,530,false);camera.aspect=w/530;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(host);resize();
+ function animate(){requestAnimationFrame(animate);if(!solo)root.rotation.y+=.0006;renderer.render(scene,camera)}animate();choose('membrane');
+}
+</script>
 </body>
 </html>
