@@ -14,10 +14,10 @@ try{
 const loading=document.createElement('div');loading.id='boot-status';loading.textContent='DNA laboratuvarı hazırlanıyor…';loading.style.cssText='position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 20px;background:#f8fbf2;color:#29495a;border:1px solid #cbd9df;border-radius:12px;font:700 13px system-ui;box-shadow:0 8px 28px #18303e22';document.body.append(loading);
 let THREE;
 try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}
-catch(primaryError){console.warn('jsDelivr yüklenemedi; unpkg deneniyor.',primaryError);THREE=await import('https://unpkg.com/three@0.160.0/build/three.module.js')}
+catch(primaryError){console.warn('Birinci 3B kaynağı yüklenemedi; yedek kaynak deneniyor.',primaryError);THREE=await import('https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.js')}
 loading.remove();
 const world=document.querySelector('#world'),scene=new THREE.Scene();scene.background=new THREE.Color(0xe2eaee);scene.fog=new THREE.Fog(0xe2eaee,25,52);
-const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,100);camera.position.set(0,1.68,-4.45);
+const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,100);camera.position.set(0,1.68,-4.45);scene.add(camera); // Hücre laboratuvarındaki gibi birinci şahıs kamera ve kamera altı eller sahneye bağlanır.
 scene.add(camera); // Kamera altındaki birinci şahıs ellerinin render edilebilmesi için kamera sahneye eklenir.
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;world.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xffffff,0x8499a4,2));const key=new THREE.DirectionalLight(0xffffff,2.6);key.position.set(-5,10,5);key.castShadow=true;scene.add(key);const fill=new THREE.PointLight(0xdceef5,28,30);fill.position.set(0,5,0);scene.add(fill);
