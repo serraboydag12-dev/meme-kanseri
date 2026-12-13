@@ -70,11 +70,10 @@
 </header>
 <main class="wrap">
 <section class="lab-sim" aria-label="3B hücre laboratuvarı odası">
- <canvas id="labWorld">
+ <canvas id="labWorld"></canvas>
 <div class="lab-hud" aria-hidden="true"><div class="lab-title">HÜCRE LABORATUVARI • BİRİNCİ ŞAHIS</div><div class="lab-cross"></div><div class="lab-help">W A S D: Yürü · Fare: Bak<br>E: Ekipmanla etkileş · ESC: Fareyi bırak<br>Başlamak için laboratuvar alanına tıkla.</div><div class="lab-prompt" id="labPrompt">E — Çalışma istasyonunu kullan</div></div>
 <div class="lab-hand left" aria-hidden="true"></div><div class="lab-hand right" aria-hidden="true"></div>
-</canvas>
- <div class="lab-instructions">FAREYLE SÜRÜKLE · ODAYI İNCELE</div>
+ 
  <div class="room-hud"><b>Hücre Laboratuvarı / Çalışma Odası</b><span>Cam bölmelerin, numune tezgâhlarının ve görüntüleme istasyonlarının bulunduğu dijital araştırma alanı. Sağdaki istasyonlardan birini seçerek çalışmaya başla.</span></div>
  <div class="room-actions">
   <button data-open-tab="model">01 · Hücre görüntüleme<small>3B hücre modeli ve organeller</small></button>
@@ -299,56 +298,6 @@ if(host){
  const near=Math.hypot(camera.position.x,camera.position.z+2)<3.4;active=near;prompt.style.display=near?'block':'none';renderer.render(scene,camera)}
  animate();
  function resize(){const r=host.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(host);resize();
-}
-document.querySelectorAll('[data-open-tab]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.openTab;document.querySelector('[data-tab="'+id+'"]').click();document.getElementById('panel-'+id).scrollIntoView({behavior:'smooth',block:'start'})}));
-</script><script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const host=document.getElementById('labWorld');
-if(host){
- const scene=new THREE.Scene();scene.background=new THREE.Color(0xdce8ed);scene.fog=new THREE.Fog(0xdce8ed,20,48);
- const camera=new THREE.PerspectiveCamera(52,1,.1,100);camera.position.set(0,6,15);camera.lookAt(0,2,0);
- const renderer=new THREE.WebGLRenderer({canvas:host,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
- scene.add(new THREE.HemisphereLight(0xf4fbff,0x687b86,2.1));
- const key=new THREE.DirectionalLight(0xffffff,2.5);key.position.set(-7,12,8);key.castShadow=true;scene.add(key);
- const fill=new THREE.PointLight(0xb9e2f0,45,30);fill.position.set(0,6,-4);scene.add(fill);
- const mat=(color,roughness=.55,metalness=.12,transparent=false,opacity=1)=>new THREE.MeshStandardMaterial({color,roughness,metalness,transparent,opacity});
- function cube(w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
- const floor=cube(24,.3,22,0,-.2,0,mat(0xe5ecef,.8));
- cube(24,7,.25,0,3.3,-10.8,mat(0xf2f6f7));
- cube(.25,7,22,-12,3.3,0,mat(0xe8eff2));cube(.25,7,22,12,3.3,0,mat(0xe8eff2));
- cube(24,.25,22,0,7,0,mat(0xf8fbfc));
- // glass partitions
- const glass=new THREE.MeshPhysicalMaterial({color:0xb8dce8,transparent:true,opacity:.2,roughness:.12,metalness:.08});
- for(const x of [-7.8,7.8]){const p=new THREE.Mesh(new THREE.BoxGeometry(.12,4.8,16),glass);p.position.set(x,2.4,-.5);scene.add(p);cube(.18,.12,16,x,4.85,-.5,mat(0x8ba5b1,.3,.55))}
- // ceiling luminaires
- for(let x=-8;x<=8;x+=4){const l=cube(2.6,.08,.8,x,6.82,-2,mat(0xffffff,.3));const light=new THREE.PointLight(0xf4fbff,10,10);light.position.set(x,6.3,-2);scene.add(light)}
- function bench(x,z,rot=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);
-  const top=new THREE.Mesh(new THREE.BoxGeometry(4.4,.22,1.7),mat(0xf4f7f8,.3,.2));top.position.y=1.15;top.castShadow=true;g.add(top);
-  for(const sx of [-1.9,1.9])for(const sz of [-.65,.65]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,1.15,.12),mat(0x718792,.35,.65));leg.position.set(sx,.56,sz);g.add(leg)}
-  const shelf=new THREE.Mesh(new THREE.BoxGeometry(4.1,.1,1.45),mat(0x9eb1bb,.4,.35));shelf.position.y=.55;g.add(shelf);return g}
- function microscope(x,z){const m=mat(0x3d5868,.32,.55),silver=mat(0xb8c6cc,.28,.7);
-  const base=new THREE.Mesh(new THREE.BoxGeometry(.95,.18,.72),m);base.position.set(x,1.38,z);scene.add(base);
-  const arm=new THREE.Mesh(new THREE.TorusGeometry(.38,.09,12,32,Math.PI*1.15),silver);arm.position.set(x,1.85,z);arm.rotation.z=-.5;scene.add(arm);
-  const tube=new THREE.Mesh(new THREE.CylinderGeometry(.12,.15,.72,24),m);tube.position.set(x+.22,2.2,z);tube.rotation.z=-.25;scene.add(tube);
-  const eyepiece=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.24,20),mat(0x243d4b,.25,.6));eyepiece.position.set(x+.31,2.58,z);eyepiece.rotation.z=-.25;scene.add(eyepiece);
-  const stage=cube(.72,.08,.58,x,1.62,z,mat(0x829eaa,.35,.45));return stage}
- function monitor(x,z){cube(1.55,1.05,.12,x,2.15,z,mat(0x253b48,.3,.5));const screen=cube(1.36,.84,.025,x,2.16,z+.075,mat(0x69a5ba,.25));}
- // three separate benches with equipment
- bench(-5,-2,.05);bench(5,-2,-.05);bench(0,5,0);
- microscope(-5,-2);microscope(5,-2);microscope(0,5);
- monitor(-4.2,-2.4);monitor(5.7,-2.4);monitor(.8,4.1);
- // sample racks / cabinets
- for(let i=0;i<5;i++){const vial=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.58,18),new THREE.MeshPhysicalMaterial({color:[0x86bdcf,0xc58aa0,0x9cbf9f,0xd6b77e][i%4],transparent:true,opacity:.72,roughness:.18}));vial.position.set(-6.4+i*.48,1.58,-1.8);scene.add(vial)}
- for(const x of [-10,10]){cube(1.1,2.8,.8,x,1.4,-7,mat(0xd5e0e5,.55));for(let y=.65;y<2.6;y+=.55)cube(1.02,.035,.82,x,y,-6.58,mat(0x879ca7,.4,.4))}
- // floor markings
- for(let z=-7;z<=7;z+=2)cube(.025,.01,18,0,.0,z,mat(0xc4d2d8));
- let drag=false,px=0,py=0,angle=0,tilt=0;
- host.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;host.setPointerCapture(e.pointerId)});
- host.addEventListener('pointermove',e=>{if(!drag)return;angle+=(e.clientX-px)*.004;tilt=Math.max(-.22,Math.min(.32,tilt+(e.clientY-py)*.002));px=e.clientX;py=e.clientY;camera.position.x=Math.sin(angle)*15;camera.position.z=Math.cos(angle)*15;camera.position.y=6+tilt*8;camera.lookAt(0,2,0)});
- host.addEventListener('pointerup',()=>drag=false);host.addEventListener('pointercancel',()=>drag=false);
- function resize(){const r=host.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}
- new ResizeObserver(resize).observe(host);resize();
- function animate(){requestAnimationFrame(animate);renderer.render(scene,camera)}animate();
 }
 document.querySelectorAll('[data-open-tab]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.openTab;document.querySelector('[data-tab="'+id+'"]').click();document.getElementById('panel-'+id).scrollIntoView({behavior:'smooth',block:'start'})}));
 </script>
