@@ -167,7 +167,24 @@ if(topic==='nucleotide'){add('nucleotide',new THREE.SphereGeometry(.55,6,5),gold
 const labels={dna:'DNA çift sarmalı',chromosome:'Kromozom ve gen',replication:'DNA replikasyonu',nucleotide:'Nükleotit yapısı'};
 document.querySelector('#viewTag').textContent='DÖNDÜRÜLEBİLİR 3B DNA MODELİ';document.querySelector('#kicker').textContent=activeStation.topic;document.querySelector('#heading').textContent=labels[topic];document.querySelector('#description').textContent=activeStation.desc;
 const sets={dna:['İki tamamlayıcı zincir','A-T ve C-G baz çiftleri','Çift sarmal biçimi'],chromosome:['DNA’nın paketlenmesi','Gen bölgeleri','Kromozom yapısı'],replication:['Zincirlerin ayrılması','Bazların eşleşmesi','Yeni DNA zincirleri'],nucleotide:['Fosfat grubu','Deoksiriboz şekeri','Azotlu baz']};
-const parts=document.querySelector('#parts');parts.replaceChildren();sets[topic].forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{document.querySelectorAll('#parts button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelector('#detail').textContent=({dna:['DNA iki tamamlayıcı polinükleotit zincirinden oluşur.','Adenin timinle, sitozin guaninle eşleşir.','İki zincir birlikte çift sarmal biçiminde düzenlenir.'],chromosome:['DNA, hücrede proteinlerle birlikte paketlenir.','Genler DNA üzerinde belirli bilgi bölgeleridir.','Paketlenmiş DNA ve proteinler kromozom yapısını oluşturur.'],replication:['Kopyalanma sırasında iki DNA zinciri ayrılır.','Her zincir karşısına uygun bazın gelmesine kalıp olur.','Sonuçta birbirinin kopyası iki DNA molekülü oluşur.'],nucleotide:['Fosfat grubu nükleotidin bileşenlerinden biridir.','Deoksiriboz DNA’da bulunan beş karbonlu şekerdir.','Azotlu bazlar A, T, C ve G harfleriyle gösterilir.'})[topic][i]};parts.append(b)});
+const parts=document.querySelector('#parts');
+parts.replaceChildren();
+const partDetails={
+ dna:['DNA iki tamamlayıcı polinükleotit zincirinden oluşur.','Adenin timinle, sitozin guaninle eşleşir.','İki zincir birlikte çift sarmal biçiminde düzenlenir.'],
+ chromosome:['DNA, hücrede proteinlerle birlikte paketlenir.','Genler DNA üzerinde belirli bilgi bölgeleridir.','Paketlenmiş DNA ve proteinler kromozom yapısını oluşturur.'],
+ replication:['Kopyalanma sırasında iki DNA zinciri ayrılır.','Her zincir karşısına uygun bazın gelmesine kalıp olur.','Sonuçta birbirinin kopyası iki DNA molekülü oluşur.'],
+ nucleotide:['Fosfat grubu nükleotidin bileşenlerinden biridir.','Deoksiriboz DNA’da bulunan beş karbonlu şekerdir.','Azotlu bazlar A, T, C ve G harfleriyle gösterilir.']
+};
+sets[topic].forEach((label,i)=>{
+ const b=document.createElement('button');
+ b.textContent=label;
+ b.onclick=()=>{
+  document.querySelectorAll('#parts button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.querySelector('#detail').textContent=partDetails[topic][i];
+ };
+ parts.append(b);
+});
 document.querySelector('#detail').textContent='Modeli sürükleyerek döndür. Yakınlaştırma düğmeleriyle baz çiftlerini ve zincirleri incele.';
 modelRay=new THREE.Raycaster();let dragging=false,lastX=0,lastY=0;canvas.onpointerdown=e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)};canvas.onpointerup=()=>dragging=false;canvas.onpointercancel=()=>dragging=false;canvas.onpointermove=e=>{if(dragging){modelRoot.rotation.y+=(e.clientX-lastX)*.008;modelRoot.rotation.x+=(e.clientY-lastY)*.008;lastX=e.clientX;lastY=e.clientY}};canvas.onwheel=e=>{modelCamera.position.z=Math.max(2.8,Math.min(13,modelCamera.position.z+e.deltaY*.008))};
 if(modelFrame)cancelAnimationFrame(modelFrame);const render=()=>{if(!document.querySelector('#station').classList.contains('open'))return;modelFrame=requestAnimationFrame(render);modelRenderer.render(modelScene,modelCamera)};render();
