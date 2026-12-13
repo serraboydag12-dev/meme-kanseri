@@ -11,7 +11,7 @@
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(18px,4vw,58px);background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .brand{font-weight:850;text-decoration:none;letter-spacing:-.025em}.brand small{display:block;font-size:10px;letter-spacing:.15em;color:#688093;font-weight:750}
 .nav{display:flex;gap:18px;align-items:center;font-size:13px;font-weight:700}.nav a{text-decoration:none;color:#4f6575}.nav a:hover{color:var(--blue)}
-.wrap{width:min(1440px,calc(100% - 40px));margin:auto}.hero{padding:34px 0 22px}.eyebrow{font-size:10px;letter-spacing:.18em;font-weight:850;color:var(--blue);text-transform:uppercase}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.045em;margin:7px 0 10px}.hero p{max-width:850px;color:var(--muted);margin:0}
+.wrap{width:min(1500px,calc(100% - 40px));margin:auto}.lab-room{margin:10px 0 24px;padding:18px;border:1px solid #b9cbd4;border-radius:22px;background:linear-gradient(135deg,#e7eef2,#f9fbfc 48%,#dce7ec);box-shadow:inset 0 0 0 7px #ffffff75,0 18px 45px #24465b12}.room-glass{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:12px;align-items:stretch}.glass-bay{min-height:104px;border:1px solid #c1d2da;border-radius:14px;background:linear-gradient(145deg,#ffffffc9,#dbeaf0a8);padding:14px;box-shadow:inset 0 0 24px #ffffffaa}.glass-bay strong{display:block;font-size:12px;color:#36596d}.glass-bay span{font-size:11px;color:#6d8290}.bench{margin-top:12px;border:1px solid #9fb4bf;border-radius:16px;background:linear-gradient(180deg,#f9fcfd 0 18%,#d8e4e9 18% 23%,#aebfc8 23% 100%);padding:14px;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:12px;box-shadow:0 10px 24px #203e5018}.bench-tool{min-height:95px;border:1px solid #c3d1d8;border-radius:12px;background:#ffffffc9;padding:12px;display:flex;flex-direction:column;justify-content:center}.bench-tool b{font-size:12px;color:#35596e}.bench-tool small{font-size:11px;color:#6a7f8c}.bench-tool .instrument{font-size:27px;margin-bottom:2px}.room-caption{font-size:11px;color:#5f7481;margin:10px 4px 0}.hero{padding:24px 0 16px}.eyebrow{font-size:10px;letter-spacing:.18em;font-weight:850;color:var(--blue);text-transform:uppercase}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.045em;margin:7px 0 10px}.hero p{max-width:850px;color:var(--muted);margin:0}
 .notice{margin:14px 0 20px;padding:12px 15px;background:#edf3f6;border:1px solid #d7e3e9;border-left:4px solid #6f94a9;border-radius:10px;color:#40596a;font-size:13px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}.tab-btn{border:1px solid var(--line);background:#fff;color:#476071;padding:11px 17px;border-radius:999px;font-weight:800;cursor:pointer}.tab-btn.active{background:#244e68;color:#fff;border-color:#244e68}
 .panel{display:none}.panel.active{display:block}
@@ -22,9 +22,9 @@
 .hint{position:absolute;right:15px;bottom:18px;color:#536a78;background:#ffffffdf;border:1px solid var(--line);padding:8px 11px;border-radius:10px;font-size:11px}
 .side{padding:18px}.side h2{font-size:17px;margin:0 0 4px}.side .sub{color:var(--muted);font-size:12px;margin:0 0 12px}.part-list{display:grid;gap:7px;margin:12px 0 18px}.part-btn{display:flex;align-items:center;gap:9px;text-align:left;background:#f9fbfc;border:1px solid #e0e8ed;color:#294559;padding:9px 11px;border-radius:10px;cursor:pointer;font-weight:750;font-size:12px}.part-btn:before{content:"";width:9px;height:9px;display:inline-block;border-radius:50%;background:#6e9cb5;flex:0 0 auto}.part-btn[data-key="mitochondria"]:before{background:#e69b55}.part-btn[data-key="nucleus"]:before{background:#8373bd}.part-btn[data-key="ribosome"]:before{background:#aa8755}.part-btn[data-key="golgi"]:before{background:#db8793}.part-btn.selected{border-color:#6793aa;background:#edf5f8}
 .detail{border-top:1px solid var(--line);padding-top:14px}.detail h3{font-size:16px;margin:0 0 6px}.detail p{font-size:13px;color:#526879;margin:0}.scale-note{font-size:11px;color:#788b98;margin-top:12px}
-.card{padding:20px}.card h2{font-size:21px;margin:0 0 5px}.muted{color:var(--muted)}.micro-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.75fr);gap:18px}.micro-view{background:#17212b;border-radius:14px;min-height:510px;display:grid;place-items:center;overflow:hidden;position:relative}.micro-view img{max-width:100%;max-height:510px;width:100%;height:510px;object-fit:contain;transition:transform .15s ease;transform-origin:center}.micro-empty{color:#d6e2eb;text-align:center;padding:28px;display:none}.micro-side{display:grid;align-content:start;gap:12px}.sample-btn{border:1px solid var(--line);background:#fff;padding:12px;border-radius:12px;text-align:left;cursor:pointer}.sample-btn strong{display:block;color:#28475b}.sample-btn span{font-size:12px;color:var(--muted)}.sample-btn.active{border-color:#5c8ba5;background:#f0f6f9}.range-row{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:12px}.range-row input{width:100%}.source{font-size:11px;color:#728493;line-height:1.5}.source a{color:#356b8a}.allen{background:#eff5f8;padding:14px;border-radius:12px;border:1px solid #d8e4ea;font-size:12px;color:#52697a}.link-btn{display:inline-block;background:#244e68;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:800;font-size:12px;margin-top:8px}
+.card{padding:20px}.card h2{font-size:21px;margin:0 0 5px}.muted{color:var(--muted)}.micro-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.75fr);gap:18px}.micro-view{background:radial-gradient(circle at center,#263947 0,#111b24 68%,#050a0e 100%);border:12px solid #344955;border-radius:18px;min-height:540px;display:grid;place-items:center;overflow:hidden;position:relative;box-shadow:inset 0 0 0 3px #71838d,inset 0 0 55px #000}.micro-view:after{content:'MICROSCOPE VIEW • DIGITAL SLIDE';position:absolute;left:14px;top:12px;color:#b7cbd5;font:700 9px/1.2 ui-monospace,monospace;letter-spacing:.14em;pointer-events:none}.micro-view img{cursor:grab;user-select:none}.micro-view img{max-width:100%;max-height:510px;width:100%;height:510px;object-fit:contain;transition:transform .08s linear;transform-origin:center}.lens-label{position:absolute;right:14px;top:12px;padding:6px 9px;border-radius:7px;background:#0c1720d9;color:#d7e7ef;font:700 10px ui-monospace,monospace;pointer-events:none}.micro-empty{color:#d6e2eb;text-align:center;padding:28px;display:none}.micro-side{display:grid;align-content:start;gap:12px}.sample-btn{border:1px solid var(--line);background:#fff;padding:12px;border-radius:12px;text-align:left;cursor:pointer}.sample-btn strong{display:block;color:#28475b}.sample-btn span{font-size:12px;color:var(--muted)}.sample-btn.active{border-color:#5c8ba5;background:#f0f6f9}.range-row{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:12px}.range-row input{width:100%}.source{font-size:11px;color:#728493;line-height:1.5}.source a{color:#356b8a}.allen{background:#eff5f8;padding:14px;border-radius:12px;border:1px solid #d8e4ea;font-size:12px;color:#52697a}.link-btn{display:inline-block;background:#244e68;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:800;font-size:12px;margin-top:8px}
 .quiz-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px}.casebox{padding:24px}.case-tag{font-size:10px;letter-spacing:.15em;font-weight:850;color:var(--blue)}.casebox h2{font-size:24px;margin:8px 0}.clues{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px}.clues li{padding:11px 13px;background:#f5f8fa;border:1px solid #e2eaf0;border-radius:10px;font-size:13px}.answers{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 10px}.answers button{padding:11px 14px;border-radius:10px;border:1px solid #cad9e2;background:#fff;color:#294a60;font-weight:800;cursor:pointer}.answers button:hover{background:#edf5f8}.answers button:disabled{opacity:.55;cursor:default}.feedback{padding:13px 15px;border-radius:11px;background:#eff5f8;color:#35556a;font-size:13px;display:none}.feedback.show{display:block}.next{margin-top:12px;border:0;background:#244e68;color:#fff;padding:11px 15px;border-radius:10px;font-weight:850;cursor:pointer;display:none}.next.show{display:inline-block}.scorecard{padding:20px}.score{font-size:34px;font-weight:900;color:#244e68}.footer{padding:24px 0 40px;color:#728391;font-size:11px}
-@media(max-width:980px){.workspace,.quiz-layout{grid-template-columns:1fr}.side{order:2}.micro-layout{grid-template-columns:1fr}.micro-view,.micro-view img{min-height:360px;height:360px}}
+@media(max-width:980px){.room-glass,.bench{grid-template-columns:1fr}.workspace,.quiz-layout{grid-template-columns:1fr}.side{order:2}.micro-layout{grid-template-columns:1fr}.micro-view,.micro-view img{min-height:360px;height:360px}}
 @media(max-width:620px){.wrap{width:calc(100% - 24px)}.top{padding:12px}.nav{gap:9px;font-size:11px}.brand{font-size:13px}.brand small{font-size:8px}.hero{padding-top:24px}.stage{min-height:480px}#cellCanvas{height:410px}.hint{display:none}.micro-view,.micro-view img{height:290px;min-height:290px}.card{padding:15px}}
 </style>
 </head>
@@ -40,6 +40,19 @@
 <p>Önce hücrenin iç mimarisini 3B modelde keşfet. Ardından gerçek mikroskop görüntülerine geç ve son bölümde doku örneği gözlemlerini kullanarak eğitim amaçlı vaka değerlendirmesi yap.</p>
 <div class="notice"><strong>Bilimsel sınır:</strong> 3B hücre modeli öğretim amaçlı şematik bir modeldir. Mikroskop bölümündeki görseller gerçek doku görüntüleridir. Tek bir organel ya da tek hücreye bakarak iyi huylu/kötü huylu tanısı konulamaz; vaka bölümü tanı koydurmaz, histopatoloji mantığını öğretir.</div>
 </section>
+<section class="lab-room" aria-label="Cam bölmeli hücre laboratuvarı">
+ <div class="room-glass">
+  <div class="glass-bay"><strong>ÖRNEK HAZIRLAMA</strong><span>Lamlar · numune kutuları · kayıt alanı</span></div>
+  <div class="glass-bay"><strong>HÜCRE GÖRÜNTÜLEME ODASI</strong><span>Cam bölme · kontrollü çalışma alanı</span></div>
+  <div class="glass-bay"><strong>ARAŞTIRMA KAYITLARI</strong><span>Gözlem ekranı · protokol · notlar</span></div>
+ </div>
+ <div class="bench">
+  <div class="bench-tool"><span class="instrument">🔬</span><b>Dijital mikroskop</b><small>Gerçek doku görüntülerini incele</small></div>
+  <div class="bench-tool"><span class="instrument">🧫</span><b>Deney ve örnek masası</b><small>Örnek seç · gözlem yap · bulguları kaydet</small></div>
+  <div class="bench-tool"><span class="instrument">📋</span><b>Araştırma defteri</b><small>Gözlem ve karşılaştırma notların</small></div>
+ </div>
+ <p class="room-caption">Bu alan dijital bir eğitim laboratuvarı simülasyonudur; gerçek laboratuvar ekipmanı veya gerçek deney yürütmez.</p>
+</section>
 <div class="tabs" role="tablist" aria-label="Hücre araştırma araçları">
 <button class="tab-btn active" data-tab="model">01 · 3B Hücre Modeli</button>
 <button class="tab-btn" data-tab="microscope">02 · Gerçek Mikroskop</button>
@@ -51,7 +64,7 @@
 <div class="stage-head"><strong>İnsan hücresi — etkileşimli 3B model</strong><span>Şematik gösterim • ölçekli değildir</span></div>
 <div id="cellCanvas" aria-label="Döndürülebilir ve yakınlaştırılabilir 3B hücre modeli"></div>
 <div class="stage-controls">
-<button class="control" id="zoomIn">＋ Yakınlaştır</button><button class="control" id="zoomOut">－ Uzaklaştır</button><button class="control" id="resetView">Görünüme dön</button>
+<button class="control" id="zoomIn">＋ Yakınlaştır</button><button class="control" id="zoomOut">－ Uzaklaştır</button><button class="control" id="resetView">Tüm hücreyi göster</button><button class="control" id="nucleusView">Çekirdeği tek başına incele</button>
 </div><div class="hint">Sürükle: döndür · Tekerlek: yakınlaştır · Yapıya tıkla: incele</div>
 </div>
 <aside class="side">
@@ -78,7 +91,7 @@
 <div class="eyebrow">GERÇEK MİKROSKOP GÖRÜNTÜLERİ</div>
 <h2 id="sampleTitle">Normal meme dokusu — H&E boyama</h2>
 <p class="muted" id="sampleCaption">Gerçek histolojik doku kesiti. Yakınlaştırma çubuğunu kullanarak görüntüyü incele.</p>
-<div class="micro-view"><img id="microImage" src="https://commons.wikimedia.org/wiki/Special:FilePath/Normal_breast_histology.png?width=1600" alt="Normal meme dokusunun H&E boyalı histoloji mikrografı"></div>
+<div class="micro-view" id="microViewport"><img id="microImage" src="https://commons.wikimedia.org/wiki/Special:FilePath/Normal_breast_histology.png?width=1600" alt="Normal meme dokusunun H&E boyalı histoloji mikrografı" draggable="false"><div class="lens-label" id="lensLabel">10× · H&amp;E</div></div>
 <div class="range-row"><span>Uzak</span><input type="range" min="1" max="3.5" value="1" step=".1" id="microZoom"><strong id="zoomValue">1.0×</strong><span>Yakın</span></div>
 </div>
 <aside class="card micro-side">
@@ -136,7 +149,7 @@ const imageSamples={
 };
 let activeSample='normal';
 function setSample(key){
-  activeSample=key;const sample=imageSamples[key];
+  activeSample=key;panX=0;panY=0;const sample=imageSamples[key];
   document.getElementById('microImage').src=sample.src;
   document.getElementById('microImage').alt=sample.alt;
   document.getElementById('sampleTitle').textContent=sample.title;
@@ -147,8 +160,16 @@ function setSample(key){
   document.querySelectorAll('.sample-btn').forEach(b=>b.classList.toggle('active',b.dataset.sample===key));
 }
 document.querySelectorAll('.sample-btn').forEach(b=>b.addEventListener('click',()=>setSample(b.dataset.sample)));
-function setMicroZoom(value){document.getElementById('microImage').style.transform='scale('+value+')';document.getElementById('zoomValue').textContent=Number(value).toFixed(1)+'×'}
+function setMicroZoom(value){panX=0;panY=0;applyMicroTransform()}
 document.getElementById('microZoom').addEventListener('input',e=>setMicroZoom(e.target.value));
+let panX=0,panY=0,panStart=null;
+const microImage=document.getElementById('microImage');
+function applyMicroTransform(){const z=Number(document.getElementById('microZoom').value);microImage.style.transform='translate('+panX+'px,'+panY+'px) scale('+z+')';document.getElementById('zoomValue').textContent=z.toFixed(1)+'×';document.getElementById('lensLabel').textContent=(z*10).toFixed(0)+'× · H&E'}
+microImage.addEventListener('pointerdown',e=>{panStart={x:e.clientX-panX,y:e.clientY-panY};microImage.setPointerCapture(e.pointerId);microImage.style.cursor='grabbing'});
+microImage.addEventListener('pointermove',e=>{if(!panStart)return;panX=e.clientX-panStart.x;panY=e.clientY-panStart.y;applyMicroTransform()});
+microImage.addEventListener('pointerup',()=>{panStart=null;microImage.style.cursor='grab'});
+microImage.addEventListener('pointercancel',()=>{panStart=null;microImage.style.cursor='grab'});
+
 document.getElementById('microImage').addEventListener('error',()=>{document.getElementById('sampleCaption').textContent='Görsel yüklenemedi. Kaynak bağlantısını açarak Wikimedia Commons üzerinden inceleyebilirsin.'});
 const cases=[
  {title:'Doku örneği A',clues:['Duktus yapıları düzenli ve sınırları belirgin görünüyor.','Hücre çekirdekleri genel olarak benzer boyut ve biçimde.','Çevre bağ dokusuna doğru bir invazyon bulgusu tarif edilmiyor.'],correct:'benign',explain:'Bu eğitim örneğinde düzenli doku mimarisi, hücre tekdüzeliği ve invazyon bulgusunun olmaması iyi huylu bir örnekle uyumludur. Gerçek değerlendirmede tüm doku ve gerekli ek testler birlikte incelenir.'},
@@ -211,8 +232,8 @@ function addMesh(geometry,material,position,scale,part){
  const mesh=new THREE.Mesh(geometry,material);mesh.position.set(position[0],position[1],position[2]);if(scale)mesh.scale.set(scale[0],scale[1],scale[2]);mesh.userData.part=part;cell.add(mesh);clickable.push(mesh);return mesh;
 }
 function partMaterial(color,roughness=.38,metalness=.04){return new THREE.MeshStandardMaterial({color,roughness,metalness})}
-const cytoplasm=addMesh(new THREE.SphereGeometry(4.65,64,48),new THREE.MeshPhysicalMaterial({color:0x9bd1df,transparent:true,opacity:.32,roughness:.28,metalness:0,side:THREE.DoubleSide,depthWrite:false}),[0,0,0],[1.12,.82,.73],'cytoplasm');
-const membrane=addMesh(new THREE.SphereGeometry(4.95,64,48),new THREE.MeshPhysicalMaterial({color:0x5c9bb5,transparent:true,opacity:.23,roughness:.22,metalness:.1,side:THREE.DoubleSide,depthWrite:false}),[0,0,0],[1.12,.82,.73],'membrane');
+const cytoplasm=addMesh(new THREE.SphereGeometry(4.65,64,48,0,Math.PI*1.72),new THREE.MeshPhysicalMaterial({color:0x9bd1df,transparent:true,opacity:.32,roughness:.28,metalness:0,side:THREE.DoubleSide,depthWrite:false}),[0,0,0],[1.12,.82,.73],'cytoplasm');
+const membrane=addMesh(new THREE.SphereGeometry(4.95,64,48,0,Math.PI*1.72),new THREE.MeshPhysicalMaterial({color:0x5c9bb5,transparent:true,opacity:.23,roughness:.22,metalness:.1,side:THREE.DoubleSide,depthWrite:false}),[0,0,0],[1.12,.82,.73],'membrane');
 const nucleus=addMesh(new THREE.SphereGeometry(1.42,48,36),partMaterial(0x746bb0,.28),[.2,.1,.1],[1.05,1,.92],'nucleus');
 // Şeffaf zar ve sitoplazma, iç organellere tıklamayı engellemesin.
 clickable.splice(0,3);
@@ -262,7 +283,15 @@ window.focusCellPart=showPart;
 document.querySelectorAll('.part-btn').forEach(b=>b.addEventListener('click',()=>showPart(b.dataset.key)));
 document.getElementById('zoomIn').addEventListener('click',()=>{radius=Math.max(5.2,radius-1.1);updateCamera()});
 document.getElementById('zoomOut').addEventListener('click',()=>{radius=Math.min(23,radius+1.1);updateCamera()});
-document.getElementById('resetView').addEventListener('click',()=>{target.set(0,0,0);radius=13;theta=.68;phi=1.28;updateCamera();document.getElementById('partName').textContent='Hücre bütünü';document.getElementById('partDesc').textContent='Hücre zarını, sitoplazmayı ve organellerin birbirlerine göre konumunu birlikte incele. Bir organel seçerek yakınlaşabilirsin.';document.querySelectorAll('.part-btn').forEach(b=>b.classList.remove('selected'))});
+let nucleusOnly=false;
+function setNucleusOnly(on){
+ nucleusOnly=on;
+ cell.children.forEach(obj=>{if(obj.userData.part)obj.visible=!on||obj.userData.part==='nucleus'||obj.userData.part==='nucleolus'});
+ if(on){target.set(.2,.1,.1);radius=4.1;document.getElementById('partName').textContent='Çekirdek — büyütülmüş görünüm';document.getElementById('partDesc').textContent='Çekirdeğin zarfını ve içindeki çekirdekçiği ayrı ayrı incele. Bu yakın görünüm, hücre içindeki gerçek boyut oranını temsil etmez.'}
+ updateCamera();
+}
+document.getElementById('nucleusView').addEventListener('click',()=>setNucleusOnly(!nucleusOnly));
+document.getElementById('resetView').addEventListener('click',()=>{setNucleusOnly(false);target.set(0,0,0);radius=13;theta=.68;phi=1.28;updateCamera();document.getElementById('partName').textContent='Hücre bütünü';document.getElementById('partDesc').textContent='Hücre zarını, sitoplazmayı ve organellerin birbirlerine göre konumunu birlikte incele. Bir organel seçerek yakınlaşabilirsin.';document.querySelectorAll('.part-btn').forEach(b=>b.classList.remove('selected'))});
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 renderer.domElement.addEventListener('pointerdown',e=>{dragging=true;moved=false;lastX=e.clientX;lastY=e.clientY;downX=e.clientX;downY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
 renderer.domElement.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY)>4)moved=true;theta-=dx*.007;phi=Math.max(.22,Math.min(Math.PI-.22,phi+dy*.007));lastX=e.clientX;lastY=e.clientY;updateCamera()});
