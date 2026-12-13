@@ -113,17 +113,16 @@ for(const p of [[-12,-1,.2],[12,-1,-.2],[-11,9,.4],[11,9,-.4]]){chair(p[0],p[1],
 
 function researcher(x,z,rot=0,coat=0xe8edf0){
  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);
- const skin=new THREE.MeshStandardMaterial({color:0xc99d82,roughness:.8});
- const coatMat=new THREE.MeshStandardMaterial({color:coat,roughness:.8});
- const dark=new THREE.MeshStandardMaterial({color:0x354b59,roughness:.8});
- const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.28,.62,5,10),coatMat);torso.position.set(0,1.05,0);g.add(torso);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),skin);head.position.set(0,1.68,-.02);g.add(head);
- const hair=new THREE.Mesh(new THREE.SphereGeometry(.205,16,10,0,Math.PI*2,0,Math.PI*.58),dark);hair.position.set(0,1.73,-.02);g.add(hair);
- const armL=new THREE.Group(),armR=new THREE.Group();
- for(const [arm,x] of [[armL,-.34],[armR,.34]]){arm.position.set(x,1.32,0);const limb=new THREE.Mesh(new THREE.CapsuleGeometry(.085,.48,4,8),coatMat);limb.position.y=-.28;limb.rotation.z=x<0?-.5:.5;arm.add(limb);g.add(arm)}
- const legs=new THREE.Mesh(new THREE.BoxGeometry(.38,.58,.3),dark);legs.position.set(0,.32,0);g.add(legs);
- // Small repeated movement gives the seated researchers a working posture.
- g.userData.workArms=[armL,armR];g.userData.phase=Math.random()*6.28;return g;
+ const M=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r}),skin=M(0xc58f73),coatM=M(coat,.9),hair=M(0x302a29),shirt=M(0x8fa6b2),pants=M(0x354653);
+ const sph=(r,x,y,z,m,sc=[1,1,1])=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,24,18),m);o.position.set(x,y,z);o.scale.set(...sc);g.add(o);return o};
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.29,.66,8,18),coatM);torso.position.set(0,1.17,0);torso.scale.set(1,.92,.72);g.add(torso);
+ const shirtFront=new THREE.Mesh(new THREE.BoxGeometry(.15,.7,.035),shirt);shirtFront.position.set(0,1.2,-.215);g.add(shirtFront);
+ sph(.105,0,1.62,0,skin);sph(.225,0,1.91,-.025,skin,[.84,1.12,.86]);
+ for(const s of [-1,1]){sph(.05,s*.19,1.92,-.015,skin);sph(.03,s*.083,1.96,-.22,M(0xf4eee8));sph(.015,s*.083,1.96,-.248,M(0x39434a))}
+ const cap=new THREE.Mesh(new THREE.SphereGeometry(.226,24,16,0,Math.PI*2,0,Math.PI*.62),hair);cap.position.set(0,2.04,-.01);g.add(cap);
+ const arms=[];for(const s of [-1,1]){const p=new THREE.Group();p.position.set(s*.29,1.42,0);g.add(p);const upper=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.34,6,12),coatM);upper.position.set(s*.08,-.17,-.08);upper.rotation.x=-.65;p.add(upper);const fore=new THREE.Mesh(new THREE.CapsuleGeometry(.082,.31,6,12),coatM);fore.position.set(s*.19,-.39,-.34);fore.rotation.x=-.55;p.add(fore);const cuff=new THREE.Mesh(new THREE.CylinderGeometry(.085,.09,.08,16),M(0xf7f8f6));cuff.position.set(s*.19,-.52,-.48);p.add(cuff);sph(.07,s*.2,.86,-.61,skin,[.8,.55,1.25]);for(let j=0;j<4;j++){const finger=new THREE.Mesh(new THREE.CapsuleGeometry(.016,.075,4,8),skin);finger.position.set(s*.2+(j-1.5)*.027,.79,-.68);g.add(finger)}arms.push(p)}
+ for(const s of [-1,1]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.42,6,12),pants);leg.position.set(s*.16,.48,-.12);leg.rotation.x=Math.PI/2.5;g.add(leg);const shoe=new THREE.Mesh(new THREE.BoxGeometry(.18,.12,.34),M(0x202d35));shoe.position.set(s*.16,.13,-.38);g.add(shoe)}
+ g.userData.workArms=arms;g.userData.phase=Math.random()*6.28;return g;
 }
 const researchers=[
  researcher(-8, -5,0),researcher(8, 4,Math.PI),
