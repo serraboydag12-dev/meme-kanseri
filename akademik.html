@@ -76,8 +76,8 @@ for(let i=0;i<12;i++){const a=i*Math.PI/6;const x=Math.sin(a)*10.5,z=Math.cos(a)
 // Central reception island
 cylinder(2.2,2.35,.45,0,.3,0,0xb7c4ca);cylinder(1.45,1.5,.38,0,.72,0,0xf9fbfc);cylinder(.72,.78,.8,0,1.25,0,0x708b9a);
 label('ARAŞTIRMA MERKEZİ',0,2.5,-.1,true);
-// Station signs around the circular wall. Only the cell station is enabled.
-const stations=[['HÜCRE LABORATUVARI',0,-14,true],['DNA & GENETİK',14,0,false],['DİJİTAL MİKROSKOP',0,14,false],['DOKU & PATOLOJİ',-14,0,false],['MOLEKÜL LABORATUVARI',10,-10,false],['ARAŞTIRMA VERİLERİ',-10,-10,false]];
+// İstasyon tabelaları: Hücre ve DNA laboratuvarları erişilebilir.
+const stations=[['HÜCRE LABORATUVARI',0,-14,true],['DNA & GENETİK',14,0,true],['DİJİTAL MİKROSKOP',0,14,false],['DOKU & PATOLOJİ',-14,0,false],['MOLEKÜL LABORATUVARI',10,-10,false],['ARAŞTIRMA VERİLERİ',-10,-10,false]];
 for(const [name,x,z,active] of stations){box(2.5,2.8,.18,x,1.45,z,0xe8eef1);label(name,x,3.35,z-.13,active);if(active){box(2.2,.08,.25,x,.18,z-.4,0x547c91)}}
 desk(-8,-4,.4);desk(8,-4,-.4);desk(-8,5,-.3);desk(8,5,.3);
 microscope(-8, -4);microscope(8,5);
@@ -158,14 +158,24 @@ doorR.position.set(2.38,2.72,-13.62);scene.add(doorR);
 box(.08,5.1,.18,-.52,2.65,-13.48,0x8fa3ae);
 box(.08,5.1,.18,.52,2.65,-13.48,0x8fa3ae);
 label('HÜCRE LABORATUVARI',0,6.75,-13.35,true);
+// DNA laboratuvarı için doğu duvarında hücre girişine benzer çift camlı kapı.
+box(5.9,.34,.42,13.68,2.95,-4.35,0x8fa3ae);
+box(5.9,.34,.42,13.68,2.95,4.35,0x8fa3ae);
+box(.36,8.9,.46,13.68,5.9,0,0x8fa3ae);
+const dnaGlass=new THREE.MeshPhysicalMaterial({color:0xcce9e8,transparent:true,opacity:.4,roughness:.16,metalness:.18});
+const dnaDoorA=new THREE.Mesh(new THREE.BoxGeometry(.12,5.35,3.65),dnaGlass);dnaDoorA.position.set(13.62,2.72,-2.38);scene.add(dnaDoorA);
+const dnaDoorB=new THREE.Mesh(new THREE.BoxGeometry(.12,5.35,3.65),dnaGlass);dnaDoorB.position.set(13.62,2.72,2.38);scene.add(dnaDoorB);
+box(.18,5.1,.08,13.48,2.65,-.52,0x8fa3ae);box(.18,5.1,.08,13.48,2.65,.52,0x8fa3ae);
+label('DNA VE GENETİK LABORATUVARI',13.35,6.75,0,true);
 const cellDesk=desk(0,-6.5,0);microscope(0,-6.5);
+let dnaPrompt=false;
 let inCell=false,locked=false,yaw=0,pitch=0;const keys={};const raycaster=new THREE.Raycaster();const prompt=document.getElementById('prompt');const toast=document.getElementById('toast');
 function notify(s){toast.textContent=s;toast.style.display='block';setTimeout(()=>toast.style.display='none',2300)}
 function lock(){renderer.domElement.requestPointerLock?.()}
 renderer.domElement.addEventListener('click',()=>{if(!document.pointerLockElement)lock()});
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement});
 document.addEventListener('mousemove',e=>{if(!locked)return;yaw-=e.movementX*.0022;pitch-=e.movementY*.0018;pitch=Math.max(-1.15,Math.min(1.15,pitch));camera.rotation.set(pitch,yaw,0,'YXZ')});
-document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE'&&prompt.style.display==='block'&&!inCell){inCell=true;document.exitPointerLock?.();const veil=document.createElement('div');veil.id='labTransition';veil.innerHTML='<div><strong>HÜCRE LABORATUVARINA GEÇİŞ</strong><span>Cam kapı açılıyor…</span></div>';veil.style.cssText='position:fixed;z-index:99;inset:0;background:#dce9ee;display:grid;place-items:center;opacity:0;transition:opacity .55s ease;font-family:system-ui;color:#24485b;text-align:center';veil.firstElementChild.style.cssText='padding:30px 42px;border:1px solid #9eb7c3;background:#ffffffd9;border-radius:18px;box-shadow:0 20px 70px #1d3c4d33';veil.lastElementChild.style.cssText='display:block;margin-top:8px;font-size:13px;color:#607987';document.body.appendChild(veil);requestAnimationFrame(()=>veil.style.opacity='1');setTimeout(()=>location.href='hucre-laboratuvari.html?entry=glass-door',650)}});
+document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE'&&prompt.style.display==='block'&&!inCell){inCell=true;document.exitPointerLock?.();const target=dnaPrompt?'dna-laboratuvari.html?entry=glass-door':'hucre-laboratuvari.html?entry=glass-door';const title=dnaPrompt?'DNA VE GENETİK LABORATUVARINA GEÇİŞ':'HÜCRE LABORATUVARINA GEÇİŞ';const veil=document.createElement('div');veil.id='labTransition';veil.innerHTML='<div><strong>'+title+'</strong><span>Cam kapı açılıyor…</span></div>';veil.style.cssText='position:fixed;z-index:99;inset:0;background:#dce9ee;display:grid;place-items:center;opacity:0;transition:opacity .55s ease;font-family:system-ui;color:#24485b;text-align:center';veil.firstElementChild.style.cssText='padding:30px 42px;border:1px solid #9eb7c3;background:#ffffffd9;border-radius:18px;box-shadow:0 20px 70px #1d3c4d33';veil.lastElementChild.style.cssText='display:block;margin-top:8px;font-size:13px;color:#607987';document.body.appendChild(veil);requestAnimationFrame(()=>veil.style.opacity='1');setTimeout(()=>location.href=target,650)}});
 document.addEventListener('keyup',e=>keys[e.code]=false);
 function goHall(){inCell=false;document.getElementById('cellPanel').style.display='none';camera.position.set(0,1.65,12);yaw=0;camera.rotation.set(0,0,0);notify('Araştırma salonuna döndün.');lock()}
 
@@ -175,7 +185,7 @@ const clock=new THREE.Clock();
 function animate(){requestAnimationFrame(animate);const t=clock.elapsedTime;researchers.forEach((p,i)=>{p.userData.workArms.forEach((arm,j)=>{arm.rotation.x=Math.sin(t*1.7+p.userData.phase+j)*.12;arm.rotation.z=(j?1:-1)*(.25+Math.sin(t*1.4+p.userData.phase)*.08)})});const dt=Math.min(clock.getDelta(),.04);if(locked&&!inCell){const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const move=new THREE.Vector3();if(keys.KeyW||keys.ArrowUp)move.add(forward);if(keys.KeyS||keys.ArrowDown)move.sub(forward);if(keys.KeyD||keys.ArrowRight)move.add(right);if(keys.KeyA||keys.ArrowLeft)move.sub(right);if(move.lengthSq()>0){move.normalize().multiplyScalar(3.4*dt);camera.position.add(move)}camera.position.x=Math.max(-15.5,Math.min(15.5,camera.position.x));camera.position.z=Math.max(-15.5,Math.min(15.5,camera.position.z));
 // Basit çarpışma: merkez bankosu ve çevre çalışma masaları.
 const obstacles=[{x:0,z:0,r:2.8},{x:-8,z:-4,r:1.5},{x:8,z:-4,r:1.5},{x:-8,z:5,r:1.5},{x:8,z:5,r:1.5}];for(const o of obstacles){const ox=camera.position.x-o.x,oz=camera.position.z-o.z,d=Math.hypot(ox,oz);if(d<o.r){const n=d||1;camera.position.x=o.x+ox/n*o.r;camera.position.z=o.z+oz/n*o.r}}camera.position.y=1.65}
-if(!inCell){const dx=camera.position.x-cellDoor.x,dz=camera.position.z-cellDoor.z;const near=Math.hypot(dx,dz)<4.2&&camera.position.z< -8;prompt.style.display=near?'block':'none'}else prompt.style.display='none';
+if(!inCell){const dx=camera.position.x-cellDoor.x,dz=camera.position.z-cellDoor.z;const nearCell=Math.hypot(dx,dz)<4.2&&camera.position.z< -8;const nearDna=Math.hypot(camera.position.x-13.2,camera.position.z)<4.2&&camera.position.x>8;dnaPrompt=nearDna;prompt.textContent=nearDna?'E — DNA ve Genetik Laboratuvarına gir':'E — Hücre Laboratuvarına gir';prompt.style.display=(nearCell||nearDna)?'block':'none'}else prompt.style.display='none';
 renderer.render(scene,camera)}
 animate();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
