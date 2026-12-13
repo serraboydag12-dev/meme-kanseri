@@ -13,7 +13,7 @@
 .topbar a,.topbar span{pointer-events:auto;color:#243b4a;text-decoration:none;text-shadow:none;font-size:14px}
 .brand{font-weight:800;letter-spacing:.04em}.brand small{display:block;font-size:10px;opacity:.75;font-weight:500}
 .hud{position:fixed;z-index:4;left:22px;top:88px;max-width:280px;padding:15px 17px;border:1px solid #ffffff36;border-radius:14px;background:#ffffffed;backdrop-filter:blur(12px);box-shadow:0 12px 35px #28485b18}
-.eyebrow{font-size:10px;letter-spacing:.18em;color:#d5dce1;font-weight:800}.hud h1{font:800 22px/1.15 Manrope,system-ui;margin:7px 0}.hud p{font-size:12px;line-height:1.55;color:#5a6d79;margin:7px 0 0}
+.eyebrow{font-size:10px;letter-spacing:.18em;color:#52738a;font-weight:800}.hud h1{font:800 22px/1.15 Manrope,system-ui;margin:7px 0}.hud p{font-size:12px;line-height:1.55;color:#5a6d79;margin:7px 0 0}
 .controls{position:fixed;z-index:4;bottom:20px;left:22px;padding:11px 14px;border-radius:12px;background:#ffffffed;border:1px solid #dce5ea;color:#344d5d;font-size:11px;line-height:1.7}
 .controls b{color:#315e78}.crosshair{position:fixed;z-index:3;left:50%;top:50%;width:8px;height:8px;border:1px solid #fff;border-radius:50%;transform:translate(-50%,-50%);opacity:.8;pointer-events:none}
 .prompt{position:fixed;z-index:6;left:50%;bottom:82px;transform:translateX(-50%);padding:10px 16px;border-radius:30px;background:#244e68;color:#fff;font-size:13px;font-weight:800;box-shadow:0 8px 24px #0003;display:none;white-space:nowrap}
@@ -80,9 +80,19 @@ const stations=[['HÜCRE LABORATUVARI',0,-14,true],['DNA & GENETİK',14,0,false]
 for(const [name,x,z,active] of stations){box(2.5,2.8,.18,x,1.45,z,0xe8eef1);label(name,x,3.35,z-.13,active);if(active){box(2.2,.08,.25,x,.18,z-.4,0x547c91)}}
 desk(-8,-4,.4);desk(8,-4,-.4);desk(-8,5,-.3);desk(8,5,.3);
 microscope(-8, -4);microscope(8,5);
-const cellDoor={x:0,z:-13.2};box(3.8,3.5,.3,0,1.75,-13.7,0x71828b);
-box(3.4,3.1,.14,0,1.8,-13.5,0xdce4e8);
-label('HÜCRE LABORATUVARI',0,4.0,-13.35,true);
+const cellDoor={x:0,z:-13.2};
+// Geniş, beyaz araştırma merkezine uygun çift cam kapı girişi.
+box(.34,5.9,.42,-4.35,2.95,-13.68,0x8fa3ae);
+box(.34,5.9,.42,4.35,2.95,-13.68,0x8fa3ae);
+box(8.9,.36,.46,0,5.9,-13.68,0x8fa3ae);
+const glassMat=new THREE.MeshPhysicalMaterial({color:0xd9edf4,transparent:true,opacity:.38,roughness:.16,metalness:.18});
+const doorL=new THREE.Mesh(new THREE.BoxGeometry(3.65,5.35,.12),glassMat);
+doorL.position.set(-2.38,2.72,-13.62);scene.add(doorL);
+const doorR=new THREE.Mesh(new THREE.BoxGeometry(3.65,5.35,.12),glassMat);
+doorR.position.set(2.38,2.72,-13.62);scene.add(doorR);
+box(.08,5.1,.18,-.52,2.65,-13.48,0x8fa3ae);
+box(.08,5.1,.18,.52,2.65,-13.48,0x8fa3ae);
+label('HÜCRE LABORATUVARI',0,6.75,-13.35,true);
 const cellDesk=desk(0,-6.5,0);microscope(0,-6.5);
 let inCell=false,locked=false,yaw=0,pitch=0;const keys={};const raycaster=new THREE.Raycaster();const prompt=document.getElementById('prompt');const toast=document.getElementById('toast');
 function notify(s){toast.textContent=s;toast.style.display='block';setTimeout(()=>toast.style.display='none',2300)}
