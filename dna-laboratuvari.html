@@ -124,7 +124,7 @@ function hand(side){
  mesh(new THREE.SphereGeometry(.024,14,12),glove,0,.125,-.005,thumb);
  root.userData.fingers=fingers;root.userData.thumb=thumb;root.userData.glove=glove;return root;
 }
-const hands=[hand(-1),hand(1)];
+const hands=[hand(-1),hand(1)];window.__labHands=hands;
 let yaw=0,pitch=0,locked=false;const keys={};let nearby=null,activeStation=null;
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE')useStation()});document.addEventListener('keyup',e=>keys[e.code]=false);
 renderer.domElement.addEventListener('click',()=>{if(!document.querySelector('#station').classList.contains('open'))renderer.domElement.requestPointerLock?.()});
