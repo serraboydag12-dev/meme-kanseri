@@ -12,7 +12,7 @@ function makeFirstPersonHand(side){
  for(let j=0;j<4;j++){const f=new THREE.Mesh(new THREE.CapsuleGeometry(.025,.105,5,10),skin);f.position.set((j-1.5)*.047,.145,-.17);f.rotation.x=-.28;g.add(f)}
  const thumb=new THREE.Mesh(new THREE.CapsuleGeometry(.03,.09,5,10),skin);thumb.position.set(side<0?-.115:.115,.035,-.12);thumb.rotation.z=side*.75;g.add(thumb);return g;
 }
-const firstPersonHands=[makeFirstPersonHand(-1),makeFirstPersonHand(1)];
+const firstPersonHands=[makeFirstPersonHand(-1),makeFirstPersonHand(1)];window.__labHands=firstPersonHands;
 function addResearcher(x,z,rot=0,variant=0){
  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);
  const coat=new THREE.MeshStandardMaterial({color:variant%2?0xf4f6f7:0xe4ecef,roughness:.9}),skin=new THREE.MeshStandardMaterial({color:[0xc58f75,0x8b5d45,0xe0b397,0xb8795c][variant%4]}),hair=new THREE.MeshStandardMaterial({color:[0x302a28,0x201b19,0x68452f,0x17191c][variant%4]}),trousers=new THREE.MeshStandardMaterial({color:0x425663});
