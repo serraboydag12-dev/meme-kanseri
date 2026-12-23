@@ -1,137 +1,83 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9edf0"><title>Meme Kanseri Araştırma Enstitüsü | Sanal Kampüs</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meme Kanseri Araştırma Enstitüsü</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#dce3e6;font-family:'DM Sans',sans-serif;color:#24323b}#scene{position:fixed;inset:0}canvas{display:block}
-#intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(115deg,rgba(13,30,40,.84),rgba(25,48,57,.55)),url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85') center/cover}
-.intro-card{width:min(720px,calc(100% - 36px));padding:48px 52px;background:rgba(247,249,248,.96);border:1px solid rgba(255,255,255,.7);box-shadow:0 30px 90px #07172066}
-.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#668078;font-weight:700}.intro-card h1{font:800 clamp(30px,5vw,54px)/1.06 Manrope,sans-serif;letter-spacing:-.045em;margin:18px 0 16px;color:#172a34}.intro-card p{font-size:15px;line-height:1.75;color:#52636b;max-width:560px}.enter{margin-top:25px;background:#244c4b;color:white;border:0;padding:15px 23px;font:700 12px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.enter:hover{background:#326764}
-#hud{position:fixed;inset:0;pointer-events:none;display:none}.brand{position:absolute;top:22px;left:25px;background:#f8faf8ed;padding:13px 18px;border-left:3px solid #527d75;box-shadow:0 8px 28px #182a3018}.brand b{display:block;font:800 12px Manrope;letter-spacing:.08em}.brand span{display:block;margin-top:4px;font-size:10px;color:#6c7b7d;letter-spacing:.12em;text-transform:uppercase}
-#floorTag{position:absolute;top:24px;right:25px;padding:12px 17px;background:#f8faf8ed;font:700 12px Manrope;letter-spacing:.08em;box-shadow:0 8px 28px #182a3018}
-#help{position:absolute;bottom:22px;left:25px;background:#f8faf8e8;padding:12px 16px;font-size:11px;line-height:1.7;color:#52636b}
-#cross{position:absolute;left:50%;top:50%;width:7px;height:7px;border:1px solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 4px #182a30}
-#notice{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);padding:12px 18px;background:#18343beF;color:white;font-size:12px;opacity:0;transition:opacity .2s}
-#diag{position:fixed;z-index:20;top:76px;left:16px;max-width:360px;padding:10px 13px;background:#102b32;color:white;font:12px/1.5 monospace;white-space:pre-wrap;pointer-events:none}#liftPanel{position:absolute;display:none;right:28px;top:50%;transform:translateY(-50%);pointer-events:auto;background:#f7f8f6;padding:20px;width:170px;box-shadow:0 15px 50px #152a3030;border-top:3px solid #557d75}
-#liftPanel strong{font:800 11px Manrope;letter-spacing:.1em}#liftPanel p{font-size:10px;color:#6d7a7b;margin:6px 0 14px}#liftPanel button{display:block;width:100%;padding:12px;margin:6px 0;border:1px solid #cbd4d1;background:white;text-align:left;font:700 12px 'DM Sans';cursor:pointer;color:#29413f}#liftPanel button:hover{background:#e7efeb}
-@media(max-width:600px){.intro-card{padding:30px 25px}.brand{top:10px;left:10px}.brand b{font-size:10px}#floorTag{top:10px;right:10px;padding:10px;font-size:10px}#help{left:10px;bottom:10px;font-size:9px}#liftPanel{right:10px}}
-</style></head><body><div id="scene"></div><div id="diag" style="display:block">Sayfa açıldı; 3D modülü bekleniyor…</div><script>window.addEventListener("error",e=>{const d=document.getElementById("diag");d.style.display="block";d.textContent="JavaScript hatası: "+(e.message||"bilinmeyen hata")+"\n"+(e.filename||"")+" : "+(e.lineno||"");});window.addEventListener("unhandledrejection",e=>{const d=document.getElementById("diag");d.style.display="block";d.textContent="Modül yükleme hatası: "+String(e.reason);});</script>
-<div id="intro"><div class="intro-card"><div class="kicker">Biomedical Research Campus · Virtual Environment</div><h1>Meme Kanseri<br>Araştırma Enstitüsü</h1><p>Üç katlı araştırma yapısını, merkezî atriumu ve laboratuvar galerilerini keşfedin. Bu ilk mimari sürümde katlar arasında asansörle geçebilir, araştırma birimlerinin girişlerini inceleyebilirsiniz.</p><button class="enter" id="enter">Enstitüye Gir&nbsp; ↗</button></div></div>
-<div id="hud"><div class="brand"><b>MEME KANSERİ ARAŞTIRMA ENSTİTÜSÜ</b><span>Biomedical Research Institute</span></div><div id="floorTag">01 · ZEMİN KAT</div><div id="help">W A S D · Hareket &nbsp; | &nbsp; Fare · Bakış<br>ESC · Fareyi serbest bırak &nbsp; | &nbsp; Asansör paneline yaklaşın</div><div id="cross"></div><div id="notice"></div><div id="liftPanel"><strong>ASANSÖR</strong><p>Gitmek istediğiniz katı seçin.</p><button data-floor="0">01 — Zemin kat</button><button data-floor="1">02 — Araştırma katı</button><button data-floor="2">03 — İleri araştırma</button></div></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,sans-serif;background:#dce5e7;color:#20343a}#view{position:fixed;inset:0}canvas{display:block}
+#intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(120deg,#142d36dd,#243f46aa)}
+.card{width:min(680px,calc(100% - 32px));padding:42px;background:#f5f7f4;box-shadow:0 24px 80px #0005}.eyebrow{font-size:11px;letter-spacing:.2em;color:#55786e;font-weight:bold}.card h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:18px 0;color:#1b3038}.card p{line-height:1.7;color:#53646a}.card button,#floors button{border:0;background:#315d56;color:white;padding:13px 18px;font-weight:bold;cursor:pointer}
+#hud{display:none;position:fixed;inset:0;pointer-events:none}.brand,#floor{position:absolute;top:16px;background:#f7f8f2ee;padding:13px 16px;box-shadow:0 5px 20px #0002;font-size:12px}.brand{left:16px;font-weight:bold}.brand small{display:block;margin-top:5px;color:#61716f;font-weight:normal}.brand #floor{right:16px}
+#help{position:absolute;bottom:15px;left:16px;padding:12px;background:#f7f8f2e8;font-size:11px;line-height:1.6}#floors{position:absolute;right:16px;top:72px;display:grid;gap:7px;pointer-events:auto}#floors button{min-width:125px;background:#f7f8f2;color:#28443f;border:1px solid #c4d0ca}#floors button:hover{background:#dce9e2}
+#status{position:fixed;z-index:9;left:12px;bottom:12px;max-width:min(520px,calc(100% - 24px));padding:9px 12px;background:#142d36;color:#fff;font:12px/1.5 monospace;white-space:pre-wrap}
+#error{display:none;position:fixed;z-index:12;inset:0;background:#182c33ee;color:white;padding:30px;font:14px/1.6 monospace;white-space:pre-wrap;overflow:auto}
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="intro"><div class="card"><div class="eyebrow">BIOMEDICAL RESEARCH CAMPUS · VIRTUAL TOUR</div><h1>Meme Kanseri<br>Araştırma Enstitüsü</h1><p>Üç katlı araştırma binasını, merkezî atriumu ve laboratuvar galerilerini keşfedin. Katlar arasında sağ üstteki asansör panelini kullanarak geçiş yapabilirsiniz.</p><button id="enter">ENSTİTÜYE GİR</button></div></div>
+<div id="hud"><div class="brand">MEME KANSERİ ARAŞTIRMA ENSTİTÜSÜ<small>Sanal Biyomedikal Araştırma Kampüsü</small></div><div id="floor" class="brand" style="left:auto;right:16px">01 · ZEMİN KAT</div><div id="help">W A S D: hareket · Fare: bakış<br>ESC: fareyi serbest bırak · Kat geçişi: sağ üst panel</div><div id="floors"><button data-floor="0">01 · Zemin kat</button><button data-floor="1">02 · Araştırma katı</button><button data-floor="2">03 · İleri araştırma</button></div></div>
+<div id="status">Sayfa hazır. 3D motoru başlatılıyor…</div><div id="error"></div>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import {PointerLockControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/PointerLockControls.js';
-const diag=document.getElementById('diag');diag.style.display='block';diag.textContent='3D modülü yüklendi; sahne kuruluyor…';const root=document.getElementById('scene'), intro=document.getElementById('intro'), hud=document.getElementById('hud'), floorTag=document.getElementById('floorTag'), panel=document.getElementById('liftPanel'), notice=document.getElementById('notice');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0xcbd8dc);scene.fog=new THREE.Fog(0xcbd8dc,65,150);
-const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,220);camera.position.set(0,3,36);camera.lookAt(0,5,0);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.setSize(innerWidth,innerHeight);renderer.setClearColor(0xcbd8dc,1);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;root.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xf4f8fa,0x879398,2.0));
-const sun=new THREE.DirectionalLight(0xfff5e8,3.0);sun.position.set(-24,38,18);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-55;sun.shadow.camera.right=55;sun.shadow.camera.top=55;sun.shadow.camera.bottom=-55;scene.add(sun);
-const mat=(c,r=.72,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const stone=mat('#d9dedc'), pale=mat('#eef0ed'), concrete=mat('#c7cfcd'), dark=mat('#34464a'), wood=mat('#a77e5b'), glass=new THREE.MeshPhysicalMaterial({color:'#c6d9dc',metalness:.12,roughness:.12,transparent:true,opacity:.27,side:THREE.DoubleSide}), metal=mat('#879695',.28,.7), green=mat('#466f64');
-function box(w,h,d,material,x,y,z,shadow=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;scene.add(o);return o}
-function cylinder(r1,r2,h,material,x,y,z,seg=24){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o}
-const floors=[0,5.6,11.2], W=68,D=48, atrW=24,atrD=18;
-function floorRing(y){
- const sh=new THREE.Shape();sh.moveTo(-W/2,-D/2);sh.lineTo(W/2,-D/2);sh.lineTo(W/2,D/2);sh.lineTo(-W/2,D/2);sh.closePath();
- const hole=new THREE.Path();hole.moveTo(-atrW/2,-atrD/2);hole.lineTo(-atrW/2,atrD/2);hole.lineTo(atrW/2,atrD/2);hole.lineTo(atrW/2,-atrD/2);hole.closePath();sh.holes.push(hole);
- const geo=new THREE.ShapeGeometry(sh);const mesh=new THREE.Mesh(geo,mat('#e6e9e6',.88));mesh.rotation.x=-Math.PI/2;mesh.position.y=y;mesh.receiveShadow=true;scene.add(mesh);
- // substantial perimeter fascia, leaving central void open
- for(const [x,z,w,d] of [[0,-D/2,W,.55],[0,D/2,W,.55],[-W/2,0,.55,D],[W/2,0,.55,D]])box(w,.42,d,concrete,x,y-.22,z);
- // floor finish strips
- for(let x=-W/2+2;x<W/2-1;x+=4)box(.035,.012,D-2,mat('#cbd1ce'),x,y+.012,0,false);
-}
-floorRing(0);floorRing(5.6);floorRing(11.2);
-// atrium vertical core walls and bright roof lantern
-for(const [x,z,w,d] of [[-12.4,0,.45,18],[12.4,0,.45,18],[0,-9.2,24,.45],[0,9.2,24,.45]])box(w,16.8,d,mat('#dfe5e2'),x,8.4,z);
-box(24,.28,18,glass,0,17,0,false);
-// daylight clerestory and roof frame
-for(let x=-12;x<=12;x+=6)box(.12,.18,18,metal,x,16.9,0,false);
-for(let z=-9;z<=9;z+=6)box(24,.18,.12,metal,0,16.9,z,false);
-// galleries: glass balustrades along atrium edge with posts
-for(const y of [1.12,6.72,12.32]){
- for(const [x,z,w,d] of [[0,-9.15,24,.12],[0,9.15,24,.12],[-12.35,0,.12,18],[12.35,0,.12,18]]){
-  const rail=box(w,1.05,d,glass,x,y,z,false);rail.material=glass;
-  for(let i=-Math.floor(w/2)+1;i<w/2;i+=3)if(w>1)box(.07,1.08,.07,metal,i,y,z,false);
-  for(let i=-Math.floor(d/2)+1;i<d/2;i+=3)if(d>1)box(.07,1.08,.07,metal,x,y,i,false);
- }
-}
-// Exterior shell, generous windows
-for(const y of [2.8,8.4,14]){
- for(const [x,z,w,d] of [[0,-24,68,.55],[0,24,68,.55],[-34,0,.55,48],[34,0,.55,48]])box(w,.22,d,dark,x,y+2.55,z);
-}
-for(const y of [0,5.6,11.2]){
- for(let x=-30;x<=30;x+=7.5){box(6.7,4.1,.18,glass,x,y+2.6,-23.7,false);box(6.7,4.1,.18,glass,x,y+2.6,23.7,false);box(.18,4.1,6.7,glass,-33.7,y+2.6,x*.70,false);box(.18,4.1,6.7,glass,33.7,y+2.6,x*.70,false);}
-}
-// roof canopy
-box(69,.55,49,pale,0,17.35,0);box(70,.2,50,metal,0,17.7,0);
-// reception volume on ground floor
-box(12,.18,3.2,wood,0,.95,17);box(12,.95,2.8,pale,0,1.48,17);box(12,.12,3.2,wood,0,2,17);
-box(5,.04,1.1,dark,0,2.08,17,false);
-function textPlane(txt,x,y,z,size=1,color='#29464a'){
- const c=document.createElement('canvas');c.width=1024;c.height=256;const ctx=c.getContext('2d');ctx.clearRect(0,0,1024,256);ctx.fillStyle=color;ctx.font='700 78px Manrope, Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,512,128);
- const tex=new THREE.CanvasTexture(c);const m=new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide});const p=new THREE.Mesh(new THREE.PlaneGeometry(size*4,size),m);p.position.set(x,y,z);scene.add(p);return p;
-}
-textPlane('MEME KANSERİ ARAŞTIRMA ENSTİTÜSÜ',0,4.15,23.55,1.25);
-textPlane('RESEPSİYON',0,2.8,15.35,.38);
-// elevator core at west end; physical doors and three-floor control plate
-box(5.8,16.8,6.2,concrete,-27,8.4,0);box(4.4,16.4,4.8,dark,-27,8.4,0);
-const liftDoors=[];for(const y of floors){box(3.5,4.25,.22,metal,-27,y+2.13,3.16);box(1.72,4.05,.12,mat('#c8d2d0',.3,.55),-27.9,y+2.13,3.02);box(1.72,4.05,.12,mat('#c8d2d0',.3,.55),-26.1,y+2.13,3.02);box(.08,4.1,.08,wood,-27,y+2.1,2.91);}
-const panelMesh=box(.55,1.1,.1,dark,-23.65,1.5,3.05,false);textPlane('LIFT',-23.65,2.35,2.98,.18);
-for(let i=0;i<3;i++){const b=box(.22,.22,.1,mat('#b5c9c1'),-23.65,1.85-i*.32,2.96,false);b.userData.floor=i;b.userData.liftButton=true;}
-// Stairs as architectural feature at east end (visual only)
-for(let f=0;f<2;f++){const y=f*5.6;for(let i=0;i<18;i++){const step=box(4,.18,.65,stone,26,y+i*.25,-7+i*.55,false);step.position.y=y+i*.25;}}
-for(let f=0;f<3;f++){const y=floors[f];box(7,.15,12,pale,0,y+.08,0,false);}
-// planted atrium feature: restrained indoor tree cluster and planters
-for(const [x,z] of [[-8,-5],[8,5],[-8,5],[8,-5]]){box(2,.6,2,mat('#b7b6a7'),x,.3,z,false);cylinder(.14,.2,2.5,wood,x,1.8,z,12);for(let j=0;j<5;j++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(1.1,12,9),green);leaf.scale.set(1.2,.65,1);leaf.position.set(x+Math.sin(j*1.3)*.65,2.8+(j%2)*.5,z+Math.cos(j*1.3)*.65);scene.add(leaf);}}
-const labs=[
-['Meme Hücresi Biyolojisi','Histoloji ve Doku Araştırmaları','Dijital Patoloji ve Mikroskopi','Organoid ve 3D Doku Modelleri','Tümör Mikroçevresi','Meme Kanseri Genetiği','BRCA1–BRCA2 Araştırmaları'],
-['RNA ve Gen İfadesi','Protein ve Sinyal Yolları','Epigenetik Araştırmalar','Hücre Göçü ve İnvazyon','Metastaz Araştırmaları','Tümör İmmünolojisi','Anjiyogenez Araştırmaları'],
-['Kanser Kök Hücreleri','İlaç ve Molekül Keşfi','Tedavi Direnci Araştırmaları','Yapay Zekâ ve Hesaplamalı Patoloji','Kişiselleştirilmiş Tıp','Biyobelirteç Araştırmaları']];
-function labelTexture(t){const c=document.createElement('canvas');c.width=1024;c.height=180;const g=c.getContext('2d');g.fillStyle='#f4f5f1';g.fillRect(0,0,1024,180);g.fillStyle='#28413f';g.font='600 42px Manrope,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(t,512,90);const tx=new THREE.CanvasTexture(c);return new THREE.MeshBasicMaterial({map:tx});}
-for(let f=0;f<3;f++){
- const y=floors[f];
- const positions=[...Array(4)].map((_,i)=>[-25+i*14,-18]).concat([...Array(3)].map((_,i)=>[-18+i*18,18]));
- labs[f].forEach((name,i)=>{
-  const [x,z]=positions[i];const wallZ=z<0?z+4:z-4;
-  // broad glazed lab frontage and opaque side piers, 12m-ish room frontage
-  box(11.6,4.2,.28,pale,x,y+2.1,wallZ,false);
-  box(.18,3.8,.16,glass,x-4.9,y+2.05,wallZ-.12,false);box(.18,3.8,.16,glass,x+4.9,y+2.05,wallZ-.12,false);
-  box(1.35,3.2,.22,wood,x-4.1,y+1.75,wallZ-.28,false);box(1.35,3.2,.22,wood,x+4.1,y+1.75,wallZ-.28,false);
-  const door=box(1.65,3.5,.12,mat('#9fb5b5',.24,.2),x,y+1.8,wallZ-.35,false);door.material=glass;
-  const sign=new THREE.Mesh(new THREE.PlaneGeometry(10.7,1.05),labelTexture(name));sign.position.set(x,y+4.75,wallZ-.2);scene.add(sign);
-  // large room depth and visible laboratory bench silhouettes behind glass
-  const inward=z<0?1:-1;box(8,.16,2.1,wood,x,y+1.0,wallZ+inward*2,false);box(8,.12,.1,metal,x,y+1.45,wallZ+inward*2,false);
-  for(let k=-3;k<=3;k+=2)box(.12,.8,.12,metal,x+k,y+1.85,wallZ+inward*2,false);
-  for(let k=-3;k<=3;k+=3)box(1.4,.95,.7,pale,x+k,y+.5,wallZ+inward*3.5,false);
- });
-}
-// corridors and ceiling light troughs along galleries
-for(const y of [4.9,10.5,16.1]){for(let x=-25;x<=25;x+=10){box(5,.07,.22,mat('#fff4d9',.25),x,y,-1,false);box(5,.07,.22,mat('#fff4d9',.25),x,y,1,false);}}
-for(let i=-3;i<=3;i++){box(.12,4.8,.12,metal,i*3,2.4,-23.25,false);box(.12,4.8,.12,metal,i*3,8, -23.25,false);}
-// lobby seating
-for(const x of [-7,7]){box(5,.55,1.6,wood,x,.65,13,false);box(5,.65,.25,pale,x,1.05,12.3,false);box(1.2,.35,1.2,green,x,1.1,9,false);}
-// outdoor context plinth and entry approach
-box(100,.8,80,mat('#b7c3c2'),0,-.75,0,false);box(15,.25,8,pale,0,-.2,28,false);
-for(let x=-12;x<=12;x+=4){cylinder(.18,.22,1.1,metal,x,.55,29,12);}
-// first-person controls
-const controls=new PointerLockControls(camera,renderer.domElement);let currentFloor=0;const keys={};const raycaster=new THREE.Raycaster();let nearLift=false;
-document.getElementById('enter').addEventListener('click',()=>{intro.style.display='none';hud.style.display='block';camera.position.set(0,3,36);camera.lookAt(0,5,0);renderer.render(scene,camera);try{controls.lock();}catch(e){say('Fare kilidi açılamadı; WASD ile devam edebilirsiniz.');}});
-controls.addEventListener('unlock',()=>{panel.style.display='none';});
-addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE'&&nearLift){panel.style.display=panel.style.display==='block'?'none':'block';}});
-addEventListener('keyup',e=>keys[e.code]=false);
-panel.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>goFloor(+b.dataset.floor)));
-function say(t){notice.textContent=t;notice.style.opacity=1;clearTimeout(say.timer);say.timer=setTimeout(()=>notice.style.opacity=0,2300);}
-function goFloor(f){currentFloor=f;camera.position.set(-18, floors[f]+1.68,12);floorTag.textContent=['01 · ZEMİN KAT','02 · ARAŞTIRMA KATI','03 · İLERİ ARAŞTIRMA'][f];panel.style.display='none';controls.lock();say('Kat değiştirildi · '+(f+1)+'. kat');}
-const clock=new THREE.Clock(),velocity=new THREE.Vector3(),direction=new THREE.Vector3();
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
- if(controls.isLocked){direction.set(Number(keys.KeyD)-Number(keys.KeyA),0,Number(keys.KeyS)-Number(keys.KeyW));if(direction.lengthSq()>0)direction.normalize();velocity.x-=velocity.x*9*dt;velocity.z-=velocity.z*9*dt;velocity.x+=direction.x*34*dt;velocity.z+=direction.z*34*dt;controls.moveRight(velocity.x*dt);controls.moveForward(velocity.z*dt);
- camera.position.x=THREE.MathUtils.clamp(camera.position.x,-31,31);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-21,21);camera.position.y=floors[currentFloor]+1.68;
- nearLift=Math.hypot(camera.position.x+23.65,camera.position.z-3)<4.5; if(nearLift){sayHint();}else if(panel.style.display==='block')panel.style.display='none';
- }
- try{renderer.render(scene,camera);diag.textContent='Çizim döngüsü aktif\nNesne: '+scene.children.length+' | Çizim: '+renderer.info.render.calls+'\nKamera: '+camera.position.x.toFixed(1)+', '+camera.position.y.toFixed(1)+', '+camera.position.z.toFixed(1);}catch(e){const n=document.getElementById('notice');n.textContent='3D görüntüleme hatası: '+(e?.message||e);n.style.opacity=1;}
-}
-let hintAt=0;function sayHint(){if(performance.now()-hintAt>5000){say('Asansör paneli · E tuşuna basın');hintAt=performance.now();}}
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
-try{animate();}catch(e){const n=document.getElementById('notice');n.textContent='Sahne başlatılamadı: '+(e?.message||e);n.style.opacity=1;}
-</script></body></html>
+const statusEl=document.getElementById('status'), errorEl=document.getElementById('error');
+function showError(err){errorEl.style.display='block';errorEl.textContent='3D sahne başlatılamadı.\n\n'+(err&&err.stack?err.stack:String(err))+'\n\nSayfayı yenileyip tekrar deneyin.';statusEl.textContent='Başlatma hatası';}
+try{
+ const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0xcbd8d9);scene.fog=new THREE.Fog(0xcbd8d9,55,115);
+ const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,180);camera.position.set(0,1.7,15);camera.lookAt(0,2,0);
+ const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;document.getElementById('view').appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xf5f8f7,0x82918f,2.1));
+ const sun=new THREE.DirectionalLight(0xfff1dc,2.5);sun.position.set(-18,30,20);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+ const material=(color,roughness=.75,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+ const white=material('#e9eeeb'), stone=material('#cbd3d0'), oak=material('#a98260'), dark=material('#30464a'), metal=material('#829391',.3,.65);
+ const glass=new THREE.MeshPhysicalMaterial({color:'#b8d2d6',transparent:true,opacity:.34,roughness:.15,metalness:.12,side:THREE.DoubleSide});
+ function block(w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;}
+ function label(text,x,y,z,rotationY=0){const c=document.createElement('canvas');c.width=1024;c.height=180;const g=c.getContext('2d');g.fillStyle='#f5f6f1';g.fillRect(0,0,1024,180);g.fillStyle='#28433e';g.font='bold 43px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(text,512,90);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const p=new THREE.Mesh(new THREE.PlaneGeometry(5.8,1.02),new THREE.MeshBasicMaterial({map:t}));p.position.set(x,y,z);p.rotation.y=rotationY;scene.add(p);}
+ const levels=[0,5.4,10.8], floorNames=['01 · ZEMİN KAT','02 · ARAŞTIRMA KATI','03 · İLERİ ARAŞTIRMA'];
+ const labs=[
+ ['Meme Hücresi Biyolojisi','Histoloji ve Doku Araştırmaları','Dijital Patoloji ve Mikroskopi','Organoid ve 3D Doku Modelleri','Tümör Mikroçevresi','Meme Kanseri Genetiği','BRCA1–BRCA2 Araştırmaları'],
+ ['RNA ve Gen İfadesi','Protein ve Sinyal Yolları','Epigenetik Araştırmalar','Hücre Göçü ve İnvazyon','Metastaz Araştırmaları','Tümör İmmünolojisi','Anjiyogenez Araştırmaları'],
+ ['Kanser Kök Hücreleri','İlaç ve Molekül Keşfi','Tedavi Direnci Araştırmaları','Yapay Zekâ ve Hesaplamalı Patoloji','Kişiselleştirilmiş Tıp','Biyobelirteç Araştırmaları']];
+ // Three broad gallery slabs leave a central atrium open.
+ for(let f=0;f<3;f++){const y=levels[f];block(46,.35,5,white,0,y,-15.5);block(46,.35,5,white,0,y,15.5);block(5,.35,26,white,-20.5,y,0);block(5,.35,26,white,20.5,y,0);}
+ // Tall atrium glazing and structural piers.
+ for(const [x,z,w,d] of [[-23,0,.35,32],[23,0,.35,32],[0,-17.5,46,.35],[0,17.5,46,.35]])block(w,16,d,glass,x,8,z);
+ for(let y=0;y<16;y+=5.4){for(let x=-22;x<=22;x+=11){block(.22,16,.22,metal,x,8,-17.25);block(.22,16,.22,metal,x,8,17.25);}}
+ // Gallery balustrades around the open atrium.
+ for(const y of [1,6.4,11.8]){block(14,1,.12,glass,0,y,-5.1);block(14,1,.12,glass,0,y,5.1);block(.12,1,10,glass,-7,y,0);block(.12,1,10,glass,7,y,0);}
+ // Lab suites: 7, 7 and 6. Closed glazed fronts, signage, and visible bench silhouettes.
+ for(let f=0;f<3;f++){const y=levels[f];labs[f].forEach((name,i)=>{const side=i<4?-1:1;const index=i<4?i:i-4;const z=-12+index*8;const x=side*16;
+ block(10,3.9,.22,white,x,y+2,z);block(.12,3.5,.12,metal,x-side*4.7,y+2,z-.15);block(.12,3.5,.12,metal,x+side*4.7,y+2,z-.15);
+ const door=block(1.7,3.2,.12,glass,x,y+1.8,z-.2);door.material=glass;
+ block(6,.14,1.5,oak,x+side*1.5,y+1,z-side*1.5);block(5,.1,.1,metal,x+side*1.5,y+1.55,z-side*1.5);
+ label(name,x,y+4.25,z-.35,side===-1?0:Math.PI);
+ });}
+ // Elevator shaft and floor landing markers.
+ block(4.2,16,4.2,stone,-19,8,0);block(3.3,15.7,3.3,dark,-19,8,0);
+ for(let f=0;f<3;f++){const y=levels[f];block(2.6,3.6,.14,metal,-19,y+1.8,2.16);block(1.25,3.4,.08,glass,-19.68,y+1.8,2.05);block(1.25,3.4,.08,glass,-18.32,y+1.8,2.05);}
+ // Reception desk and seating on ground floor.
+ block(8,.25,1.7,oak,0,.9,13);block(8,.75,1.5,white,0,1.35,13);label('RESEPSİYON',0,2.1,12.15);
+ for(const x of [-5,5]){block(3,.55,1.2,oak,x,.55,10);block(3,.55,.18,white,x,1,9.45);}
+ // Interior planters.
+ const green=material('#567c68');for(const [x,z] of [[-5,-3],[5,3],[-5,3],[5,-3]]){block(1.6,.5,1.6,stone,x,.25,z);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.18,2,10),oak);trunk.position.set(x,1.5,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.15,12,10),green);crown.position.set(x,2.8,z);crown.scale.set(1.2,.8,1);scene.add(crown);}
+ // Roof canopy and daylight frame.
+ block(47,.35,36,white,0,16.2,0);
+ for(let x=-20;x<=20;x+=5)block(.12,.12,34,metal,x,16,0);
+ // Entrance approach.
+ block(18,.25,8,stone,0,-.35,22);
+ // Camera movement and floor teleport; no external controls dependency.
+ let yaw=0,pitch=0,locked=false,currentFloor=0;const keys={};const velocity=new THREE.Vector3();
+ const enter=document.getElementById('enter'),intro=document.getElementById('intro'),hud=document.getElementById('hud');
+ function look(){camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;}
+ enter.addEventListener('click',()=>{intro.style.display='none';hud.style.display='block';renderer.domElement.requestPointerLock?.();});
+ document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;});
+ document.addEventListener('mousemove',e=>{if(!locked)return;yaw-=e.movementX*.0022;pitch-=e.movementY*.0018;pitch=Math.max(-1.1,Math.min(1.1,pitch));look();});
+ addEventListener('keydown',e=>{keys[e.code]=true;});addEventListener('keyup',e=>{keys[e.code]=false;});
+ document.querySelectorAll('#floors button').forEach(b=>b.addEventListener('click',()=>{currentFloor=Number(b.dataset.floor);camera.position.set(0,levels[currentFloor]+1.7,13);document.getElementById('floor').textContent=floorNames[currentFloor];look();}));
+ const clock=new THREE.Clock();
+ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(locked){const forward=Number(keys.KeyW)-Number(keys.KeyS),right=Number(keys.KeyD)-Number(keys.KeyA);const speed=9*dt;camera.position.x+=(-Math.sin(yaw)*forward+Math.cos(yaw)*right)*speed;camera.position.z+=(-Math.cos(yaw)*forward-Math.sin(yaw)*right)*speed;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-21,21);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-15,15);camera.position.y=levels[currentFloor]+1.7;}renderer.render(scene,camera);}
+ animate();statusEl.textContent='3D çizim döngüsü aktif · '+scene.children.length+' sahne nesnesi';
+ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+}catch(err){showError(err);}
+</script>
+</body></html>
