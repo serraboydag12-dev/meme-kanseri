@@ -70,7 +70,7 @@ try{
  block(18,.25,8,stone,0,-.35,22);
  // First-person walking, stair traversal and elevator interaction.
  let yaw=0,pitch=0,locked=false,dragging=false,lastX=0,lastY=0,currentFloor=0,elevatorBusy=false;const keys={};const velocity=new THREE.Vector3();
- const enter=document.getElementById('enter'),intro=document.getElementById('intro'),hud=document.getElementById('hud');
+ const enter=document.getElementById('enter'),hud=document.getElementById('hud');
  function look(){camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;}
  enter.addEventListener('click',()=>{intro.style.display='none';hud.style.display='block';renderer.domElement.requestPointerLock?.();});renderer.domElement.addEventListener('click',()=>{if(!locked)renderer.domElement.requestPointerLock?.();});
  document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;});
