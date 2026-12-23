@@ -56,14 +56,26 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const host=document.getElementById('world');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xeaf0f3);scene.fog=new THREE.Fog(0xeaf0f3,30,72);
 
-const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,180);camera.position.set(0,1.65,14);scene.add(camera);
+const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,180);camera.position.set(0,1.65,4.8);scene.add(camera);
+// Hücre Laboratuvarı ile aynı standart birinci şahıs el modeli.
 function hallHand(side){
- const g=new THREE.Group();g.position.set(side*.34,-.34,-.68);g.rotation.set(-.12,side*.08,side*-.12);camera.add(g);
- const skin=new THREE.MeshStandardMaterial({color:side<0?0xc58f75:0xb8795c,roughness:.78}),coat=new THREE.MeshStandardMaterial({color:0xeaf0f2,roughness:.9});
- const sleeve=new THREE.Mesh(new THREE.CylinderGeometry(.105,.13,.48,16),coat);sleeve.rotation.x=-.55;sleeve.position.y=-.16;g.add(sleeve);
- const palm=new THREE.Mesh(new THREE.SphereGeometry(.105,20,16),skin);palm.scale.set(.86,1.25,.55);palm.position.set(0,.045,-.12);g.add(palm);
- for(let j=0;j<4;j++){const f=new THREE.Mesh(new THREE.CapsuleGeometry(.025,.105,5,10),skin);f.position.set((j-1.5)*.047,.145,-.17);f.rotation.x=-.28;g.add(f)}
- const thumb=new THREE.Mesh(new THREE.CapsuleGeometry(.03,.09,5,10),skin);thumb.position.set(side*.115,.035,-.12);thumb.rotation.z=side*.75;g.add(thumb);return g;
+ const root=new THREE.Group();root.position.set(side*.37,-.31,-.57);root.rotation.set(-.2,side*.15,side*-.24);camera.add(root);
+ const glove=new THREE.MeshPhysicalMaterial({color:0x167fbd,roughness:.3,metalness:0,clearcoat:.42,clearcoatRoughness:.28});
+ const cuffMat=new THREE.MeshStandardMaterial({color:0x0b659d,roughness:.48});
+ const sleeve=new THREE.MeshStandardMaterial({color:0xe9eef0,roughness:.85});
+ const part=(geo,material,x,y,z,parent=root)=>{const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o};
+ part(new THREE.CylinderGeometry(.105,.13,.25,28),sleeve,0,-.22,0);
+ part(new THREE.CylinderGeometry(.119,.119,.09,28),cuffMat,0,-.085,0);
+ part(new THREE.BoxGeometry(.205,.235,.095),glove,0,.025,-.005);
+ const fingers=[];
+ for(let i=0;i<4;i++){const x=(i-1.5)*.048,len=[.135,.17,.18,.15][i],finger=new THREE.Group();finger.position.set(x,.125,-.005);root.add(finger);
+  part(new THREE.CapsuleGeometry(.021,len*.45,6,12),glove,0,len*.36,0,finger);
+  part(new THREE.SphereGeometry(.021,14,12),glove,0,len*.72,0,finger);
+  part(new THREE.CapsuleGeometry(.018,len*.22,5,10),glove,0,len*.88,-.002,finger);fingers.push(finger)}
+ const thumb=new THREE.Group();thumb.position.set(side*-.112,-.015,-.015);thumb.rotation.z=side*-.72;root.add(thumb);
+ part(new THREE.CapsuleGeometry(.025,.12,6,12),glove,0,.06,0,thumb);
+ part(new THREE.SphereGeometry(.024,14,12),glove,0,.125,-.005,thumb);
+ root.userData.fingers=fingers;root.userData.thumb=thumb;return root;
 }
 const hallHands=[hallHand(-1),hallHand(1)];
 
