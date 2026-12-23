@@ -90,7 +90,7 @@ const avGlasses=new THREE.Group();for(const x of [-.105,.105]){const lens=new TH
 const avMask=new THREE.Mesh(new THREE.BoxGeometry(.27,.13,.06),M(0xd9e6e9));avMask.position.set(0,1.72,.2);mirrorAvatar.add(avMask);avMask.visible=false;
 mirrorAvatar.visible=false;
 const mirrorSurface=new Reflector(new THREE.PlaneGeometry(1.25,3.25),{clipBias:.003,textureWidth:Math.min(innerWidth*devicePixelRatio,1024),textureHeight:Math.min(innerHeight*devicePixelRatio,1024),color:0x9eabb0});
-mirrorSurface.position.set(-2.2,1.7,7.275);scene.add(mirrorSurface);
+mirrorSurface.position.set(-2.2,1.7,7.275);mirrorSurface.rotation.y=Math.PI;scene.add(mirrorSurface);
 const reflectRender=mirrorSurface.onBeforeRender;mirrorSurface.onBeforeRender=function(renderer,scene,camera){mirrorAvatar.visible=true;try{reflectRender.call(this,renderer,scene,camera)}finally{mirrorAvatar.visible=false}};
 
 function renderGear(){gearStatus.replaceChildren();gearObjects.forEach(o=>{const b=document.createElement('button');b.textContent=(equipped.has(o.userData.gear)?'✓ ':'＋ ')+o.userData.gear;b.className='btn '+(equipped.has(o.userData.gear)?'':'secondary');b.onclick=()=>{const id=o.userData.gear;equipped.has(id)?equipped.delete(id):equipped.add(id);o.position.y=equipped.has(id)?.65:1.13;handGroups.forEach(h=>{h.glove.visible=equipped.has('Eldiven');h.cuff.visible=equipped.has('Eldiven');h.sleeve.material.color.setHex(equipped.has('Önlük')?0xf7f8f6:0xe9eef0)});avCoatOverlay.visible=equipped.has('Önlük');avGlasses.visible=equipped.has('Koruyucu gözlük');avMask.visible=equipped.has('Maske');status.textContent=id+' ekipmanı '+(equipped.has(id)?'takıldı':'çıkarıldı')+'. Görünüm aynadaki karakterde güncellendi.';renderGear()};gearStatus.appendChild(b)})}renderGear();
