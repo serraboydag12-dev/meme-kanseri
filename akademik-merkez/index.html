@@ -8,15 +8,14 @@
 #intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(120deg,#142d36dd,#243f46aa)}
 .card{width:min(680px,calc(100% - 32px));padding:42px;background:#f5f7f4;box-shadow:0 24px 80px #0005}.eyebrow{font-size:11px;letter-spacing:.2em;color:#55786e;font-weight:bold}.card h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:18px 0;color:#1b3038}.card p{line-height:1.7;color:#53646a}.card button,#floors button{border:0;background:#315d56;color:white;padding:13px 18px;font-weight:bold;cursor:pointer}
 #hud{display:none;position:fixed;inset:0;pointer-events:none}.brand,#floor{position:absolute;top:16px;background:#f7f8f2ee;padding:13px 16px;box-shadow:0 5px 20px #0002;font-size:12px}.brand{left:16px;font-weight:bold}.brand small{display:block;margin-top:5px;color:#61716f;font-weight:normal}.brand #floor{right:16px}
-#help{position:absolute;bottom:15px;left:16px;padding:12px;background:#f7f8f2e8;font-size:11px;line-height:1.6}#floors{position:absolute;right:16px;top:72px;display:grid;gap:7px;pointer-events:auto}#floors button{min-width:125px;background:#f7f8f2;color:#28443f;border:1px solid #c4d0ca}#floors button:hover{background:#dce9e2}
-#status{position:fixed;z-index:9;left:12px;bottom:12px;max-width:min(520px,calc(100% - 24px));padding:9px 12px;background:#142d36;color:#fff;font:12px/1.5 monospace;white-space:pre-wrap}
+#help{position:absolute;bottom:15px;left:16px;padding:12px;background:#f7f8f2e8;font-size:11px;line-height:1.6}#status{position:fixed;z-index:9;left:12px;bottom:12px;max-width:min(520px,calc(100% - 24px));padding:9px 12px;background:#142d36;color:#fff;font:12px/1.5 monospace;white-space:pre-wrap}
 #error{display:none;position:fixed;z-index:12;inset:0;background:#182c33ee;color:white;padding:30px;font:14px/1.6 monospace;white-space:pre-wrap;overflow:auto}
 </style>
 </head>
 <body>
 <div id="view"></div>
-<div id="intro"><div class="card"><div class="eyebrow">BIOMEDICAL RESEARCH CAMPUS · VIRTUAL TOUR</div><h1>Meme Kanseri<br>Araştırma Enstitüsü</h1><p>Üç katlı araştırma binasını, merkezî atriumu ve laboratuvar galerilerini keşfedin. Katlar arasında sağ üstteki asansör panelini kullanarak geçiş yapabilirsiniz.</p><button id="enter">ENSTİTÜYE GİR</button></div></div>
-<div id="hud"><div class="brand">MEME KANSERİ ARAŞTIRMA ENSTİTÜSÜ<small>Sanal Biyomedikal Araştırma Kampüsü</small></div><div id="floor" class="brand" style="left:auto;right:16px">01 · ZEMİN KAT</div><div id="help">W A S D: hareket · Fare: bakış<br>ESC: fareyi serbest bırak · Kat geçişi: sağ üst panel</div><div id="floors"><button data-floor="0">01 · Zemin kat</button><button data-floor="1">02 · Araştırma katı</button><button data-floor="2">03 · İleri araştırma</button></div></div>
+<div id="intro"><div class="card"><div class="eyebrow">BIOMEDICAL RESEARCH CAMPUS · VIRTUAL TOUR</div><h1>Meme Kanseri<br>Araştırma Enstitüsü</h1><p>Üç katlı araştırma binasını, merkezî atriumu ve laboratuvar galerilerini keşfedin. Binayı yürüyerek keşfedin; katlar arasında merdivenleri veya asansörü kullanın.</p><button id="enter">ENSTİTÜYE GİR</button></div></div>
+<div id="hud"><div class="brand">MEME KANSERİ ARAŞTIRMA ENSTİTÜSÜ<small>Sanal Biyomedikal Araştırma Kampüsü</small></div><div id="floor" class="brand" style="left:auto;right:16px">01 · ZEMİN KAT</div><div id="help">W A S D: hareket · Fare: bakış<br>ESC: fareyi serbest bırak · Kat geçişi: sağ üst panel</div></div>
 <div id="status">Sayfa hazır. 3D motoru başlatılıyor…</div><div id="error"></div>
 <script type="module">
 const statusEl=document.getElementById('status'), errorEl=document.getElementById('error');
@@ -52,7 +51,9 @@ try{
  block(6,.14,1.5,oak,x+side*1.5,y+1,z-side*1.5);block(5,.1,.1,metal,x+side*1.5,y+1.55,z-side*1.5);
  label(name,x,y+4.25,z-.35,side===-1?0:Math.PI);
  });}
- // Elevator shaft and floor landing markers.
+ // Open staircases: visible individual steps connect all three galleries.
+ for(let f=0;f<2;f++){const base=levels[f];for(let i=0;i<18;i++){const rise=(i+1)*.3;const z=4-i*.48;const step=block(3.2,.22,.62,oak,10,base+rise,z);step.receiveShadow=true;}block(3.5,.18,1.2,stone,10,base+5.35,-4.6);}
+ // Elevator shaft, visible landing doors and car platform.
  block(4.2,16,4.2,stone,-19,8,0);block(3.3,15.7,3.3,dark,-19,8,0);
  for(let f=0;f<3;f++){const y=levels[f];block(2.6,3.6,.14,metal,-19,y+1.8,2.16);block(1.25,3.4,.08,glass,-19.68,y+1.8,2.05);block(1.25,3.4,.08,glass,-18.32,y+1.8,2.05);}
  // Reception desk and seating on ground floor.
@@ -65,17 +66,17 @@ try{
  for(let x=-20;x<=20;x+=5)block(.12,.12,34,metal,x,16,0);
  // Entrance approach.
  block(18,.25,8,stone,0,-.35,22);
- // Camera movement and floor teleport; no external controls dependency.
- let yaw=0,pitch=0,locked=false,currentFloor=0;const keys={};const velocity=new THREE.Vector3();
+ // First-person walking, stair traversal and elevator interaction.
+ let yaw=0,pitch=0,locked=false,currentFloor=0,elevatorBusy=false;const keys={};const velocity=new THREE.Vector3();
  const enter=document.getElementById('enter'),intro=document.getElementById('intro'),hud=document.getElementById('hud');
  function look(){camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;}
- enter.addEventListener('click',()=>{intro.style.display='none';hud.style.display='block';renderer.domElement.requestPointerLock?.();});
+ enter.addEventListener('click',()=>{intro.style.display='none';hud.style.display='block';renderer.domElement.requestPointerLock?.();});renderer.domElement.addEventListener('click',()=>{if(!locked)renderer.domElement.requestPointerLock?.();});
  document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;});
  document.addEventListener('mousemove',e=>{if(!locked)return;yaw-=e.movementX*.0022;pitch-=e.movementY*.0018;pitch=Math.max(-1.1,Math.min(1.1,pitch));look();});
  addEventListener('keydown',e=>{keys[e.code]=true;});addEventListener('keyup',e=>{keys[e.code]=false;});
- document.querySelectorAll('#floors button').forEach(b=>b.addEventListener('click',()=>{currentFloor=Number(b.dataset.floor);camera.position.set(0,levels[currentFloor]+1.7,13);document.getElementById('floor').textContent=floorNames[currentFloor];look();}));
+ document.addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat)return;const nearLift=Math.abs(camera.position.x+16.5)<3.2&&Math.abs(camera.position.z)<3.2;if(!nearLift||elevatorBusy)return;elevatorBusy=true;const next=(currentFloor+1)%3;const startY=camera.position.y,targetY=levels[next]+1.7;const start=performance.now();function lift(now){const t=Math.min((now-start)/1400,1);camera.position.y=startY+(targetY-startY)*t;if(t<1)requestAnimationFrame(lift);else{currentFloor=next;document.getElementById('floor').textContent=floorNames[currentFloor];elevatorBusy=false;}}requestAnimationFrame(lift);});
  const clock=new THREE.Clock();
- function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(locked){const forward=Number(keys.KeyW)-Number(keys.KeyS),right=Number(keys.KeyD)-Number(keys.KeyA);const speed=9*dt;camera.position.x+=(-Math.sin(yaw)*forward+Math.cos(yaw)*right)*speed;camera.position.z+=(-Math.cos(yaw)*forward-Math.sin(yaw)*right)*speed;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-21,21);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-15,15);camera.position.y=levels[currentFloor]+1.7;}renderer.render(scene,camera);}
+ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(locked){const forward=Number(keys.KeyW)-Number(keys.KeyS),right=Number(keys.KeyD)-Number(keys.KeyA);const speed=9*dt;camera.position.x+=(-Math.sin(yaw)*forward+Math.cos(yaw)*right)*speed;camera.position.z+=(-Math.cos(yaw)*forward-Math.sin(yaw)*right)*speed;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-21,21);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-15,15);const inStairs=camera.position.x>8&&camera.position.x<12&&camera.position.z>-5&&camera.position.z<4; if(inStairs){const progress=THREE.MathUtils.clamp((4-camera.position.z)/9,0,1);camera.position.y=levels[currentFloor]+1.7+progress*5.4;}else{camera.position.y=levels[currentFloor]+1.7;}if(camera.position.y>levels[currentFloor]+6.1){currentFloor=Math.min(2,currentFloor+1);document.getElementById('floor').textContent=floorNames[currentFloor];}}renderer.render(scene,camera);}
  animate();statusEl.textContent='3D çizim döngüsü aktif · '+scene.children.length+' sahne nesnesi';
  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 }catch(err){showError(err);}
