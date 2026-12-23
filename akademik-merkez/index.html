@@ -11,17 +11,17 @@
 #help{position:absolute;bottom:22px;left:25px;background:#f8faf8e8;padding:12px 16px;font-size:11px;line-height:1.7;color:#52636b}
 #cross{position:absolute;left:50%;top:50%;width:7px;height:7px;border:1px solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 4px #182a30}
 #notice{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);padding:12px 18px;background:#18343beF;color:white;font-size:12px;opacity:0;transition:opacity .2s}
-#liftPanel{position:absolute;display:none;right:28px;top:50%;transform:translateY(-50%);pointer-events:auto;background:#f7f8f6;padding:20px;width:170px;box-shadow:0 15px 50px #152a3030;border-top:3px solid #557d75}
+#diag{position:fixed;z-index:20;top:76px;left:16px;max-width:360px;padding:10px 13px;background:#102b32;color:white;font:12px/1.5 monospace;white-space:pre-wrap;pointer-events:none}#liftPanel{position:absolute;display:none;right:28px;top:50%;transform:translateY(-50%);pointer-events:auto;background:#f7f8f6;padding:20px;width:170px;box-shadow:0 15px 50px #152a3030;border-top:3px solid #557d75}
 #liftPanel strong{font:800 11px Manrope;letter-spacing:.1em}#liftPanel p{font-size:10px;color:#6d7a7b;margin:6px 0 14px}#liftPanel button{display:block;width:100%;padding:12px;margin:6px 0;border:1px solid #cbd4d1;background:white;text-align:left;font:700 12px 'DM Sans';cursor:pointer;color:#29413f}#liftPanel button:hover{background:#e7efeb}
 @media(max-width:600px){.intro-card{padding:30px 25px}.brand{top:10px;left:10px}.brand b{font-size:10px}#floorTag{top:10px;right:10px;padding:10px;font-size:10px}#help{left:10px;bottom:10px;font-size:9px}#liftPanel{right:10px}}
-</style></head><body><div id="scene"></div>
+</style></head><body><div id="scene"></div><div id="diag" style="display:none"></div>
 <div id="intro"><div class="intro-card"><div class="kicker">Biomedical Research Campus · Virtual Environment</div><h1>Meme Kanseri<br>Araştırma Enstitüsü</h1><p>Üç katlı araştırma yapısını, merkezî atriumu ve laboratuvar galerilerini keşfedin. Bu ilk mimari sürümde katlar arasında asansörle geçebilir, araştırma birimlerinin girişlerini inceleyebilirsiniz.</p><button class="enter" id="enter">Enstitüye Gir&nbsp; ↗</button></div></div>
 <div id="hud"><div class="brand"><b>MEME KANSERİ ARAŞTIRMA ENSTİTÜSÜ</b><span>Biomedical Research Institute</span></div><div id="floorTag">01 · ZEMİN KAT</div><div id="help">W A S D · Hareket &nbsp; | &nbsp; Fare · Bakış<br>ESC · Fareyi serbest bırak &nbsp; | &nbsp; Asansör paneline yaklaşın</div><div id="cross"></div><div id="notice"></div><div id="liftPanel"><strong>ASANSÖR</strong><p>Gitmek istediğiniz katı seçin.</p><button data-floor="0">01 — Zemin kat</button><button data-floor="1">02 — Araştırma katı</button><button data-floor="2">03 — İleri araştırma</button></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import {PointerLockControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/PointerLockControls.js';
-const root=document.getElementById('scene'), intro=document.getElementById('intro'), hud=document.getElementById('hud'), floorTag=document.getElementById('floorTag'), panel=document.getElementById('liftPanel'), notice=document.getElementById('notice');
+const diag=document.getElementById('diag');diag.style.display='block';diag.textContent='3D modülü yüklendi; sahne kuruluyor…';const root=document.getElementById('scene'), intro=document.getElementById('intro'), hud=document.getElementById('hud'), floorTag=document.getElementById('floorTag'), panel=document.getElementById('liftPanel'), notice=document.getElementById('notice');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xcbd8dc);scene.fog=new THREE.Fog(0xcbd8dc,65,150);
 const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,220);camera.position.set(0,3,36);camera.lookAt(0,5,0);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.setSize(innerWidth,innerHeight);renderer.setClearColor(0xcbd8dc,1);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;root.appendChild(renderer.domElement);
@@ -129,7 +129,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  camera.position.x=THREE.MathUtils.clamp(camera.position.x,-31,31);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-21,21);camera.position.y=floors[currentFloor]+1.68;
  nearLift=Math.hypot(camera.position.x+23.65,camera.position.z-3)<4.5; if(nearLift){sayHint();}else if(panel.style.display==='block')panel.style.display='none';
  }
- try{renderer.render(scene,camera);}catch(e){const n=document.getElementById('notice');n.textContent='3D görüntüleme hatası: '+(e?.message||e);n.style.opacity=1;}
+ try{renderer.render(scene,camera);diag.textContent='Çizim döngüsü aktif\nNesne: '+scene.children.length+' | Çizim: '+renderer.info.render.calls+'\nKamera: '+camera.position.x.toFixed(1)+', '+camera.position.y.toFixed(1)+', '+camera.position.z.toFixed(1);}catch(e){const n=document.getElementById('notice');n.textContent='3D görüntüleme hatası: '+(e?.message||e);n.style.opacity=1;}
 }
 let hintAt=0;function sayHint(){if(performance.now()-hintAt>5000){say('Asansör paneli · E tuşuna basın');hintAt=performance.now();}}
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
