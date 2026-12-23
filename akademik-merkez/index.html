@@ -15,7 +15,7 @@
 <body>
 <div id="view"></div>
 <div id="intro"><div class="card"><div class="eyebrow">BIOMEDICAL RESEARCH CAMPUS · VIRTUAL TOUR</div><h1>Meme Kanseri<br>Araştırma Enstitüsü</h1><p>Üç katlı araştırma binasını, merkezî atriumu ve laboratuvar galerilerini keşfedin. Binayı yürüyerek keşfedin; katlar arasında merdivenleri veya asansörü kullanın.</p><button id="enter">ENSTİTÜYE GİR</button></div></div>
-<div id="hud"><div class="brand">MEME KANSERİ ARAŞTIRMA ENSTİTÜSÜ<small>Sanal Biyomedikal Araştırma Kampüsü</small></div><div id="floor" class="brand" style="left:auto;right:16px">01 · ZEMİN KAT</div><div id="help">W A S D: hareket · Fare: bakış<br>ESC: fareyi serbest bırak · Kat geçişi: sağ üst panel</div></div>
+<div id="hud"><div class="brand">MEME KANSERİ ARAŞTIRMA ENSTİTÜSÜ<small>Sanal Biyomedikal Araştırma Kampüsü</small></div><div id="floor" class="brand" style="left:auto;right:16px">01 · ZEMİN KAT</div><div id="help">W A S D: hareket · Fareyi sürükle: bakış<br>E: asansör (asansörün yanında) · ESC: fare kilidini bırak</div></div>
 <div id="status">Sayfa hazır. 3D motoru başlatılıyor…</div><div id="error"></div>
 <script type="module">
 const statusEl=document.getElementById('status'), errorEl=document.getElementById('error');
@@ -67,16 +67,19 @@ try{
  // Entrance approach.
  block(18,.25,8,stone,0,-.35,22);
  // First-person walking, stair traversal and elevator interaction.
- let yaw=0,pitch=0,locked=false,currentFloor=0,elevatorBusy=false;const keys={};const velocity=new THREE.Vector3();
+ let yaw=0,pitch=0,locked=false,dragging=false,lastX=0,lastY=0,currentFloor=0,elevatorBusy=false;const keys={};const velocity=new THREE.Vector3();
  const enter=document.getElementById('enter'),intro=document.getElementById('intro'),hud=document.getElementById('hud');
  function look(){camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;}
  enter.addEventListener('click',()=>{intro.style.display='none';hud.style.display='block';renderer.domElement.requestPointerLock?.();});renderer.domElement.addEventListener('click',()=>{if(!locked)renderer.domElement.requestPointerLock?.();});
  document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;});
- document.addEventListener('mousemove',e=>{if(!locked)return;yaw-=e.movementX*.0022;pitch-=e.movementY*.0018;pitch=Math.max(-1.1,Math.min(1.1,pitch));look();});
+ document.addEventListener('mousemove',e=>{if(locked){yaw-=e.movementX*.0022;pitch-=e.movementY*.0018;pitch=Math.max(-1.1,Math.min(1.1,pitch));look();}else if(dragging){yaw-=(e.clientX-lastX)*.004;pitch-=(e.clientY-lastY)*.003;lastX=e.clientX;lastY=e.clientY;pitch=Math.max(-1.1,Math.min(1.1,pitch));look();}});
+ renderer.domElement.addEventListener('pointerdown',e=>{if(locked)return;dragging=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture?.(e.pointerId);});
+ renderer.domElement.addEventListener('pointerup',()=>{dragging=false;});
+ renderer.domElement.addEventListener('pointercancel',()=>{dragging=false;});
  addEventListener('keydown',e=>{keys[e.code]=true;});addEventListener('keyup',e=>{keys[e.code]=false;});
  document.addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat)return;const nearLift=Math.abs(camera.position.x+16.5)<3.2&&Math.abs(camera.position.z)<3.2;if(!nearLift||elevatorBusy)return;elevatorBusy=true;const next=(currentFloor+1)%3;const startY=camera.position.y,targetY=levels[next]+1.7;const start=performance.now();function lift(now){const t=Math.min((now-start)/1400,1);camera.position.y=startY+(targetY-startY)*t;if(t<1)requestAnimationFrame(lift);else{currentFloor=next;document.getElementById('floor').textContent=floorNames[currentFloor];elevatorBusy=false;}}requestAnimationFrame(lift);});
  const clock=new THREE.Clock();
- function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(locked){const forward=Number(keys.KeyW)-Number(keys.KeyS),right=Number(keys.KeyD)-Number(keys.KeyA);const speed=9*dt;camera.position.x+=(-Math.sin(yaw)*forward+Math.cos(yaw)*right)*speed;camera.position.z+=(-Math.cos(yaw)*forward-Math.sin(yaw)*right)*speed;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-21,21);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-15,15);const inStairs=camera.position.x>8&&camera.position.x<12&&camera.position.z>-5&&camera.position.z<4; if(inStairs){const progress=THREE.MathUtils.clamp((4-camera.position.z)/9,0,1);camera.position.y=levels[currentFloor]+1.7+progress*5.4;}else{camera.position.y=levels[currentFloor]+1.7;}if(camera.position.y>levels[currentFloor]+6.1){currentFloor=Math.min(2,currentFloor+1);document.getElementById('floor').textContent=floorNames[currentFloor];}}renderer.render(scene,camera);}
+ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04); {const forward=Number(keys.KeyW)-Number(keys.KeyS),right=Number(keys.KeyD)-Number(keys.KeyA);const speed=9*dt;camera.position.x+=(-Math.sin(yaw)*forward+Math.cos(yaw)*right)*speed;camera.position.z+=(-Math.cos(yaw)*forward-Math.sin(yaw)*right)*speed;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-21,21);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-15,15);const inStairs=camera.position.x>8&&camera.position.x<12&&camera.position.z>-5&&camera.position.z<4; if(inStairs){const progress=THREE.MathUtils.clamp((4-camera.position.z)/9,0,1);camera.position.y=levels[currentFloor]+1.7+progress*5.4;}else{camera.position.y=levels[currentFloor]+1.7;}if(camera.position.y>levels[currentFloor]+6.1){currentFloor=Math.min(2,currentFloor+1);document.getElementById('floor').textContent=floorNames[currentFloor];}}renderer.render(scene,camera);}
  animate();statusEl.textContent='3D çizim döngüsü aktif · '+scene.children.length+' sahne nesnesi';
  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 }catch(err){showError(err);}
