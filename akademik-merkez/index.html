@@ -17,11 +17,13 @@
 <div id="intro"><div class="card"><div class="eyebrow">BIOMEDICAL RESEARCH CAMPUS · VIRTUAL TOUR</div><h1>Meme Kanseri<br>Araştırma Enstitüsü</h1><p>Üç katlı araştırma binasını, merkezî atriumu ve laboratuvar galerilerini keşfedin. Binayı yürüyerek keşfedin; katlar arasında merdivenleri veya asansörü kullanın.</p><button id="enter">ENSTİTÜYE GİR</button></div></div>
 <div id="hud"><div class="brand">MEME KANSERİ ARAŞTIRMA ENSTİTÜSÜ<small>Sanal Biyomedikal Araştırma Kampüsü</small></div><div id="floor" class="brand" style="left:auto;right:16px">01 · ZEMİN KAT</div><div id="help">W A S D: hareket · Fareyi sürükle: bakış<br>E: asansör (asansörün yanında) · ESC: fare kilidini bırak</div></div>
 <div id="status">Sayfa hazır. 3D motoru başlatılıyor…</div><div id="error"></div>
-<script type="module">
+<script>
+(async function(){
+
 const statusEl=document.getElementById('status'), errorEl=document.getElementById('error'), intro=document.getElementById('intro');
 function showError(err){intro.style.display='grid';errorEl.style.display='block';errorEl.textContent='3D sahne başlatılamadı.\n\n'+(err&&err.stack?err.stack:String(err))+'\n\nSayfayı yenileyip tekrar deneyin.';statusEl.textContent='Başlatma hatası';}
 try{
- let THREE;try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');}catch(firstCDNError){try{THREE=await import('https://unpkg.com/three@0.160.0/build/three.module.js');}catch(secondCDNError){throw new Error('3D kütüphanesi iki kaynaktan da yüklenemedi. İnternet bağlantısını kontrol edip sayfayı yenileyin. İlk hata: '+firstCDNError.message+' | İkinci hata: '+secondCDNError.message);}}
+ const THREE=await new Promise((resolve,reject)=>{const urls=['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js','https://unpkg.com/three@0.160.0/build/three.min.js'];let i=0;function load(){if(i>=urls.length){reject(new Error('3D motoru iki kaynaktan da yüklenemedi.'));return;}const tag=document.createElement('script');tag.src=urls[i++];tag.onload=()=>window.THREE?resolve(window.THREE):load();tag.onerror=load;document.head.appendChild(tag);}load();});
  const scene=new THREE.Scene();scene.background=new THREE.Color(0xcbd8d9);scene.fog=new THREE.Fog(0xcbd8d9,55,115);
  const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,180);camera.position.set(0,1.7,15);camera.lookAt(0,2,0);
  const renderer=new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=false;renderer.outputColorSpace=THREE.SRGBColorSpace;document.getElementById('view').appendChild(renderer.domElement);
@@ -83,5 +85,7 @@ try{
  animate();statusEl.textContent='3D çizim döngüsü aktif · '+scene.children.length+' sahne nesnesi';
  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 }catch(err){showError(err);}
+
+})().catch(function(e){const el=document.getElementById("error");if(el){el.style.display="block";el.textContent="Başlatma hatası: "+(e.stack||e);}});
 </script>
 </body></html>
