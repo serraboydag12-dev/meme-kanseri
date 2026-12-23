@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meme Kanseri Araştırma Enstitüsü</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,sans-serif;background:#dce5e7;color:#20343a}#view{position:fixed;inset:0}canvas{display:block}
+#intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(120deg,#142d36dd,#243f46aa)}
+.card{width:min(680px,calc(100% - 32px));padding:42px;background:#f5f7f4;box-shadow:0 24px 80px #0005}.eyebrow{font-size:11px;letter-spacing:.2em;color:#55786e;font-weight:bold}.card h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:18px 0;color:#1b3038}.card p{line-height:1.7;color:#53646a}.card button,#floors button{border:0;background:#315d56;color:white;padding:13px 18px;font-weight:bold;cursor:pointer}
+#hud{display:none;position:fixed;inset:0;pointer-events:none}.brand,#floor{position:absolute;top:16px;background:#f7f8f2ee;padding:13px 16px;box-shadow:0 5px 20px #0002;font-size:12px}.brand{left:16px;font-weight:bold}.brand small{display:block;margin-top:5px;color:#61716f;font-weight:normal}.brand #floor{right:16px}
+#help{position:absolute;bottom:15px;left:16px;padding:12px;background:#f7f8f2e8;font-size:11px;line-height:1.6}#status{position:fixed;z-index:9;left:12px;bottom:12px;max-width:min(520px,calc(100% - 24px));padding:9px 12px;background:#142d36;color:#fff;font:12px/1.5 monospace;white-space:pre-wrap}
+#error{display:none;position:fixed;z-index:12;inset:0;background:#182c33ee;color:white;padding:30px;font:14px/1.6 monospace;white-space:pre-wrap;overflow:auto}
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="intro"><div class="card"><div class="eyebrow">BIOMEDICAL RESEARCH CAMPUS · VIRTUAL TOUR</div><h1>Meme Kanseri<br>Araştırma Enstitüsü</h1><p>Üç katlı araştırma binasını, merkezî atriumu ve laboratuvar galerilerini keşfedin. Binayı yürüyerek keşfedin; katlar arasında merdivenleri veya asansörü kullanın.</p><button id="enter">ENSTİTÜYE GİR</button></div></div>
+<div id="hud"><div class="brand">MEME KANSERİ ARAŞTIRMA ENSTİTÜSÜ<small>Sanal Biyomedikal Araştırma Kampüsü</small></div><div id="floor" class="brand" style="left:auto;right:16px">01 · ZEMİN KAT</div><div id="help">W A S D: hareket · Fareyi sürükle: bakış<br>E: asansör (asansörün yanında) · ESC: fare kilidini bırak</div></div>
+<div id="status">Enstitü yükleniyor… Yerel 3D motoru hazırlanıyor.</div><div id="error"></div>
+<script>
+(async function(){
+
+const statusEl=document.getElementById('status'), errorEl=document.getElementById('error'), intro=document.getElementById('intro');
+function showError(err){intro.style.display='grid';errorEl.style.display='block';errorEl.textContent='3D sahne başlatılamadı.\n\n'+(err&&err.stack?err.stack:String(err))+'\n\nSayfayı yenileyip tekrar deneyin.';statusEl.textContent='Başlatma hatası';}
+try{
+ const THREE=await new Promise((resolve,reject)=>{const urls=['./three.min.js?v=20261223b'];let i=0;function load(){if(i>=urls.length){reject(new Error('3D motoru iki kaynaktan da yüklenemedi.'));return;}const tag=document.createElement('script');tag.src=urls[i++];tag.onload=()=>window.THREE?resolve(window.THREE):load();tag.onerror=load;document.head.appendChild(tag);}load();});
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0xcbd8d9);scene.fog=new THREE.Fog(0xcbd8d9,55,115);
+ const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,180);camera.position.set(0,1.7,15);camera.lookAt(0,2,0);
+ const renderer=new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=false;renderer.outputColorSpace=THREE.SRGBColorSpace;document.getElementById('view').appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xf5f8f7,0x82918f,2.1));
+ const sun=new THREE.DirectionalLight(0xfff1dc,2.5);sun.position.set(-18,30,20);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+ const material=(color,roughness=.75,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+ const white=material('#e9eeeb'), stone=material('#cbd3d0'), oak=material('#a98260'), dark=material('#30464a'), metal=material('#829391',.3,.65);
+ const glass=new THREE.MeshPhysicalMaterial({color:'#b8d2d6',transparent:true,opacity:.34,roughness:.15,metalness:.12,side:THREE.DoubleSide});
+ function block(w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;}
+ function label(text,x,y,z,rotationY=0){const c=document.createElement('canvas');c.width=1024;c.height=180;const g=c.getContext('2d');g.fillStyle='#f5f6f1';g.fillRect(0,0,1024,180);g.fillStyle='#28433e';g.font='bold 43px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(text,512,90);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const p=new THREE.Mesh(new THREE.PlaneGeometry(5.8,1.02),new THREE.MeshBasicMaterial({map:t}));p.position.set(x,y,z);p.rotation.y=rotationY;scene.add(p);}
+ const levels=[0,5.4,10.8], floorNames=['01 · ZEMİN KAT','02 · ARAŞTIRMA KATI','03 · İLERİ ARAŞTIRMA'];
+ const labs=[
+ ['Meme Hücresi Biyolojisi','Histoloji ve Doku Araştırmaları','Dijital Patoloji ve Mikroskopi','Organoid ve 3D Doku Modelleri','Tümör Mikroçevresi','Meme Kanseri Genetiği','BRCA1–BRCA2 Araştırmaları'],
+ ['RNA ve Gen İfadesi','Protein ve Sinyal Yolları','Epigenetik Araştırmalar','Hücre Göçü ve İnvazyon','Metastaz Araştırmaları','Tümör İmmünolojisi','Anjiyogenez Araştırmaları'],
+ ['Kanser Kök Hücreleri','İlaç ve Molekül Keşfi','Tedavi Direnci Araştırmaları','Yapay Zekâ ve Hesaplamalı Patoloji','Kişiselleştirilmiş Tıp','Biyobelirteç Araştırmaları']];
+ // Three broad gallery slabs leave a central atrium open.
+ for(let f=0;f<3;f++){const y=levels[f];block(46,.35,5,white,0,y,-15.5);block(46,.35,5,white,0,y,15.5);block(5,.35,26,white,-20.5,y,0);block(5,.35,26,white,20.5,y,0);}
+ // Tall atrium glazing and structural piers.
+ for(const [x,z,w,d] of [[-23,0,.35,32],[23,0,.35,32],[0,-17.5,46,.35],[0,17.5,46,.35]])block(w,16,d,glass,x,8,z);
+ for(let y=0;y<16;y+=5.4){for(let x=-22;x<=22;x+=11){block(.22,16,.22,metal,x,8,-17.25);block(.22,16,.22,metal,x,8,17.25);}}
+ // Gallery balustrades around the open atrium.
+ for(const y of [1,6.4,11.8]){block(14,1,.12,glass,0,y,-5.1);block(14,1,.12,glass,0,y,5.1);block(.12,1,10,glass,-7,y,0);block(.12,1,10,glass,7,y,0);}
+ // Lab suites: 7, 7 and 6. Closed glazed fronts, signage, and visible bench silhouettes.
+ for(let f=0;f<3;f++){const y=levels[f];labs[f].forEach((name,i)=>{const side=i<4?-1:1;const index=i<4?i:i-4;const z=-12+index*8;const x=side*16;
+ block(10,3.9,.22,white,x,y+2,z);block(.12,3.5,.12,metal,x-side*4.7,y+2,z-.15);block(.12,3.5,.12,metal,x+side*4.7,y+2,z-.15);
+ const door=block(1.7,3.2,.12,glass,x,y+1.8,z-.2);door.material=glass;
+ block(6,.14,1.5,oak,x+side*1.5,y+1,z-side*1.5);block(5,.1,.1,metal,x+side*1.5,y+1.55,z-side*1.5);
+ label(name,x,y+4.25,z-.35,side===-1?0:Math.PI);
+ });}
+ // Open staircases: visible individual steps connect all three galleries.
+ for(let f=0;f<2;f++){const base=levels[f];for(let i=0;i<18;i++){const rise=(i+1)*.3;const z=4-i*.48;const step=block(3.2,.22,.62,oak,10,base+rise,z);step.receiveShadow=true;}block(3.5,.18,1.2,stone,10,base+5.35,-4.6);}
+ // Elevator shaft, visible landing doors and car platform.
+ block(4.2,16,4.2,stone,-19,8,0);block(3.3,15.7,3.3,dark,-19,8,0);
+ for(let f=0;f<3;f++){const y=levels[f];block(2.6,3.6,.14,metal,-19,y+1.8,2.16);block(1.25,3.4,.08,glass,-19.68,y+1.8,2.05);block(1.25,3.4,.08,glass,-18.32,y+1.8,2.05);}
+ // Reception desk and seating on ground floor.
+ block(8,.25,1.7,oak,0,.9,13);block(8,.75,1.5,white,0,1.35,13);label('RESEPSİYON',0,2.1,12.15);
+ for(const x of [-5,5]){block(3,.55,1.2,oak,x,.55,10);block(3,.55,.18,white,x,1,9.45);}
+ // Interior planters.
+ const green=material('#567c68');for(const [x,z] of [[-5,-3],[5,3],[-5,3],[5,-3]]){block(1.6,.5,1.6,stone,x,.25,z);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.18,2,10),oak);trunk.position.set(x,1.5,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.15,12,10),green);crown.position.set(x,2.8,z);crown.scale.set(1.2,.8,1);scene.add(crown);}
+ // Roof canopy and daylight frame.
+ block(47,.35,36,white,0,16.2,0);
+ for(let x=-20;x<=20;x+=5)block(.12,.12,34,metal,x,16,0);
+ // Entrance approach.
+ block(18,.25,8,stone,0,-.35,22);
+ // First-person walking, stair traversal and elevator interaction.
+ let yaw=0,pitch=0,locked=false,dragging=false,lastX=0,lastY=0,currentFloor=0,elevatorBusy=false;const keys={};const velocity=new THREE.Vector3();
+ const enter=document.getElementById('enter'),hud=document.getElementById('hud');
+ function look(){camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;}
+ enter.addEventListener('click',()=>{intro.style.display='none';hud.style.display='block';renderer.domElement.requestPointerLock?.();});renderer.domElement.addEventListener('click',()=>{if(!locked)renderer.domElement.requestPointerLock?.();});
+ document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;});
+ document.addEventListener('mousemove',e=>{if(locked){yaw-=e.movementX*.0022;pitch-=e.movementY*.0018;pitch=Math.max(-1.1,Math.min(1.1,pitch));look();}else if(dragging){yaw-=(e.clientX-lastX)*.004;pitch-=(e.clientY-lastY)*.003;lastX=e.clientX;lastY=e.clientY;pitch=Math.max(-1.1,Math.min(1.1,pitch));look();}});
+ renderer.domElement.addEventListener('pointerdown',e=>{if(locked)return;dragging=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture?.(e.pointerId);});
+ renderer.domElement.addEventListener('pointerup',()=>{dragging=false;});
+ renderer.domElement.addEventListener('pointercancel',()=>{dragging=false;});
+ addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();});addEventListener('keyup',e=>{keys[e.code]=false;});
+ document.addEventListener('keydown',e=>{if(e.code!=='KeyE'||e.repeat)return;const nearLift=Math.abs(camera.position.x+16.5)<3.2&&Math.abs(camera.position.z)<3.2;if(!nearLift||elevatorBusy)return;elevatorBusy=true;const next=(currentFloor+1)%3;const startY=camera.position.y,targetY=levels[next]+1.7;const start=performance.now();function lift(now){const t=Math.min((now-start)/1400,1);camera.position.y=startY+(targetY-startY)*t;if(t<1)requestAnimationFrame(lift);else{currentFloor=next;document.getElementById('floor').textContent=floorNames[currentFloor];elevatorBusy=false;}}requestAnimationFrame(lift);});
+ const clock=new THREE.Clock();
+ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04); {const forward=Number(keys.KeyW)-Number(keys.KeyS),right=Number(keys.KeyD)-Number(keys.KeyA);const speed=9*dt;camera.position.x+=(-Math.sin(yaw)*forward+Math.cos(yaw)*right)*speed;camera.position.z+=(-Math.cos(yaw)*forward-Math.sin(yaw)*right)*speed;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-21,21);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-15,15);const inStairs=camera.position.x>8&&camera.position.x<12&&camera.position.z>-5&&camera.position.z<4; if(inStairs){const progress=THREE.MathUtils.clamp((4-camera.position.z)/9,0,1);camera.position.y=levels[currentFloor]+1.7+progress*5.4;}else{camera.position.y=levels[currentFloor]+1.7;}if(camera.position.y>levels[currentFloor]+6.1){currentFloor=Math.min(2,currentFloor+1);document.getElementById('floor').textContent=floorNames[currentFloor];}}renderer.render(scene,camera);}
+ animate();statusEl.textContent='3D çizim döngüsü aktif · '+scene.children.length+' sahne nesnesi';
+ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+}catch(err){showError(err);}
+
+})().catch(function(e){const el=document.getElementById("error");if(el){el.style.display="block";el.textContent="Başlatma hatası: "+(e.stack||e);}});
+</script>
+</body></html>
