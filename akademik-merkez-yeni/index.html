@@ -658,7 +658,7 @@ for(const s of [-1,1]){const ring=new THREE.Mesh(new THREE.TorusGeometry(.073,.0
 box(goggles,.11,.025,.025,gFrame,0,.16,-.54);goggles.visible=false;
 function applyWear(){
  handParts.forEach(o=>{if(o.userData.handRole==="skin")o.material=worn.gloves?o.userData.gloveMaterial:o.userData.skinMaterial;if(o.userData.handRole==="sleeve")o.material=worn.coat?o.userData.coatMaterial:o.userData.shirtMaterial;if(o.userData.handRole==="cuff")o.material=worn.coat?o.userData.coatMaterial:o.material;});
- goggles.visible=worn.glasses;
+ goggles.visible=false; // Gözlük ekipman kontrolünde sayılır; ekranda vizör/çerçeve görünmez.
 }
 
 // Utility helpers for physical interaction.
