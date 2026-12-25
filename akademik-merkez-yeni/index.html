@@ -77,6 +77,18 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
  #prompt{bottom:92px;font-size:9px;max-width:calc(100vw - 24px);white-space:normal;text-align:center}
  #resultToast{right:10px;top:108px}
 }
+
+#resultMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.metric-tile{background:#edf2ef;border:1px solid #e0e8e3;border-radius:9px;padding:8px}
+.metric-tile span{display:block;font-size:8px;color:#64747a}
+.metric-tile b{display:block;font-size:12px;color:#253d43;margin-top:3px;overflow-wrap:anywhere}
+#resultChart{display:grid;gap:7px;margin-top:10px}
+.chart-row{display:grid;grid-template-columns:86px 1fr 52px;gap:6px;align-items:center;font-size:8px;color:#596e72}
+.chart-track{height:7px;border-radius:8px;background:#dce5e1;overflow:hidden}
+.chart-bar{height:100%;border-radius:8px;background:#739d8b}
+.chart-row b{font-size:8px;text-align:right;color:#334e55}
+#resultFoot{display:block;margin-top:10px;color:#79878a;font-size:8px;line-height:1.45}
+
 </style>
 </head>
 <body>
@@ -123,7 +135,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
 <div id="notice"></div>
 <div id="resultToast"><div class="result-head"><strong id="resultTitle">Simülasyon sonucu</strong><button type="button" id="resultClose">Kapat ×</button></div><p id="resultText"></p><div id="resultMetrics"></div><div id="resultChart"></div><small id="resultFoot">Temsili eğitim verisi · Gerçek laboratuvar sonucu değildir.</small></div>
 <div class="progress"><b id="progressText">0 / 18</b> deney tamamlandı</div>
-<div class="hint"><b>W ileri · S geri · A/D</b> hareket · <b>Fare</b> bakış · <b>E</b> etkileşim · <b>ESC</b> imleci bırak · <b>1–4</b> kat seçimi</div>
+<div class="hint"><b>W ileri · S geri · A/D</b> hareket · <b>Fare</b> bakış · <b>Sol tık / E</b> tut, yerleştir, çalıştır · <b>ESC</b> imleci bırak · <b>1–4</b> kat seçimi</div>
 <div id="records"><div class="records-card"><div class="records-head"><div><div class="eyebrow">ARAŞTIRMA KAYDI</div><h2>Birinci kat deney günlüğü</h2></div><button id="recordClose" type="button">Kapat ✕</button></div><p style="font-size:10px;color:#63747a;line-height:1.6">Tamamlanan aşamalar bu oturumda kaydedilir. Sonuçlar eğitim simülasyonuna ait temsili verilerdir; gerçek hasta veya laboratuvar sonucu değildir.</p><div class="records-list" id="recordsList"></div></div></div>
 <div id="start"><div class="start-card">
  <div class="eyebrow">DÖRT KATLI ARAŞTIRMA MERKEZİ</div>
@@ -192,7 +204,7 @@ const advancedLabs=[
  ["B-404","Kanser Metabolizması Laboratuvarı"],["B-405","Biyobelirteç Laboratuvarı"],["B-406","Yapay Zekâ ve Kanser Analizi Laboratuvarı"]
 ];
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xdbe4e5);scene.fog=new THREE.Fog(0xdbe4e5,52,118);
-const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.08,220);camera.position.set(0,levels[1]+1.68,19);scene.add(camera);scene.add(camera);
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.08,220);camera.position.set(0,levels[1]+1.68,19);scene.add(camera);
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -550,11 +562,12 @@ function makeWorkstation(lab,experiment,index){
  // A generous bench with drawers and a light stone surface.
  box(g,3.35,.15,2.35,M.white,0,1.0,0);box(g,3.38,.08,2.38,M.oakLight,0,1.11,0);
  box(g,3.0,.72,2.0,M.cabinet,0,.47,0);for(let s of [-1,1]){box(g,.035,.52,.04,M.metal,s*1.0,.47,-.88);box(g,.035,.52,.04,M.metal,s*1.0,.47,.88);}
- const machine=makeMachine(g,.18,0,-.12,index===0?0x5b8792:index===1?0x71936f:0x987b59,.88);
+ const machine=makeMachine(g,.18,0,-.12,index===0?0x5b8792:index===1?0x71936f:0x987b59,1.0);
+ machine.rotation.y=side*Math.PI/2;
  machine.userData.action="device";machine.userData.labId=lab.id;machine.userData.experimentIndex=index;machine.userData.experiment=experiment;machine.userData.slot=machine.userData.slot;
  interactables.push(machine);
- const sample=makeSample(g,-.82,1.2,.48,index+lab.id.charCodeAt(4));
- sample.userData.labId=lab.id;sample.userData.experimentIndex=index;sample.position.set(-.82,1.2,.48);
+ const sample=makeSample(g,-side*1.1,1.2,.62,index+lab.id.charCodeAt(4));
+ sample.userData.labId=lab.id;sample.userData.experimentIndex=index;sample.position.set(-side*1.1,1.2,.62);
  textPlane(g,"DENEY "+String(index+1).padStart(2,"0"),1.6,.3,0,2.0,-.95,0,"#344a51","#f6f7f1",20);
  textPlane(g,experiment.name,2.8,.46,0,2.38,-.95,0,"#405b62","#f7f8f3",15);
  // A small printout panel becomes visible when the station is completed.
@@ -617,7 +630,7 @@ for(const x of [-4.2,4.2]){
 
 // First-person hands ported from the centre's existing hand model; initially bare.
 function hallHand(side){
- const root=new THREE.Group();root.position.set(side*.39,-.34,-.67);root.rotation.set(-.2,side*.15,side*-.24);camera.add(root);
+ const root=new THREE.Group();root.position.set(side*.37,-.34,-.64);root.scale.setScalar(1.45);root.rotation.set(-.2,side*.15,side*-.24);camera.add(root);
  const skin=new THREE.MeshStandardMaterial({color:0xc58f75,roughness:.62});
  const shirt=new THREE.MeshStandardMaterial({color:0xcac9bf,roughness:.82});
  const coat=new THREE.MeshStandardMaterial({color:0xf0f2ee,roughness:.86});
@@ -679,13 +692,13 @@ function performExperiment(device){
  const lab=labData.find(v=>v.id===device.userData.labId);const index=device.userData.experimentIndex;const experiment=lab.experiments[index];const key=lab.id+"-"+index;
  if(completed.has(key)){say("Bu deneyin simülasyon kaydı zaten tamamlandı.");return;}
  completed.add(key);device.userData.done=true;device.userData.button.material=mat(0x5f9c7b,.2,.1);addResultPaper(device,experiment);
- showResult(lab.id+" · "+experiment.name,experiment.result);
+ showResult(lab.id+" · "+experiment.name,experiment,device);
  updatePanel();say("Simülasyon tamamlandı. Temsili sonuç ve deney kaydı güncellendi.");
 }
 function placeHeld(device){
  if(!heldObject)return;
- const obj=heldObject;camera.remove(obj);device.userData.slot.add(obj);obj.position.set(0,.22,0);obj.rotation.set(0,0,0);obj.scale.setScalar(.65);heldObject=null;handHolding=0;handReach=0;device.userData.ready=true;
- say("Örneği cihazın yuvasına yerleştirdin. Şimdi cihazın başlatma düğmesine bakıp E'ye bas.");
+ const obj=heldObject;camera.remove(obj);device.userData.slot.add(obj);obj.position.set(0,.22,0);obj.rotation.set(0,0,0);obj.scale.setScalar(.65);heldObject=null;handHolding=0;handReach=0;device.userData.ready=true;updateDeviceScreen(device,"loaded");
+ say("Örneği cihaza yerleştirdin. Cihaz ekranında örnek yüklendi; sol tıkla veya E tuşuyla ölçümü başlat.");
 }
 function enterLab(lab){
  currentLab=lab.id;currentOffice=null;const side=lab.side;camera.position.set(side*16.0,floorY+1.68,lab.z);yaw=-side*Math.PI/2;pitch=0;camera.rotation.order="YXZ";camera.rotation.set(0,yaw,0);
@@ -764,6 +777,7 @@ document.getElementById("resultClose").addEventListener("click",()=>resultToast.
 document.addEventListener("pointerlockchange",()=>{locked=document.pointerLockElement===canvas;statusText.textContent=locked?(currentLab?"Laboratuvar · Serbest dolaşım":currentOffice?"Yönetim alanı · Serbest dolaşım":"Serbest dolaşım aktif"):"İmleç serbest";});
 document.addEventListener("mousemove",e=>{if(!locked)return;yaw-=e.movementX*.00215;pitch=clamp(pitch-e.movementY*.00175,-1.12,1.12);camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;});
 canvas.addEventListener("click",()=>{if(!locked&&start.style.display==="none"&&!records.classList.contains("open"))setPointer();});
+canvas.addEventListener("mousedown",e=>{if(e.button===0&&locked){currentTarget=findTarget();if(currentTarget){handReach=1;handleInteract(currentTarget);setTimeout(()=>handReach=0,320);}}});
 document.addEventListener("keydown",e=>{
  if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();
  if(e.code==="KeyE"&&!e.repeat&&locked){handleInteract(currentTarget||findTarget());}
@@ -775,7 +789,7 @@ const keys={};
 function clampPlayer(){
  const y=levels[currentFloor]+1.68;camera.position.y=y;
  if(currentLab){
-  const lab=labData.find(v=>v.id===currentLab);if(lab){camera.position.x=clamp(camera.position.x,lab.side<0?-35.8:14.2,lab.side<0?-14.2:35.8);camera.position.z=clamp(camera.position.z,lab.z-8.0,lab.z+8.0);}
+  const lab=labData.find(v=>v.id===currentLab);if(lab){camera.position.x=clamp(camera.position.x,lab.side<0?-39.4:14.5,lab.side<0?-14.5:39.4);camera.position.z=clamp(camera.position.z,lab.z-8.4,lab.z+8.4);}
  }else if(currentOffice){
   camera.position.x=clamp(camera.position.x,currentOffice.x-2.6,currentOffice.x+2.6);camera.position.z=clamp(camera.position.z,-27.5,-16.0);
  }else{
