@@ -147,14 +147,14 @@ if(!THREE){fallback.style.display="block";canvas.style.display="none";start.styl
 function say(message){notice.textContent=message;notice.style.opacity="1";clearTimeout(say.timer);say.timer=setTimeout(()=>notice.style.opacity="0",2600);}
 function showResult(title,text){resultTitle.textContent=title;resultText.textContent=text;resultToast.style.display="block";clearTimeout(showResult.timer);showResult.timer=setTimeout(()=>resultToast.style.display="none",7200);}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const levels=[0,5.2,10.4,15.6],FLOOR_H=5.2,BUILD_W=54,BUILD_D=46;
+const levels=[0,5.2,10.4,15.6],FLOOR_H=5.2,BUILD_W=68,BUILD_D=54;
 const labData=[
- {id:"B-201",name:"Meme Kanseri Hücre Laboratuvarı",short:"Hücre biyolojisi",side:-1,z:-15,experiments:[
+ {id:"B-201",name:"Meme Kanseri Hücre Laboratuvarı",short:"Hücre biyolojisi",side:-1,z:-17,experiments:[
   {name:"MCF-7 hücre canlılığı ölçümü",item:"Temsili hücre plakası",device:"Mikroplaka okuyucu",result:"Temsili eğitim verisi: karşılaştırma gruplarının hücre canlılığı değerleri aynı ölçekte görüntülendi. Bu değerler gerçek MCF-7 ölçümü değildir."},
   {name:"Meme kanseri hücre sayımı",item:"Hücre sayım kartı",device:"Dijital sayım istasyonu",result:"Temsili eğitim verisi: görüntü alanında 126 model hücre işaretlendi. Gerçek örnek sayımı veya biyolojik sonuç değildir."},
   {name:"Koloni oluşumu deneyi",item:"Koloni modeli plakası",device:"Koloni görüntüleme ünitesi",result:"Temsili eğitim verisi: görüntüde 18 model koloni sayıldı. Koloni görüntüsü ve sayısı örnek amaçlı üretilmiştir."}
  ]},
- {id:"B-202",name:"Meme Kanseri Moleküler Biyoloji Laboratuvarı",short:"Moleküler biyoloji",side:1,z:-15,experiments:[
+ {id:"B-202",name:"Meme Kanseri Moleküler Biyoloji Laboratuvarı",short:"Moleküler biyoloji",side:1,z:-17,experiments:[
   {name:"DNA izolasyonu ve kalite kontrolü",item:"Temsili DNA tüpü",device:"Nükleik asit kalite analizörü",result:"Temsili eğitim verisi: DNA örneği için miktar ve saflık göstergeleri raporlandı. Gerçek numune ölçümü değildir."},
   {name:"RNA izolasyonu ve kalite kontrolü",item:"Temsili RNA tüpü",device:"RNA bütünlük analizörü",result:"Temsili eğitim verisi: RNA bütünlüğü göstergesi ve örnek kalite sınıfı görüntülendi. Gerçek biyolojik ölçüm değildir."},
   {name:"RT-qPCR ile gen ifadesi ölçümü",item:"Gen ifade paneli kartı",device:"Gerçek zamanlı PCR simülatörü",result:"Temsili eğitim verisi: ESR1, PGR, ERBB2 ve MKI67 için göreceli ifade grafiği oluşturuldu. Klinik test veya gerçek gen ifadesi sonucu değildir."}
@@ -169,12 +169,12 @@ const labData=[
   {name:"ER / PR immünohistokimyasal boyama",item:"ER / PR eğitim lamı",device:"İmmünohistokimya görüntüleyicisi",result:"Temsili boyanma görüntüsünde ER ve PR işaretleri ayrı ayrı değerlendirildi. Klinik reseptör sonucu değildir."},
   {name:"HER2 immünohistokimyasal boyama",item:"HER2 eğitim lamı",device:"Doku boyama görüntüleyicisi",result:"Hazır eğitim görüntüsünde HER2 boyanma örüntüsü sınıflandırıldı. Gerçek klinik skor veya tedavi kararı değildir."}
  ]},
- {id:"B-205",name:"Meme Kanseri Görüntüleme Laboratuvarı",short:"Hücresel görüntüleme",side:-1,z:15,experiments:[
+ {id:"B-205",name:"Meme Kanseri Görüntüleme Laboratuvarı",short:"Hücresel görüntüleme",side:-1,z:17,experiments:[
   {name:"MCF-7 hücre mikroskopisi",item:"MCF-7 eğitim lamı",device:"Ters mikroskop",result:"Temsili görüntüde hücre sınırları ve çekirdekler işaretlendi. Görüntü gerçek hücre kültüründen alınmamıştır."},
   {name:"Floresan görüntüleme deneyi",item:"Floresan işaretli lam",device:"Floresan mikroskop",result:"Temsili görüntüde floresan sinyallerin konumu ve dağılımı gösterildi. Gerçek örnek ölçümü değildir."},
   {name:"Dijital tümör görüntüsü analizi",item:"Dijital doku görüntüsü kartı",device:"Dijital patoloji tarayıcısı",result:"Örnek görüntüde tümör alanı maskesi ve hücre çekirdeği işaretleri üretildi. Otomatik çıktı tanı yerine geçmez."}
  ]},
- {id:"B-206",name:"Meme Kanseri İmmünoloji Laboratuvarı",short:"Kanser immünolojisi",side:1,z:15,experiments:[
+ {id:"B-206",name:"Meme Kanseri İmmünoloji Laboratuvarı",short:"Kanser immünolojisi",side:1,z:17,experiments:[
   {name:"CD8 immün boyama incelemesi",item:"CD8 eğitim doku lamı",device:"İmmün boyama mikroskobu",result:"Temsili görüntüde CD8 pozitif hücre işaretleri sayıldı ve dağılımı gösterildi. Gerçek hasta dokusu sonucu değildir."},
   {name:"CD4 / FOXP3 boyama incelemesi",item:"CD4–FOXP3 eğitim lamı",device:"Çoklu belirteç görüntüleyicisi",result:"Hazır eğitim görüntüsünde CD4 ve FOXP3 etiketleri ayrı ayrı işaretlendi. Klinik bağışıklık profili değildir."},
   {name:"PD-L1 immünohistokimyasal boyama",item:"PD-L1 eğitim doku lamı",device:"PD-L1 görüntüleme ünitesi",result:"Temsili görüntüde PD-L1 boyanma dağılımı sınıflandırıldı. Gerçek klinik skor veya tedavi yönlendirmesi değildir."}
@@ -189,7 +189,7 @@ const advancedLabs=[
  ["B-404","Kanser Metabolizması Laboratuvarı"],["B-405","Biyobelirteç Laboratuvarı"],["B-406","Yapay Zekâ ve Kanser Analizi Laboratuvarı"]
 ];
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xdbe4e5);scene.fog=new THREE.Fog(0xdbe4e5,52,118);
-const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.08,220);camera.position.set(0,levels[1]+1.68,19);
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.08,220);camera.position.set(0,levels[1]+1.68,19);scene.add(camera);
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -409,21 +409,21 @@ person(-2,0,-14,mat(0x657d7b),Math.PI);person(3,0,-14,mat(0x8c7561),-.4);person(
 // First floor: three laboratories on each side of the atrium, with a separate management wing.
 const floorY=levels[1];
 function makeLabShell(lab){
- const side=lab.side,zc=lab.z,cx=side*18.35,y=floorY,w=14.4,d=12.8,doorX=side*10.9;
+ const side=lab.side,zc=lab.z,cx=side*21.25,y=floorY,w=21.4,d=15.4,doorX=side*10.45;
  // side and end walls create a dedicated room; the entrance wall has a clear glass doorway.
- box(scene,.22,3.95,d,M.wall,side*25.55,y+2.0,zc);
+ box(scene,.22,3.95,d,M.wall,side*31.95,y+2.0,zc);
  box(scene,w,3.95,.22,M.wall,cx,y+2.0,zc-d/2);
  box(scene,w,3.95,.22,M.wall,cx,y+2.0,zc+d/2);
- box(scene,.22,3.95,5.15,M.wall,doorX,y+2.0,zc-3.83);
- box(scene,.22,3.95,5.15,M.wall,doorX,y+2.0,zc+3.83);
+ box(scene,.22,3.95,6.0,M.wall,doorX,y+2.0,zc-4.7);
+ box(scene,.22,3.95,6.0,M.wall,doorX,y+2.0,zc+4.7);
  // doorway frame and open sliding glass panels
  box(scene,.18,3.2,.16,M.metal,doorX,y+1.6,zc-1.42);
  box(scene,.18,3.2,.16,M.metal,doorX,y+1.6,zc+1.42);
  box(scene,.18,.16,2.95,M.metal,doorX,y+3.22,zc);
  box(scene,.08,2.75,.38,M.glass,doorX,y+1.38,zc-1.18,false);
  box(scene,.08,2.75,.38,M.glass,doorX,y+1.38,zc+1.18,false);
- textPlane(scene,lab.id+"  |  "+lab.name,4.0,.85,doorX-side*.23,y+3.72,zc,-side*Math.PI/2,"#293f47","#f7f8f3",23);
- const trigger=new THREE.Mesh(new THREE.BoxGeometry(.8,2.8,2.5),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+ textPlane(scene,lab.id+"  |  "+lab.name,4.8,.92,doorX-side*.23,y+3.72,zc,-side*Math.PI/2,"#293f47","#f7f8f3",23);
+ const trigger=new THREE.Mesh(new THREE.BoxGeometry(.9,2.9,3.0),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
  trigger.position.set(doorX-side*.15,y+1.4,zc);trigger.userData={action:"labDoor",labId:lab.id};scene.add(trigger);interactables.push(trigger);
 }
 labData.forEach(makeLabShell);
@@ -435,7 +435,7 @@ const offices=[
  {id:"board",name:"Yönetim Toplantı Salonu",x:6,desc:"Yönetim kurulu için geniş toplantı masası, ekran ve ortak karar alanı."}
 ];
 function makeOffice(office){
- const x=office.x,z0=-16.4,y=floorY,w=5.8,d=12.1;
+ const x=office.x,z0=-16.4,y=floorY,w=6.2,d=12.7;
  box(scene,.2,3.95,d,M.wall,x-w/2,y+2,z0);
  box(scene,.2,3.95,d,M.wall,x+w/2,y+2,z0);
  box(scene,w,3.95,.2,M.wall,x,y+2,z0-d/2);
@@ -462,8 +462,8 @@ offices.forEach(makeOffice);
 
 // Lab rooms are furnished with three individual physical experiment stations and a PPE preparation table.
 function makePreparationTable(lab){
- const side=lab.side,zc=lab.z,x=side*14.35,y=floorY;
- makeDesk(scene,x,y,zc,2.75,1.35);
+ const side=lab.side,zc=lab.z,x=side*15.2,y=floorY;
+ makeDesk(scene,x,y,zc,3.25,1.55);
  textPlane(scene,"HAZIRLIK MASASI",2.5,.46,x,y+2.05,zc-0.82,0,"#40545b","#f7f8f3",22);
  // Folded lab coat on a small stand.
  const coat=new THREE.Group();coat.position.set(x-.78,y+1.28,zc-.16);scene.add(coat);
@@ -498,11 +498,11 @@ function makeSample(parent,x,y,z,index){
  g.userData={action:"sample",experimentIndex:index};interactables.push(g);return g;
 }
 function makeWorkstation(lab,experiment,index){
- const side=lab.side,zc=lab.z,stationZ=zc-3.75+index*3.75,x=side*20.1,y=floorY;
+ const side=lab.side,zc=lab.z,stationZ=zc-4.55+index*4.55,x=side*25.15,y=floorY;
  const g=new THREE.Group();g.position.set(x,y,stationZ);scene.add(g);
  // A generous bench with drawers and a light stone surface.
- box(g,2.9,.15,2.05,M.white,0,1.0,0);box(g,2.92,.08,2.08,M.oakLight,0,1.11,0);
- box(g,2.6,.72,1.72,M.cabinet,0,.47,0);for(let s of [-1,1]){box(g,.035,.52,.04,M.metal,s*1.0,.47,-.88);box(g,.035,.52,.04,M.metal,s*1.0,.47,.88);}
+ box(g,3.35,.15,2.35,M.white,0,1.0,0);box(g,3.38,.08,2.38,M.oakLight,0,1.11,0);
+ box(g,3.0,.72,2.0,M.cabinet,0,.47,0);for(let s of [-1,1]){box(g,.035,.52,.04,M.metal,s*1.0,.47,-.88);box(g,.035,.52,.04,M.metal,s*1.0,.47,.88);}
  const machine=makeMachine(g,.18,0,-.12,index===0?0x5b8792:index===1?0x71936f:0x987b59,.88);
  machine.userData.action="device";machine.userData.labId=lab.id;machine.userData.experimentIndex=index;machine.userData.experiment=experiment;machine.userData.slot=machine.userData.slot;
  interactables.push(machine);
@@ -577,7 +577,7 @@ function hallHand(side){
  const glove=new THREE.MeshPhysicalMaterial({color:0x68a8c3,roughness:.32,metalness:0,clearcoat:.38,clearcoatRoughness:.26});
  const cuff=new THREE.MeshStandardMaterial({color:0x9dabb0,roughness:.5});
  const part=(geo,material,x,y,z,parent=root,role="skin")=>{const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.castShadow=true;parent.add(o);o.userData.handRole=role;o.userData.skinMaterial=skin;o.userData.shirtMaterial=shirt;o.userData.coatMaterial=coat;o.userData.gloveMaterial=glove;handParts.push(o);return o;};
- part(new THREE.CylinderGeometry(.105,.13,.25,28),shirt,0,-.22,0,root,"sleeve");
+ part(new THREE.CylinderGeometry(.105,.13,.48,28),shirt,0,-.33,0,root,"sleeve");
  part(new THREE.CylinderGeometry(.119,.119,.09,28),cuff,0,-.085,0,root,"cuff");
  part(new THREE.BoxGeometry(.205,.235,.095),skin,0,.025,-.005,root,"skin");
  const fingers=[];
@@ -727,7 +727,7 @@ const keys={};
 function clampPlayer(){
  const y=levels[currentFloor]+1.68;camera.position.y=y;
  if(currentLab){
-  const lab=labData.find(v=>v.id===currentLab);if(lab){camera.position.x=clamp(camera.position.x,lab.side<0?-25.0:11.5,lab.side<0?-11.5:25.0);camera.position.z=clamp(camera.position.z,lab.z-5.75,lab.z+5.75);}
+  const lab=labData.find(v=>v.id===currentLab);if(lab){camera.position.x=clamp(camera.position.x,lab.side<0?-31.5:10.8,lab.side<0?-10.8:31.5);camera.position.z=clamp(camera.position.z,lab.z-7.05,lab.z+7.05);}
  }else if(currentOffice){
   camera.position.x=clamp(camera.position.x,currentOffice.x-2.6,currentOffice.x+2.6);camera.position.z=clamp(camera.position.z,-21.4,-10.8);
  }else{
