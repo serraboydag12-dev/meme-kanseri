@@ -196,9 +196,26 @@ const resultToast=document.getElementById("resultToast"),resultTitle=document.ge
 const scienceGuide=document.getElementById("scienceGuide"),guideTitle=document.getElementById("guideTitle"),guideEyebrow=document.getElementById("guideEyebrow"),guideBody=document.getElementById("guideBody");
 const progressText=document.getElementById("progressText"),records=document.getElementById("records"),recordsList=document.getElementById("recordsList");
 const THREE=window.THREE;
-window.addEventListener("error",function(){fallback.style.display="block";canvas.style.display="none";start.style.display="none";statusText.textContent="Yedek içerik görünümü";});
-window.addEventListener("unhandledrejection",function(){fallback.style.display="block";canvas.style.display="none";start.style.display="none";statusText.textContent="Yedek içerik görünümü";});
-if(!THREE){fallback.style.display="block";canvas.style.display="none";start.style.display="none";statusText.textContent="3B yerine içerik görünümü";return;}
+let bootStage="İlk JavaScript başlatılıyor";
+function showBootFailure(details){
+ fallback.style.display="block";canvas.style.display="none";start.style.display="none";statusText.textContent="3B başlangıç hatası";
+ const p=fallback.querySelector(".fallback-wrap > p");
+ if(p)p.textContent="3B sahne başlatılamadı. Tanılama: "+details;
+ let box=document.getElementById("bootErrorDetail");
+ if(!box){box=document.createElement("pre");box.id="bootErrorDetail";box.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;background:#fff5ef;border:1px solid #e6c8b7;border-radius:10px;padding:12px;color:#754431;font:11px/1.55 ui-monospace,monospace;margin:12px 0 0";fallback.querySelector(".fallback-wrap").appendChild(box);}
+ box.textContent="Aşama: "+bootStage+"\n"+details;
+}
+window.addEventListener("error",function(event){
+ let details=event.message||"Bilinmeyen JavaScript/kaynak hatası";
+ if(event.filename)details+="\nDosya: "+event.filename;
+ if(event.lineno)details+="\nSatır: "+event.lineno+(event.colno?":"+event.colno:"");
+ if(!event.message&&event.target){details="Yüklenemeyen kaynak: "+(event.target.src||event.target.href||event.target.tagName||"bilinmeyen kaynak");}
+ showBootFailure(details);
+},true);
+window.addEventListener("unhandledrejection",function(event){
+ const reason=event.reason;showBootFailure("İşlenmemiş Promise hatası: "+(reason&&reason.stack?reason.stack:String(reason)));
+});
+if(!THREE){showBootFailure("Three.js kütüphanesi yüklenemedi; window.THREE bulunamadı. Script yolu: ../akademik-merkez/three.min.js");return;}
 function say(message){notice.textContent=message;notice.style.opacity="1";clearTimeout(say.timer);say.timer=setTimeout(()=>notice.style.opacity="0",2600);}
 function showResult(title,experiment,device){const key=device.userData.labId+"-"+device.userData.experimentIndex,output=simulatedOutputs[key];resultTitle.textContent=title;resultText.textContent=output?output.summary:experiment.result;resultMetrics.innerHTML="";resultChart.innerHTML="";if(output){output.metrics.forEach(m=>{const tile=document.createElement("div");tile.className="metric-tile";const label=document.createElement("span"),value=document.createElement("b");label.textContent=m[0];value.textContent=m[1];tile.append(label,value);resultMetrics.appendChild(tile);});output.metrics.forEach((m,i)=>{if(!output.bars[i])return;const row=document.createElement("div");row.className="chart-row";const label=document.createElement("span");label.textContent=m[0];const track=document.createElement("div");track.className="chart-track";const bar=document.createElement("div");bar.className="chart-bar";bar.style.width=Math.max(2,Math.min(100,output.bars[i]))+"%";track.appendChild(bar);const value=document.createElement("b");value.textContent=m[1];row.append(label,track,value);resultChart.appendChild(row);});updateDeviceScreen(device,"done",output);}const research=researchGuides[key];
  resultDetails.innerHTML="";
@@ -290,6 +307,7 @@ const advancedLabs=[
  ["B-401","Biyoinformatik Laboratuvarı"],["B-402","Proteomik Laboratuvarı"],["B-403","Biyokimya Laboratuvarı"],
  ["B-404","Kanser Metabolizması Laboratuvarı"],["B-405","Biyobelirteç Laboratuvarı"],["B-406","Yapay Zekâ ve Kanser Analizi Laboratuvarı"]
 ];
+bootStage="3B sahne, kamera ve ışıklar kuruluyor";
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xdbe4e5);scene.fog=new THREE.Fog(0xdbe4e5,52,118);
 const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.08,220);camera.position.set(0,levels[1]+1.68,19);scene.add(camera);
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
@@ -301,6 +319,7 @@ const sunlight=new THREE.DirectionalLight(0xfff1da,2.65);sunlight.position.set(-
 const fillLight=new THREE.DirectionalLight(0xd9e9ed,1.15);fillLight.position.set(25,18,-28);scene.add(fillLight);
 const point=new THREE.PointLight(0xe3f2ee,38,44);point.position.set(0,18,0);scene.add(point);
 const mat=(color,roughness=.65,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+bootStage="Bina ve atriyum malzemeleri hazırlanıyor";
 const M={
  floor:mat(0xc7c9c5,.28),stone:mat(0xd7d9d3,.34),wall:mat(0xe8ece8,.72),white:mat(0xf7f8f3,.5),
  oak:mat(0x927553,.48),oakLight:mat(0xb2936c,.48),dark:mat(0x34474d,.45),metal:mat(0x849499,.32,.62),
@@ -597,6 +616,7 @@ person(8,levels[2],-13.0,mat(0x657d7b,.78),-.35);
 person(12,levels[3],2.0,M.coat,Math.PI);
 
 
+bootStage="Birinci katın laboratuvar odaları kuruluyor";
 // First floor: three laboratories on each side of the atrium, with a separate management wing.
 const floorY=levels[1];
 function makeLabShell(lab){
@@ -651,6 +671,7 @@ function makeOffice(office){
 }
 offices.forEach(makeOffice);
 
+bootStage="Deney istasyonları ve hazırlık masaları kuruluyor";
 // Lab rooms are furnished with three individual physical experiment stations and a PPE preparation table.
 function makePreparationTable(lab){
  const side=lab.side,zc=lab.z,x=side*18.4,y=floorY;
@@ -761,6 +782,7 @@ for(const x of [-4.2,4.2]){
 }
 
 // First-person hands ported from the centre's existing hand model; initially bare.
+bootStage="Birinci şahıs el modeli hazırlanıyor";
 function hallHand(side){
  const root=new THREE.Group();root.position.set(side*.37,-.34,-.64);root.scale.setScalar(1.45);root.rotation.set(-.2,side*.15,side*-.24);camera.add(root);
  const skin=new THREE.MeshStandardMaterial({color:0xc58f75,roughness:.62});
@@ -967,6 +989,7 @@ function animate(now){
  garden.children.forEach((o,i)=>{if(o.userData.water){o.position.y=10+Math.sin(t*1.5+i*.17)*.04;}});
  renderer.render(scene,camera);
 }
+bootStage="İlk görüntü çiziliyor";
 updatePanel();updateProgress();statusText.textContent="Birinci kat hazır";requestAnimationFrame(animate);
 })();
 </script>
