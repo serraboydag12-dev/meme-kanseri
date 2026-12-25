@@ -25,7 +25,7 @@
 .metric{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:10px;color:var(--muted)}
 .metric b{font-size:11px;color:var(--ink);font-weight:650}
 .floor-nav{position:fixed;z-index:5;right:24px;top:50%;transform:translateY(-50%);padding:9px;border-radius:17px;display:flex;flex-direction:column;gap:5px}
-.floor-nav button{width:44px;height:42px;border:0;border-radius:11px;background:transparent;color:#5d6a73;font:600 11px inherit;cursor:pointer;transition:.2s}
+.floor-nav button{width:44px;height:42px;border:0;border-radius:11px;background:transparent;color:#5d6a73;font:600 11px system-ui;cursor:pointer;transition:.2s}
 .floor-nav button:hover,.floor-nav button.active{background:#253944;color:white}
 .floor-nav button span{display:block;font-size:8px;opacity:.72;margin-top:2px}
 .hint{position:fixed;z-index:5;left:50%;bottom:22px;transform:translateX(-50%);padding:10px 16px;border-radius:999px;color:#52616b;font-size:10px;white-space:nowrap}
@@ -96,7 +96,7 @@ box(34,.35,34,floorMat,0,-.22,0);
 box(34,.25,34,white,0,18.1,0);
 for(let i=0;i<4;i++){
  const y=floorY[i];
- if(i>0){box(34,.24,34,white,0,y,0);box(34,.08,34,stone,0,y-.17,0)}
+ if(i>0){for(const x of [-12.1,12.1]){box(9.8,.24,34,white,x,y,0);box(9.8,.08,34,stone,x,y-.17,0)}for(const z of [-12.1,12.1]){box(34,.24,9.8,white,0,y,z);box(34,.08,9.8,stone,0,y-.17,z)}}
  // perimeter walls deliberately leave the atrium open in the middle
  box(.35,H,34,wallMat,-17,y+H/2,0);box(.35,H,34,wallMat,17,y+H/2,0);
  box(34,H,.35,wallMat,0,y+H/2,-17);
@@ -109,7 +109,7 @@ for(let i=0;i<4;i++){
   for(const x of [-7.2,7.2]){box(.22,.12,11,metal,x,yy,0);box(.22,.08,11,glass,x,yy+.55,0);for(let z=-5;z<=5;z+=1)box(.035,.58,.035,metal,x,yy+.3,z)}
  }
  // upper floor corridor ceiling coves
- if(i<3){box(34,.10,34,white,0,y+H-.08,0)}
+
 }
 // central atrium: four sides of upper-level gallery remain open to void
 // long bridge links on alternating levels
@@ -134,8 +134,8 @@ function chair(x,z,rot){const g=new THREE.Group();const seat=new THREE.Mesh(new 
 chair(-8,4,Math.PI/2);chair(-8,6,Math.PI/2);chair(8,4,-Math.PI/2);chair(8,6,-Math.PI/2);
 for(const p of [[-10,2],[10,2],[-10,9],[10,9]]){cyl(.72,.82,.24,wood,p[0],.12,p[1]);cyl(.64,.64,.12,green,p[0],.3,p[1]);for(let j=0;j<5;j++){const a=j*Math.PI*2/5;const leaf=new THREE.Mesh(new THREE.SphereGeometry(.32,10,8),green);leaf.scale.set(.6,1.2,.5);leaf.position.set(p[0]+Math.cos(a)*.28,.65,p[1]+Math.sin(a)*.28);scene.add(leaf)}}
 // stairs: broad ceremonial flights at both sides, with landings
-function staircase(x,z,dir){const width=3.2,steps=18,run=5.4,rise=H/steps;for(let i=0;i<steps;i++){const h=(i+1)*rise;const depth=run/steps;const zz=z+dir*(i*depth);box(width,h,depth+.04,stone,x,h/2,zz)}box(width,.18,1.4,white,x,H+.05,z+dir*(run+.65));}
-staircase(-12,-4,1);staircase(12,-4,1);
+function staircase(x,z,dir,baseY){const width=3.2,steps=18,run=5.4,rise=H/steps;for(let i=0;i<steps;i++){const h=(i+1)*rise;const depth=run/steps;const zz=z+dir*(i*depth);box(width,h,depth+.04,stone,x,baseY+h/2,zz)}box(width,.18,1.4,white,x,baseY+H+.05,z+dir*(run+.65));}
+for(let level=0;level<3;level++){staircase(-12,-4,1,floorY[level]);staircase(12,-4,1,floorY[level]);}
 // lift core with doors on all levels
 for(let i=0;i<4;i++){const y=floorY[i];box(3.2,H,3.1,stone,13.1,y+H/2,-11);box(1.35,2.55,.08,metal,12.55,y+1.28,-9.42);box(1.35,2.55,.08,metal,13.95,y+1.28,-9.42);box(.025,2.5,.05,black,13.25,y+1.28,-9.34)}
 // corridor room fronts, doors and labels: no experiment imagery or equipment
@@ -171,7 +171,7 @@ document.addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp',
 document.addEventListener('keyup',e=>keys[e.code]=false);
 window.__setFloor=function(n){currentFloor=n;camera.position.set(0,floorY[n]+1.68,12);yaw=0;pitch=0;camera.rotation.set(0,0,0);if(locked)document.exitPointerLock();say(['Zemin kata geçildi','Birinci kata geçildi','İkinci kata geçildi','Üçüncü kata geçildi'][n])};
 document.getElementById('enter').addEventListener('click',()=>{start.style.display='none';canvas.requestPointerLock?.();if(!renderer.capabilities.isWebGL2) say('3D alan başlatıldı')});
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(locked){direction.set(0,0,0);if(keys.KeyW||keys.ArrowUp)direction.z-=1;if(keys.KeyS||keys.ArrowDown)direction.z+=1;if(keys.KeyA||keys.ArrowLeft)direction.x-=1;if(keys.KeyD||keys.ArrowRight)direction.x+=1;if(direction.lengthSq()>0){direction.normalize();const speed=keys.ShiftLeft?7:4.1;const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));camera.position.addScaledVector(forward,direction.z*speed*dt);camera.position.addScaledVector(right,direction.x*speed*dt);camera.position.x=clamp(camera.position.x,-15.3,15.3);camera.position.z=clamp(camera.position.z,-15.2,15.2)}}renderer.render(scene,camera)}
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(locked){direction.set(0,0,0);if(keys.KeyW||keys.ArrowUp)direction.z-=1;if(keys.KeyS||keys.ArrowDown)direction.z+=1;if(keys.KeyA||keys.ArrowLeft)direction.x-=1;if(keys.KeyD||keys.ArrowRight)direction.x+=1;if(direction.lengthSq()>0){direction.normalize();const speed=keys.ShiftLeft?7:4.1;const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));camera.position.addScaledVector(forward,direction.z*speed*dt);camera.position.addScaledVector(right,direction.x*speed*dt);camera.position.x=clamp(camera.position.x,-15.3,15.3);camera.position.z=clamp(camera.position.z,-15.2,15.2);if(currentFloor>0&&Math.abs(camera.position.x)<7.15&&Math.abs(camera.position.z)<7.15&&Math.abs(camera.position.x)>1.08){camera.position.x=Math.sign(camera.position.x||1)*7.16}}}renderer.render(scene,camera)}
 const clock=new THREE.Clock();
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7))});
 animate();statusText.textContent='3D mimari yüklendi';
