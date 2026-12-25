@@ -344,18 +344,62 @@ function makeMicroscope(parent,x,y,z,scale=1){
  for(let i=0;i<3;i++)cylinder(g,.035,.035,.26,M.metal,.05+i*.1,1.4,.26,12);
  return g;
 }
+
+const simulatedOutputs = {
+ "B-201-0": {summary:"Örnek eğitim verisinde canlılık göstergesi üç koşul arasında farklılaştı. Bu değerler gerçek hücre ölçümü değildir.",metrics:[["Kontrol","100%"],["Model A","76%"],["Model B","63%"]],bars:[100,76,63]},
+ "B-201-1": {summary:"Üç görüntü alanındaki model hücre nesneleri sayıldı. Zaman noktaları arasında sayım artışı gösterildi.",metrics:[["Başlangıç","126"],["Ara ölçüm","154"],["Son ölçüm","181"]],bars:[70,85,100]},
+ "B-201-2": {summary:"Eğitim görselindeki model koloniler sayıldı; gruplar arasında sayısal fark gösterildi.",metrics:[["Kontrol","42"],["Model A","27"],["Model B","19"]],bars:[100,64,45]},
+ "B-202-0": {summary:"Sanal DNA örneğinin miktar ve saflık göstergeleri raporlandı. Gerçek numune ölçümü değildir.",metrics:[["DNA miktarı","42,6 ng/µL"],["A260/A280","1,82"],["Kayıt","Kalite kaydı"]],bars:[82,91,72]},
+ "B-202-1": {summary:"Sanal RNA örneğine ait miktar ve bütünlük göstergeleri görüntülendi. Gerçek biyolojik ölçüm değildir.",metrics:[["RNA miktarı","118 ng/µL"],["Bütünlük indeksi","8,1 / 10"],["Kayıt","Kalite kaydı"]],bars:[78,81,70]},
+ "B-202-2": {summary:"Meme kanseriyle ilişkili dört belirteç için temsili göreceli ifade grafiği oluşturuldu.",metrics:[["ESR1","1,0×"],["PGR","0,8×"],["ERBB2","1,4×"],["MKI67","2,2×"]],bars:[45,36,64,100]},
+ "B-203-0": {summary:"Sanal BRCA1 dizisinde referanstan farklı bir baz işaretlendi. Klinik anlam veya patojenite çıkarımı yapılmaz.",metrics:[["Gen","BRCA1"],["Referans","C"],["Model","T"],["Yorum","Fark işaretlendi"]],bars:[100,100,70]},
+ "B-203-1": {summary:"Sanal BRCA2 dizisinde bir baz farklılığı işaretlendi. Klinik sınıflandırma değildir.",metrics:[["Gen","BRCA2"],["Referans","A"],["Model","G"],["Yorum","Fark işaretlendi"]],bars:[100,100,70]},
+ "B-203-2": {summary:"Eğitim örneğinde ERBB2 sinyal oranı görselleştirildi. HER2 klinik testi veya tanısı değildir.",metrics:[["Referans","1,0×"],["Model","2,4×"],["Kayıt","Sanal profil"]],bars:[42,100,76]},
+ "B-204-0": {summary:"Hazır eğitim lamında üç doku bölgesi işaretlendi. Görüntü histoloji terimlerini tanımaya yöneliktir.",metrics:[["Bölge 1","Bez yapısı"],["Bölge 2","Destek dokusu"],["Bölge 3","Hücresel alan"]],bars:[90,65,76]},
+ "B-204-1": {summary:"Hazır eğitim görüntüsünde ER ve PR boyanma alanları ayrı ayrı işaretlendi. Yüzdeler kurgusal örnektir.",metrics:[["ER alanı","78%"],["PR alanı","46%"],["Görüntü","Eğitim lamı"]],bars:[78,46,60]},
+ "B-204-2": {summary:"HER2 eğitim görüntüsü örnek bir boyanma görünümüyle sınıflandırıldı. Gerçek patoloji skoru değildir.",metrics:[["Örnek skor","2+"],["Görüntü","Orta düzey"],["Not","Eğitim sonucu"]],bars:[70,65,40]},
+ "B-205-0": {summary:"MCF-7 eğitim görüntüsünde hücre benzeri nesneler ve çekirdek alanları işaretlendi.",metrics:[["İşaretli nesne","134"],["Çekirdek alanı","129"],["Görüntü alanı","4"]],bars:[100,96,58]},
+ "B-205-1": {summary:"Floresan eğitim görüntüsünde işaretli sinyallerin konumu ve göreceli dağılımı hesaplandı.",metrics:[["Pozitif bölge","36"],["Görüntü alanı","5"],["Göreceli sinyal","68 a.u."]],bars:[72,55,68]},
+ "B-205-2": {summary:"Dijital eğitim görüntüsünde tümör alanı maskesi ve çekirdek işaretleri üretildi. Otomatik çıktı tanı değildir.",metrics:[["Model alanı","32%"],["İşaretli çekirdek","148"],["Model uyumu","0,91"]],bars:[32,100,91]},
+ "B-206-0": {summary:"CD8 eğitim dokusu görüntüsünde pozitif hücre işaretleri sayıldı ve dağılımı gösterildi.",metrics:[["Toplam işaret","42"],["Merkez alan","18"],["Kenar alan","24"]],bars:[100,43,57]},
+ "B-206-1": {summary:"CD4 ve FOXP3 eğitim görüntülerinde iki ayrı işaretleyici etiketlendi. Değerler temsili sayımdır.",metrics:[["CD4 işaretli","58"],["FOXP3 işaretli","17"],["Görüntü","Eğitim lamı"]],bars:[100,29,60]},
+ "B-206-2": {summary:"PD-L1 eğitim görüntüsünde işaretli alan oranı hesaplandı. Klinik skor veya tedavi yönlendirmesi değildir.",metrics:[["Model pozitif alan","12%"],["İşaretli bölgeler","3"],["Görüntü","Eğitim lamı"]],bars:[12,60,68]}
+};
+function updateDeviceScreen(device,state,output){
+ const ctx=device.userData.screenContext,texture=device.userData.screenTexture,canvas=device.userData.screenCanvas;
+ if(!ctx||!texture||!canvas)return;
+ ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#142d34";ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="#9bc7b4";ctx.font="bold 22px Arial";ctx.fillText("MAMMA LAB  |  "+(device.userData.labId||""),20,34);
+ ctx.strokeStyle="#526c70";ctx.beginPath();ctx.moveTo(18,48);ctx.lineTo(494,48);ctx.stroke();
+ if(state==="done"&&output){
+  ctx.fillStyle="#e7f0e9";ctx.font="bold 25px Arial";ctx.fillText("SONUÇ HAZIR",20,82);
+  output.metrics.slice(0,4).forEach((m,i)=>{const y=128+i*28;ctx.fillStyle="#c8d7d2";ctx.font="17px Arial";ctx.fillText(m[0].slice(0,22),20,y);ctx.fillStyle="#f5f6ef";ctx.textAlign="right";ctx.fillText(m[1],490,y);ctx.textAlign="left";const bar=output.bars[i]||60;ctx.fillStyle="#49676a";ctx.fillRect(20,y+6,450,5);ctx.fillStyle="#91c0a6";ctx.fillRect(20,y+6,450*Math.min(100,bar)/100,5);});
+ }else if(state==="loaded"){
+  ctx.fillStyle="#f5f6ef";ctx.font="bold 28px Arial";ctx.fillText("ÖRNEK YERLEŞTİ",20,112);
+  ctx.font="20px Arial";ctx.fillStyle="#bbd0c8";ctx.fillText("SOL TIK / E: ÖLÇÜMÜ BAŞLAT",20,160);
+  ctx.fillStyle="#91c0a6";ctx.fillRect(20,188,450,10);
+ }else{
+  ctx.fillStyle="#f5f6ef";ctx.font="bold 27px Arial";ctx.fillText("CİHAZ HAZIR",20,112);
+  ctx.font="20px Arial";ctx.fillStyle="#bbd0c8";ctx.fillText("ÖRNEĞİ YUVAYA YERLEŞTİR",20,160);
+  ctx.fillStyle="#49676a";ctx.fillRect(20,188,450,10);
+ }
+ texture.needsUpdate=true;
+}
+
 function makeMachine(parent,x,y,z,accent=0x5d8790,scale=1){
  const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(scale);parent.add(g);
  box(g,1.55,1.18,1.15,M.cabinet,0,.72,0);
  box(g,1.26,.12,.95,M.white,0,1.35,0);
  box(g,.75,.43,.06,M.dark,0,1.0,-.59);
- box(g,.67,.34,.025,mat(0x9fc3c7,.25),0,1.02,-.635,false);
+ const screenCanvas=document.createElement("canvas");screenCanvas.width=512;screenCanvas.height=256;
+ const screenContext=screenCanvas.getContext("2d");const screenTexture=new THREE.CanvasTexture(screenCanvas);screenTexture.colorSpace=THREE.SRGBColorSpace;
+ const screenMesh=new THREE.Mesh(new THREE.PlaneGeometry(1.02,.61),new THREE.MeshBasicMaterial({map:screenTexture,side:THREE.DoubleSide,toneMapped:false}));screenMesh.position.set(0,1.02,-.653);g.add(screenMesh);
  box(g,.28,.09,.035,mat(accent,.35),.45,.75,-.6,false);
  cylinder(g,.07,.07,.04,mat(0x5b9978,.35),-.47,.75,-.6,16);
  const slot=new THREE.Group();slot.position.set(0,1.43,.05);g.add(slot);
  const button=cylinder(g,.11,.11,.08,mat(accent,.25,.1),.52,.78,-.58,16);
  button.userData.isDeviceButton=true;
- g.userData.slot=slot;g.userData.button=button;return g;
+ g.userData.slot=slot;g.userData.button=button;g.userData.screenCanvas=screenCanvas;g.userData.screenContext=screenContext;g.userData.screenTexture=screenTexture;updateDeviceScreen(g,"idle");return g;
 }
 function addInvisibleTarget(parent,w,h,d,x,y,z,data){
  const invisible=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
