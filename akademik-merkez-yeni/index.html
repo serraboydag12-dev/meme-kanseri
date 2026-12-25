@@ -62,9 +62,12 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
 .start-facts span{border:1px solid #dde5e3;border-radius:30px;padding:7px 10px;color:#53666d;font-size:9px}
 .primary{border:0;border-radius:12px;padding:13px 18px;background:#263b43;color:white;font-weight:750;font-size:11px;cursor:pointer}
 .start-foot{font-size:9px;color:#87949a;margin-top:13px;line-height:1.6}
-#resultToast{position:fixed;z-index:18;right:20px;top:122px;width:min(310px,calc(100vw - 40px));padding:13px 15px;border-radius:14px;background:rgba(249,251,249,.96);border:1px solid white;box-shadow:0 15px 40px #1d30351c;display:none}
-#resultToast strong{display:block;font-size:10px;color:#263b43;margin-bottom:4px}
-#resultToast p{font-size:9px;line-height:1.55;color:#5e7076;margin:0}
+#resultToast{position:fixed;z-index:18;right:20px;top:122px;width:min(375px,calc(100vw - 40px));max-height:calc(100vh - 165px);overflow:auto;padding:14px 15px;border-radius:15px;background:rgba(249,251,249,.97);border:1px solid white;box-shadow:0 15px 40px #1d30351c;display:none}
+.result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}.result-head strong{font-size:10px;color:#263b43}.result-head button{border:0;border-radius:16px;background:#e8eeeb;color:#40575d;padding:6px 9px;font-size:9px;font-weight:800;cursor:pointer}
+#resultToast p{font-size:9px;line-height:1.55;color:#5e7076;margin:0 0 10px}
+#resultMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.metric-tile{background:#edf2ef;border:1px solid #e0e8e3;border-radius:9px;padding:8px}.metric-tile span{display:block;font-size:8px;color:#64747a}.metric-tile b{display:block;font-size:12px;color:#253d43;margin-top:3px;overflow-wrap:anywhere}
+#resultChart{display:grid;gap:7px;margin-top:10px}.chart-row{display:grid;grid-template-columns:86px 1fr 44px;gap:6px;align-items:center;font-size:8px;color:#596e72}.chart-track{height:7px;border-radius:8px;background:#dce5e1;overflow:hidden}.chart-bar{height:100%;border-radius:8px;background:#739d8b}.chart-row b{font-size:8px;text-align:right;color:#334e55}#resultFoot{display:block;margin-top:10px;color:#79878a;font-size:8px;line-height:1.45}
 @media(max-width:760px){
  .topbar{left:10px;right:10px;top:10px}.brand{padding:8px 10px}.brand strong{font-size:9px}.brand small{font-size:7px}.status{font-size:8px;padding:8px 9px}
  .panel{left:10px;top:auto;bottom:76px;transform:none;width:min(235px,61vw);padding:12px}.panel h1{font-size:16px}.panel p{font-size:9px}
@@ -118,7 +121,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
 <div class="crosshair"></div>
 <div id="prompt"></div>
 <div id="notice"></div>
-<div id="resultToast"><strong id="resultTitle">Simülasyon sonucu</strong><p id="resultText"></p></div>
+<div id="resultToast"><div class="result-head"><strong id="resultTitle">Simülasyon sonucu</strong><button type="button" id="resultClose">Kapat ×</button></div><p id="resultText"></p><div id="resultMetrics"></div><div id="resultChart"></div><small id="resultFoot">Temsili eğitim verisi · Gerçek laboratuvar sonucu değildir.</small></div>
 <div class="progress"><b id="progressText">0 / 18</b> deney tamamlandı</div>
 <div class="hint"><b>W ileri · S geri · A/D</b> hareket · <b>Fare</b> bakış · <b>E</b> etkileşim · <b>ESC</b> imleci bırak · <b>1–4</b> kat seçimi</div>
 <div id="records"><div class="records-card"><div class="records-head"><div><div class="eyebrow">ARAŞTIRMA KAYDI</div><h2>Birinci kat deney günlüğü</h2></div><button id="recordClose" type="button">Kapat ✕</button></div><p style="font-size:10px;color:#63747a;line-height:1.6">Tamamlanan aşamalar bu oturumda kaydedilir. Sonuçlar eğitim simülasyonuna ait temsili verilerdir; gerçek hasta veya laboratuvar sonucu değildir.</p><div class="records-list" id="recordsList"></div></div></div>
@@ -138,14 +141,14 @@ const canvas=document.getElementById("scene"),fallback=document.getElementById("
 const promptEl=document.getElementById("prompt"),notice=document.getElementById("notice"),statusText=document.getElementById("statusText");
 const panelEyebrow=document.getElementById("panelEyebrow"),panelTitle=document.getElementById("panelTitle"),panelDesc=document.getElementById("panelDesc");
 const panelMetricLabs=document.getElementById("panelMetricLabs"),panelMetricExperiments=document.getElementById("panelMetricExperiments"),panelMetricDone=document.getElementById("panelMetricDone");
-const resultToast=document.getElementById("resultToast"),resultTitle=document.getElementById("resultTitle"),resultText=document.getElementById("resultText");
+const resultToast=document.getElementById("resultToast"),resultTitle=document.getElementById("resultTitle"),resultText=document.getElementById("resultText"),resultMetrics=document.getElementById("resultMetrics"),resultChart=document.getElementById("resultChart");
 const progressText=document.getElementById("progressText"),records=document.getElementById("records"),recordsList=document.getElementById("recordsList");
 const THREE=window.THREE;
 window.addEventListener("error",function(){fallback.style.display="block";canvas.style.display="none";start.style.display="none";statusText.textContent="Yedek içerik görünümü";});
 window.addEventListener("unhandledrejection",function(){fallback.style.display="block";canvas.style.display="none";start.style.display="none";statusText.textContent="Yedek içerik görünümü";});
 if(!THREE){fallback.style.display="block";canvas.style.display="none";start.style.display="none";statusText.textContent="3B yerine içerik görünümü";return;}
 function say(message){notice.textContent=message;notice.style.opacity="1";clearTimeout(say.timer);say.timer=setTimeout(()=>notice.style.opacity="0",2600);}
-function showResult(title,text){resultTitle.textContent=title;resultText.textContent=text;resultToast.style.display="block";clearTimeout(showResult.timer);showResult.timer=setTimeout(()=>resultToast.style.display="none",7200);}
+function showResult(title,experiment,device){const key=device.userData.labId+"-"+device.userData.experimentIndex,output=simulatedOutputs[key];resultTitle.textContent=title;resultText.textContent=output?output.summary:experiment.result;resultMetrics.innerHTML="";resultChart.innerHTML="";if(output){output.metrics.forEach(m=>{const tile=document.createElement("div");tile.className="metric-tile";const label=document.createElement("span"),value=document.createElement("b");label.textContent=m[0];value.textContent=m[1];tile.append(label,value);resultMetrics.appendChild(tile);});output.metrics.forEach((m,i)=>{if(!output.bars[i])return;const row=document.createElement("div");row.className="chart-row";const label=document.createElement("span");label.textContent=m[0];const track=document.createElement("div");track.className="chart-track";const bar=document.createElement("div");bar.className="chart-bar";bar.style.width=Math.max(2,Math.min(100,output.bars[i]))+"%";track.appendChild(bar);const value=document.createElement("b");value.textContent=m[1];row.append(label,track,value);resultChart.appendChild(row);});updateDeviceScreen(device,"done",output);}resultToast.style.display="block";}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const levels=[0,5.2,10.4,15.6],FLOOR_H=5.2,BUILD_W=68,BUILD_D=54;
 const labData=[
@@ -189,7 +192,7 @@ const advancedLabs=[
  ["B-404","Kanser Metabolizması Laboratuvarı"],["B-405","Biyobelirteç Laboratuvarı"],["B-406","Yapay Zekâ ve Kanser Analizi Laboratuvarı"]
 ];
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xdbe4e5);scene.fog=new THREE.Fog(0xdbe4e5,52,118);
-const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.08,220);camera.position.set(0,levels[1]+1.68,19);scene.add(camera);
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.08,220);camera.position.set(0,levels[1]+1.68,19);scene.add(camera);scene.add(camera);
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -570,7 +573,7 @@ for(const x of [-9.25,9.25]){
 
 // First-person hands ported from the centre's existing hand model; initially bare.
 function hallHand(side){
- const root=new THREE.Group();root.position.set(side*.37,-.31,-.57);root.rotation.set(-.2,side*.15,side*-.24);camera.add(root);
+ const root=new THREE.Group();root.position.set(side*.39,-.34,-.67);root.rotation.set(-.2,side*.15,side*-.24);camera.add(root);
  const skin=new THREE.MeshStandardMaterial({color:0xc58f75,roughness:.62});
  const shirt=new THREE.MeshStandardMaterial({color:0xcac9bf,roughness:.82});
  const coat=new THREE.MeshStandardMaterial({color:0xf0f2ee,roughness:.86});
@@ -713,6 +716,7 @@ document.getElementById("enter").addEventListener("click",()=>{start.style.displ
 document.querySelectorAll("[data-floor]").forEach(b=>b.addEventListener("click",()=>{setFloor(Number(b.dataset.floor));}));
 document.getElementById("recordOpen").addEventListener("click",()=>{records.classList.add("open");updateProgress();});
 document.getElementById("recordClose").addEventListener("click",()=>records.classList.remove("open"));
+document.getElementById("resultClose").addEventListener("click",()=>resultToast.style.display="none");
 document.addEventListener("pointerlockchange",()=>{locked=document.pointerLockElement===canvas;statusText.textContent=locked?(currentLab?"Laboratuvar · Serbest dolaşım":currentOffice?"Yönetim alanı · Serbest dolaşım":"Serbest dolaşım aktif"):"İmleç serbest";});
 document.addEventListener("mousemove",e=>{if(!locked)return;yaw-=e.movementX*.00215;pitch=clamp(pitch-e.movementY*.00175,-1.12,1.12);camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;});
 canvas.addEventListener("click",()=>{if(!locked&&start.style.display==="none"&&!records.classList.contains("open"))setPointer();});
