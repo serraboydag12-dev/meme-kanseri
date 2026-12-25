@@ -238,7 +238,7 @@ for(let f=0;f<4;f++){
  box(scene,BUILD_W,FLOOR_H,.38,M.wall,0,y+FLOOR_H/2,-BUILD_D/2);
  // front glazed facade
  box(scene,BUILD_W,FLOOR_H,.32,M.wall,0,y+FLOOR_H/2,BUILD_D/2);
- for(let x=-24;x<=24;x+=8){
+ for(let x=-24;x<24;x+=8){
   box(scene,.32,FLOOR_H,.42,M.white,x,y+FLOOR_H/2,BUILD_D/2-.03);
   box(scene,7.65,3.95,.10,M.glass,x+4,y+2.7,BUILD_D/2-.06);
  }
@@ -388,7 +388,8 @@ function updatePanel(){
  updateProgress();
 }
 function setFloor(n){
- if(currentLab||currentOffice){currentLab=null;currentOffice=null;heldObject=null;if(heldObject)camera.remove(heldObject);}
+ if(heldObject){camera.remove(heldObject);heldObject=null;handHolding=0;handReach=0;}
+ if(currentLab||currentOffice){currentLab=null;currentOffice=null;}
  currentFloor=clamp(n,0,3);camera.position.set(0,levels[currentFloor]+1.68,19);yaw=0;pitch=0;camera.rotation.set(0,0,0);
  updatePanel();statusText.textContent=["Zemin kat","Birinci kat · Koridor","İkinci kat","Üçüncü kat"][currentFloor];
  say(["Zemin kata geçildi","Birinci kata geçildi","İkinci kata geçildi","Üçüncü kata geçildi"][currentFloor]);
@@ -608,6 +609,7 @@ function findTarget(){
  return null;
 }
 function attachHeld(obj){
+ const i=interactables.indexOf(obj);if(i>=0)interactables.splice(i,1);obj.userData.action="heldSample";
  if(obj.parent)obj.parent.remove(obj);camera.add(obj);obj.position.set(.34,-.22,-.72);obj.rotation.set(.15,.2,0);obj.scale.setScalar(.82);heldObject=obj;handHolding=1;handReach=1;
 }
 function removeHeld(){if(heldObject){camera.remove(heldObject);heldObject=null;}handHolding=0;handReach=0;}
@@ -727,6 +729,11 @@ function clampPlayer(){
   camera.position.x=clamp(camera.position.x,currentOffice.x-2.6,currentOffice.x+2.6);camera.position.z=clamp(camera.position.z,-21.4,-10.8);
  }else{
   camera.position.x=clamp(camera.position.x,-10.3,10.3);camera.position.z=clamp(camera.position.z,-22,22);
+  // The central conservatory is a glass-enclosed garden; walk around its perimeter.
+  if(Math.abs(camera.position.x)<9.0&&Math.abs(camera.position.z)<8.0){
+   if(Math.abs(camera.position.x)>Math.abs(camera.position.z))camera.position.x=Math.sign(camera.position.x||1)*9.08;
+   else camera.position.z=Math.sign(camera.position.z||1)*8.08;
+  }
  }
 }
 function movePlayer(dt){
