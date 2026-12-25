@@ -4,218 +4,766 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e9edf0">
-<title>Akademik Araştırma Merkezi | Mimari Keşif</title>
+<title>Meme Kanseri Araştırma Enstitüsü | 3B Araştırma Merkezi</title>
 <style>
-:root{--ink:#17242d;--muted:#65737c;--line:rgba(30,48,59,.13);--glass:rgba(249,251,252,.88);--accent:#9b7650}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e8edf0;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{--ink:#1b2c34;--muted:#657780;--line:rgba(30,48,59,.14);--glass:rgba(249,251,250,.91);--accent:#9a7957;--deep:#263b43}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 #scene{position:fixed;inset:0;display:block;width:100%;height:100%;outline:none}
-#fallback{position:fixed;inset:0;display:none;background:linear-gradient(135deg,#e8edf0,#d8e0e4);overflow:auto}
-.topbar{position:fixed;z-index:5;left:24px;right:24px;top:20px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
-.brand,.status,.panel,.hint,.floor-nav{pointer-events:auto;background:var(--glass);border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 38px rgba(24,40,50,.10);backdrop-filter:blur(18px)}
-.brand{display:flex;align-items:center;gap:13px;padding:11px 16px;border-radius:15px}
-.mark{width:34px;height:34px;border:1px solid rgba(155,118,80,.45);border-radius:10px;display:grid;place-items:center;color:var(--accent);font-weight:800;font-size:13px;letter-spacing:-1px}
-.brand strong{display:block;font-size:12px;letter-spacing:.11em;text-transform:uppercase}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px;letter-spacing:.08em}
-.status{padding:10px 14px;border-radius:999px;font-size:11px;color:#53636d;display:flex;align-items:center;gap:8px}
-.dot{width:7px;height:7px;border-radius:50%;background:#4f947b;box-shadow:0 0 0 4px rgba(79,148,123,.12)}
-.panel{position:fixed;z-index:4;left:24px;top:50%;transform:translateY(-42%);width:235px;padding:18px;border-radius:18px}
-.eyebrow{font-size:9px;font-weight:750;letter-spacing:.17em;text-transform:uppercase;color:var(--accent)}
-.panel h1{font-size:21px;line-height:1.18;letter-spacing:-.04em;margin:9px 0 8px;font-weight:650}
-.panel p{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
-.rule{height:1px;background:var(--line);margin:15px 0}
-.metric{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:10px;color:var(--muted)}
-.metric b{font-size:11px;color:var(--ink);font-weight:650}
-.floor-nav{position:fixed;z-index:5;right:24px;top:50%;transform:translateY(-50%);padding:9px;border-radius:17px;display:flex;flex-direction:column;gap:5px}
-.floor-nav button{width:44px;height:42px;border:0;border-radius:11px;background:transparent;color:#5d6a73;font:600 11px system-ui;cursor:pointer;transition:.2s}
-.floor-nav button:hover,.floor-nav button.active{background:#253944;color:white}
+#fallback{position:fixed;inset:0;display:none;overflow:auto;background:linear-gradient(135deg,#e9eeef,#d8e1e2);padding:28px}
+.fallback-wrap{max-width:1100px;margin:20px auto;background:#fbfcfa;border:1px solid white;border-radius:24px;padding:28px;box-shadow:0 20px 70px #21374020}
+.fallback-atrium{height:260px;margin:22px 0;border:10px solid #83999a;background:linear-gradient(90deg,#dbe9e2,#f4f7f1,#cbded5);display:grid;place-items:center;color:#3d6253;font-weight:800;letter-spacing:.14em;text-align:center}
+.fallback-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.fallback-lab{border:1px solid #dbe3e2;border-radius:14px;padding:14px;background:white}
+.fallback-lab b{display:block;margin-bottom:6px}.fallback-lab small{color:#63757b;line-height:1.6}
+.topbar{position:fixed;z-index:8;left:20px;right:20px;top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+.brand,.status,.panel,.floor-nav,.hint,.progress,.record-button{pointer-events:auto;background:var(--glass);border:1px solid rgba(255,255,255,.83);box-shadow:0 12px 36px rgba(24,40,50,.11);backdrop-filter:blur(17px)}
+.brand{display:flex;align-items:center;gap:12px;padding:10px 15px;border-radius:15px}
+.mark{width:35px;height:35px;border:1px solid rgba(154,121,87,.48);border-radius:10px;display:grid;place-items:center;color:var(--accent);font-weight:850;font-size:13px}
+.brand strong{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.brand small{display:block;color:var(--muted);font-size:9px;margin-top:3px;letter-spacing:.075em}
+.status{padding:10px 13px;border-radius:999px;font-size:10px;color:#53656d;display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:#5c9b80;box-shadow:0 0 0 4px rgba(92,155,128,.12)}
+.panel{position:fixed;z-index:6;left:20px;top:50%;transform:translateY(-42%);width:254px;padding:17px;border-radius:18px}
+.eyebrow{font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.panel h1{font-size:20px;line-height:1.17;letter-spacing:-.04em;margin:8px 0;font-weight:700}
+.panel p{font-size:10px;line-height:1.65;color:var(--muted);margin:0}
+.panel .rule{height:1px;background:var(--line);margin:12px 0}
+.panel .metric{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:9px;color:var(--muted)}
+.panel .metric b{font-size:10px;color:var(--ink);font-weight:700;text-align:right}
+.panel .experiment-list{margin:9px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.panel .experiment-list li{font-size:9px;line-height:1.4;color:#455a61;padding-left:17px;position:relative}
+.panel .experiment-list li:before{content:"";position:absolute;left:1px;top:4px;width:7px;height:7px;border:1px solid #9a7957;border-radius:50%}
+.floor-nav{position:fixed;z-index:8;right:20px;top:50%;transform:translateY(-50%);padding:8px;border-radius:16px;display:flex;flex-direction:column;gap:4px}
+.floor-nav button{width:44px;height:42px;border:0;border-radius:10px;background:transparent;color:#5d6b72;font:700 10px system-ui;cursor:pointer;transition:.18s}
+.floor-nav button:hover,.floor-nav button.active{background:#263b43;color:white}
 .floor-nav button span{display:block;font-size:8px;opacity:.72;margin-top:2px}
-.hint{position:fixed;z-index:5;left:50%;bottom:22px;transform:translateX(-50%);padding:10px 16px;border-radius:999px;color:#52616b;font-size:10px;white-space:nowrap}
-.hint b{color:#253944}
-.crosshair{position:fixed;z-index:2;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(25,40,50,.28);pointer-events:none;opacity:.8}
-#start{position:fixed;z-index:8;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,rgba(231,237,240,.84),rgba(215,225,229,.78));backdrop-filter:blur(9px)}
-.start-card{width:min(480px,calc(100vw - 36px));padding:34px;border-radius:24px;background:rgba(250,252,252,.94);border:1px solid white;box-shadow:0 28px 90px rgba(27,43,52,.18)}
-.start-card .eyebrow{margin-bottom:12px}.start-card h2{font-size:30px;letter-spacing:-.05em;line-height:1.05;margin:0 0 12px;font-weight:650}
-.start-card p{font-size:13px;color:#65737c;line-height:1.7;margin:0 0 22px}
-.primary{border:0;border-radius:12px;padding:13px 18px;background:#243944;color:white;font-weight:650;font-size:12px;cursor:pointer}
-.start-foot{font-size:10px;color:#839099;margin-top:14px}
-#notice{position:fixed;z-index:9;left:50%;top:82px;transform:translateX(-50%);background:rgba(31,48,58,.88);color:white;padding:9px 14px;border-radius:10px;font-size:11px;opacity:0;transition:opacity .25s;pointer-events:none}
-.fallback-card{max-width:900px;margin:8vh auto;padding:34px;background:white;border-radius:24px;box-shadow:0 20px 60px #22334418}
-.fallback-atrium{height:360px;margin:24px 0;background:linear-gradient(90deg,#dfe6e8 0 17%,#f8faf9 17% 83%,#dfe6e8 83%);border:12px solid #d0dadd;position:relative;display:flex;align-items:center;justify-content:center}
-.fallback-void{width:48%;height:68%;border:2px solid #9aabb1;background:linear-gradient(135deg,#edf1f1,#dfe7e7);display:grid;place-items:center;color:#687981;font-size:12px;letter-spacing:.1em}
-.fallback-levels{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-around;padding:10px 0}
-.fallback-levels i{height:2px;background:#9aabb1;display:block}
-@media(max-width:700px){.topbar{left:12px;right:12px;top:12px}.brand{padding:9px 11px}.brand strong{font-size:10px}.brand small{font-size:8px}.status{font-size:9px;padding:8px 10px}.panel{left:12px;top:auto;bottom:72px;transform:none;width:min(210px,58vw);padding:13px}.panel h1{font-size:17px}.panel p{font-size:10px}.floor-nav{right:12px}.hint{bottom:14px;font-size:9px;max-width:calc(100vw - 24px);white-space:normal;text-align:center}}
+.hint{position:fixed;z-index:7;left:50%;bottom:16px;transform:translateX(-50%);padding:9px 14px;border-radius:999px;color:#52616b;font-size:9px;white-space:nowrap}
+.hint b{color:#263b43}
+.crosshair{position:fixed;z-index:4;left:50%;top:50%;width:7px;height:7px;border-radius:50%;border:1px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px #31434a66;pointer-events:none;opacity:.9}
+#prompt{position:fixed;z-index:9;left:50%;bottom:62px;transform:translateX(-50%);padding:11px 17px;border-radius:999px;background:rgba(34,55,65,.92);color:white;font-size:11px;font-weight:750;box-shadow:0 8px 25px #0003;display:none;white-space:nowrap;pointer-events:none}
+#notice{position:fixed;z-index:12;left:50%;top:75px;transform:translateX(-50%);max-width:min(560px,calc(100vw - 28px));background:rgba(31,48,58,.92);color:white;padding:10px 15px;border-radius:11px;font-size:10px;line-height:1.5;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}
+.progress{position:fixed;z-index:7;right:20px;bottom:18px;padding:9px 12px;border-radius:12px;font-size:9px;color:#52636b}
+.progress b{color:#263b43}
+.record-button{position:fixed;z-index:8;right:20px;top:78px;border:1px solid white;border-radius:12px;padding:9px 12px;color:#40555f;font-size:9px;font-weight:800;cursor:pointer}
+#records{position:fixed;z-index:20;inset:0;background:rgba(15,32,40,.57);backdrop-filter:blur(8px);display:none;place-items:center;padding:18px}
+#records.open{display:grid}
+.records-card{width:min(640px,100%);max-height:84vh;overflow:auto;background:#f8faf8;border:1px solid white;border-radius:20px;padding:22px;box-shadow:0 28px 90px #0005}
+.records-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.records-head h2{font-size:21px;margin:4px 0 12px}
+.records-head button{border:0;background:#293f48;color:white;border-radius:20px;padding:9px 13px;font-weight:750;cursor:pointer}
+.records-list{display:grid;gap:10px;margin-top:12px}
+.records-lab{border:1px solid #d9e1df;border-radius:12px;background:#fff;padding:11px 13px}
+.records-lab strong{font-size:11px}.records-lab p{font-size:10px;line-height:1.6;color:#63747a;margin:5px 0 0}
+#start{position:fixed;z-index:30;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,rgba(231,237,240,.81),rgba(213,224,226,.77));backdrop-filter:blur(9px)}
+.start-card{width:min(510px,calc(100vw - 34px));padding:32px;border-radius:23px;background:rgba(250,252,251,.96);border:1px solid white;box-shadow:0 28px 90px rgba(27,43,52,.2)}
+.start-card .eyebrow{margin-bottom:11px}.start-card h2{font-size:29px;letter-spacing:-.05em;line-height:1.07;margin:0 0 11px;font-weight:720}
+.start-card p{font-size:12px;color:#65737c;line-height:1.7;margin:0 0 17px}
+.start-facts{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.start-facts span{border:1px solid #dde5e3;border-radius:30px;padding:7px 10px;color:#53666d;font-size:9px}
+.primary{border:0;border-radius:12px;padding:13px 18px;background:#263b43;color:white;font-weight:750;font-size:11px;cursor:pointer}
+.start-foot{font-size:9px;color:#87949a;margin-top:13px;line-height:1.6}
+#resultToast{position:fixed;z-index:18;right:20px;top:122px;width:min(310px,calc(100vw - 40px));padding:13px 15px;border-radius:14px;background:rgba(249,251,249,.96);border:1px solid white;box-shadow:0 15px 40px #1d30351c;display:none}
+#resultToast strong{display:block;font-size:10px;color:#263b43;margin-bottom:4px}
+#resultToast p{font-size:9px;line-height:1.55;color:#5e7076;margin:0}
+@media(max-width:760px){
+ .topbar{left:10px;right:10px;top:10px}.brand{padding:8px 10px}.brand strong{font-size:9px}.brand small{font-size:7px}.status{font-size:8px;padding:8px 9px}
+ .panel{left:10px;top:auto;bottom:76px;transform:none;width:min(235px,61vw);padding:12px}.panel h1{font-size:16px}.panel p{font-size:9px}
+ .floor-nav{right:9px;top:48%;padding:6px}.floor-nav button{width:38px;height:38px}
+ .hint{bottom:10px;font-size:8px;max-width:calc(100vw - 20px);white-space:normal;text-align:center}
+ .progress{right:10px;bottom:53px}.record-button{right:10px;top:62px;padding:8px 9px}
+ #prompt{bottom:92px;font-size:9px;max-width:calc(100vw - 24px);white-space:normal;text-align:center}
+ #resultToast{right:10px;top:108px}
+}
 </style>
 </head>
 <body>
-<canvas id="scene" aria-label="Dört katlı akademik araştırma merkezinin 3 boyutlu iç mekânı"></canvas>
-<div id="fallback"><div class="fallback-card"><div class="eyebrow">Mimari keşif · 01</div><h1>Akademik Araştırma Merkezi</h1><p>3D görüntü bu tarayıcıda başlatılamadı. Sayfa boş bırakılmadı; mimari yerleşim özeti aşağıda gösteriliyor.</p><div class="fallback-atrium"><div class="fallback-levels"><i></i><i></i><i></i></div><div class="fallback-void">MERKEZİ ATRİYUM</div></div><p><b>4 kat · Açık galeri boşluğu · Cam korkuluklar · Karşılama bankosu · Merdiven · Asansör</b></p></div></div>
-<div class="topbar"><div class="brand"><div class="mark">AM</div><div><strong>Akademik Araştırma Merkezi</strong><small>MEME KANSERİ ARAŞTIRMA ENSTİTÜSÜ</small></div></div><div class="status"><i class="dot"></i><span id="statusText">Mimari alan hazır</span></div></div>
-<aside class="panel"><div class="eyebrow">Mimari keşif · Zemin kat</div><h1 id="floorTitle">Karşılama ve atriyum</h1><p id="floorDesc">Geniş dört katlı araştırma yapısı, çok katlı botanik atriyum, 24 araştırma birimi ve geniş ortak alanlar.</p><div class="rule"></div><div class="metric"><span>Yapı</span><b>4 kat</b></div><div class="metric"><span>Merkezi alan</span><b>Açık atriyum</b></div><div class="metric"><span>İç mekân</span><b>Kamusal alan</b></div></aside>
-<nav class="floor-nav" aria-label="Kat seçimi"><button class="active" data-floor="0">G<span>Zemin</span></button><button data-floor="1">01<span>Birinci</span></button><button data-floor="2">02<span>İkinci</span></button><button data-floor="3">03<span>Üçüncü</span></button></nav>
-<div class="crosshair"></div><div class="hint"><b>W ileri · S geri · A/D</b> hareket · <b>Fare</b> bakış · <b>ESC</b> imleci bırak · Sağdaki katlardan geçiş yap</div>
-<div id="start"><div class="start-card"><div class="eyebrow">Akademik Araştırma Merkezi</div><h2>Dört katlı bir yapıyı keşfedin.</h2><p>Geniş karşılama alanı, dört kat boyunca devam eden atriyum, cam galeriler ve doğal ışık. Bu ilk sürüm mimari dolaşıma odaklanır; deney veya laboratuvar uygulaması içermez.</p><button class="primary" id="enter">Merkeze gir</button><div class="start-foot">En iyi deneyim için masaüstü bilgisayar ve klavye-fare önerilir.</div></div></div>
+<canvas id="scene" aria-label="Meme kanseri araştırma merkezinin birinci şahıs üç boyutlu iç mekânı"></canvas>
+<div id="fallback">
+ <div class="fallback-wrap">
+  <div class="eyebrow">Mimari keşif · 01</div>
+  <h1>Meme Kanseri Araştırma Enstitüsü</h1>
+  <p>3B sahne bu tarayıcıda başlatılamadı. Sayfa boş bırakılmadı; birinci kat laboratuvar programı aşağıda görüntüleniyor.</p>
+  <div class="fallback-atrium">DÖRT KAT YÜKSEKLİĞİNDE CAM BOTANİK ATRİYUM</div>
+  <div class="fallback-grid">
+   <div class="fallback-lab"><b>B-201 · Hücre Laboratuvarı</b><small>MCF-7 hücre canlılığı · Hücre sayımı · Koloni oluşumu</small></div>
+   <div class="fallback-lab"><b>B-202 · Moleküler Biyoloji</b><small>DNA kalite kontrolü · RNA kalite kontrolü · RT-qPCR gen ifadesi</small></div>
+   <div class="fallback-lab"><b>B-203 · Genetik</b><small>BRCA1 varyant analizi · BRCA2 varyant analizi · HER2/ERBB2 kopya sayısı</small></div>
+   <div class="fallback-lab"><b>B-204 · Tümör Patolojisi</b><small>H&E · ER/PR immünohistokimya · HER2 immünohistokimya</small></div>
+   <div class="fallback-lab"><b>B-205 · Görüntüleme</b><small>MCF-7 mikroskopisi · Floresan görüntüleme · Dijital tümör görüntüsü analizi</small></div>
+   <div class="fallback-lab"><b>B-206 · İmmünoloji</b><small>CD8 boyama · CD4/FOXP3 boyama · PD-L1 boyama</small></div>
+  </div>
+ </div>
+</div>
+<div class="topbar">
+ <div class="brand"><div class="mark">AM</div><div><strong>Meme Kanseri Araştırma Enstitüsü</strong><small>AKADEMİK ARAŞTIRMA MERKEZİ</small></div></div>
+ <div class="status"><i class="dot"></i><span id="statusText">Birinci kat hazırlanıyor</span></div>
+</div>
+<aside class="panel">
+ <div class="eyebrow" id="panelEyebrow">BİRİNCİ KAT · ARAŞTIRMA ALANI</div>
+ <h1 id="panelTitle">Hücre ve moleküler araştırmalar</h1>
+ <p id="panelDesc">Altı meme kanseri laboratuvarı, üç yönetim alanı ve dört kat boyunca uzanan botanik atriyum.</p>
+ <div class="rule"></div>
+ <div class="metric"><span>Laboratuvar</span><b id="panelMetricLabs">6 aktif oda</b></div>
+ <div class="metric"><span>Deney programı</span><b id="panelMetricExperiments">18 başlık</b></div>
+ <div class="metric"><span>Tamamlanan</span><b id="panelMetricDone">0 / 18</b></div>
+ <ul class="experiment-list" id="panelExperiments"></ul>
+</aside>
+<nav class="floor-nav" aria-label="Kat seçimi">
+ <button data-floor="0">G<span>Zemin</span></button>
+ <button data-floor="1" class="active">01<span>Birinci</span></button>
+ <button data-floor="2">02<span>İkinci</span></button>
+ <button data-floor="3">03<span>Üçüncü</span></button>
+</nav>
+<button class="record-button" id="recordOpen" type="button">Deney kayıtları</button>
+<div class="crosshair"></div>
+<div id="prompt"></div>
 <div id="notice"></div>
+<div id="resultToast"><strong id="resultTitle">Simülasyon sonucu</strong><p id="resultText"></p></div>
+<div class="progress"><b id="progressText">0 / 18</b> deney tamamlandı</div>
+<div class="hint"><b>W ileri · S geri · A/D</b> hareket · <b>Fare</b> bakış · <b>E</b> etkileşim · <b>ESC</b> imleci bırak · <b>1–4</b> kat seçimi</div>
+<div id="records"><div class="records-card"><div class="records-head"><div><div class="eyebrow">ARAŞTIRMA KAYDI</div><h2>Birinci kat deney günlüğü</h2></div><button id="recordClose" type="button">Kapat ✕</button></div><p style="font-size:10px;color:#63747a;line-height:1.6">Tamamlanan aşamalar bu oturumda kaydedilir. Sonuçlar eğitim simülasyonuna ait temsili verilerdir; gerçek hasta veya laboratuvar sonucu değildir.</p><div class="records-list" id="recordsList"></div></div></div>
+<div id="start"><div class="start-card">
+ <div class="eyebrow">DÖRT KATLI ARAŞTIRMA MERKEZİ</div>
+ <h2>Birinci kata geç ve laboratuvarları keşfet.</h2>
+ <p>Ortada dört kat boyunca yükselen cam botanik bahçe, çevresinde araştırma galerileri. Birinci katta altı meme kanseri laboratuvarına girebilir, hazırlık masasından koruyucu ekipmanlarını giyebilir ve üç boyutlu nesnelerle güvenli deney simülasyonlarını tamamlayabilirsin.</p>
+ <div class="start-facts"><span>6 laboratuvar</span><span>18 deney istasyonu</span><span>Yönetim ve toplantı odaları</span><span>Birinci şahıs el modeli</span></div>
+ <button class="primary" id="enter" type="button">Merkeze gir</button>
+ <div class="start-foot">Masaüstü klavye ve fare önerilir. Simülasyonlarda gerçek biyolojik örnek veya klinik veri kullanılmaz.</div>
+</div></div>
 <script src="../akademik-merkez/three.min.js"></script>
 <script>
 (function(){
-'use strict';
-const canvas=document.getElementById('scene'),fallback=document.getElementById('fallback');
-const start=document.getElementById('start'),notice=document.getElementById('notice');
-const floorTitle=document.getElementById('floorTitle'),floorDesc=document.getElementById('floorDesc'),statusText=document.getElementById('statusText');
-const descriptions=[
-['Ana giriş · Büyük atriyum','Geniş karşılama salonu, çok katlı botanik bahçesi, dinlenme adaları ve araştırma merkezinin ana dolaşım omurgası.'],
-['Hücre ve doku araştırmaları','Hücre biyolojisi, histoloji, dijital patoloji, organoid, tümör mikroçevresi ve biyobanka birimleri.'],
-['Moleküler araştırmalar','Genetik, BRCA, RNA, protein, epigenetik ve hücresel mekanizma araştırma birimleri.'],
-['İleri araştırma ve analiz','İmmünoloji, metastaz, ilaç keşfi, tedavi direnci, yapay zekâ ve biyobelirteç araştırma birimleri.']
-];
-function say(s){notice.textContent=s;notice.style.opacity='1';clearTimeout(say.t);say.t=setTimeout(()=>notice.style.opacity='0',1700)}
-function setFloor(n){n=Math.max(0,Math.min(3,n));floorTitle.textContent=descriptions[n][0];floorDesc.textContent=descriptions[n][1];document.querySelectorAll('[data-floor]').forEach(b=>b.classList.toggle('active',Number(b.dataset.floor)===n));statusText.textContent=['Zemin kat','Birinci kat','İkinci kat','Üçüncü kat'][n]+' · Görünüm';if(window.__setFloor)window.__setFloor(n)}
-document.querySelectorAll('[data-floor]').forEach(b=>b.addEventListener('click',()=>setFloor(Number(b.dataset.floor))));
-if(!window.THREE){fallback.style.display='block';canvas.style.display='none';statusText.textContent='Mimari yerleşim görünümü';start.style.display='none';return}
-try{
-const T=window.THREE;
-const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
-renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
-const scene=new T.Scene();scene.background=new T.Color(0xdce5e7);scene.fog=new T.Fog(0xdce5e7,48,115);
-const camera=new T.PerspectiveCamera(72,innerWidth/innerHeight,.1,220);camera.position.set(0,1.7,25);
-scene.add(new T.HemisphereLight(0xf7fbff,0x788780,2.0));
-const sun=new T.DirectionalLight(0xfff0d9,2.7);sun.position.set(-22,34,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-42;sun.shadow.camera.right=42;sun.shadow.camera.top=42;sun.shadow.camera.bottom=-42;scene.add(sun);
-const fill=new T.DirectionalLight(0xd8eaff,1.1);fill.position.set(25,18,-28);scene.add(fill);
-const mat=(c,r=.72,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const floorMat=mat(0xc9c9c1,.32),wall=mat(0xe9ece9),white=mat(0xf7f7f1),stone=mat(0xb9bfbd,.48),oak=mat(0x987653,.48),dark=mat(0x34444a,.48),metal=mat(0x89999d,.3,.68),leafMats=[mat(0x537764),mat(0x789276),mat(0x9ba77b),mat(0x416b5a)],soil=mat(0x51483d),glass=new T.MeshPhysicalMaterial({color:0xc8e1e6,roughness:.12,metalness:.08,transparent:true,opacity:.28,transmission:.25,thickness:.12}),fabric=mat(0xb9b4a8);
-const box=(w,h,d,m,x,y,z,sh=true)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;scene.add(o);return o};
-const cyl=(rt,rb,h,m,x,y,z)=>{const o=new T.Mesh(new T.CylinderGeometry(rt,rb,h,16),m);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o};
-const levels=[0,5.2,10.4,15.6],H=5.2,W=54,D=46,voidW=18,voidD=16;
-box(W,.42,D,floorMat,0,-.25,0);
-box(W,.3,D,white,0,20.95,0);
-// four full-height corner cores, facade, and open atrium ring
-for(let i=0;i<4;i++){
- const y=levels[i];
- if(i>0){
-  // perimeter floor plates leave a broad 18 x 16 m atrium void
-  box((W-voidW)/2,.28,D,white,-(W+voidW)/4,y,0);
-  box((W-voidW)/2,.28,D,white,(W+voidW)/4,y,0);
-  box(voidW,.28,(D-voidD)/2,white,0,y,-(D+voidD)/4);
-  box(voidW,.28,(D-voidD)/2,white,0,y,(D+voidD)/4);
- }
- // exterior walls and glazed front elevation
- box(.38,H,D,wall,-W/2,y+H/2,0);box(.38,H,D,wall,W/2,y+H/2,0);
- box(W,H,.38,wall,0,y+H/2,-D/2);
- box(W,H,.34,wall,0,y+H/2,D/2);
- for(let x=-24;x<=24;x+=8){box(.5,H,.5,white,x,y+H/2,D/2-.05);box(7.4,3.9,.12,glass,x+4,y+2.7,D/2-.08)}
- // atrium edge balustrades, continuous around the opening
- if(i>0){
-  for(let z of [-voidD/2,voidD/2]){box(voidW,.12,.22,metal,0,y+.68,z);box(voidW,.08,.22,glass,0,y+1.24,z);for(let x=-8;x<=8;x+=1)box(.045,.58,.045,metal,x,y+.98,z,false)}
-  for(let x of [-voidW/2,voidW/2]){box(.22,.12,voidD,metal,x,y+.68,0);box(.22,.08,voidD,glass,x,y+1.24,0);for(let z=-7;z<=7;z+=1)box(.045,.58,.045,metal,x,y+.98,z,false)}
- }
-}
-// Room wings: six spacious research suites per floor, 24 named units in total.
-// Room partitions form two outer wings; the central corridor remains open to the atrium.
-const roomNames=[
-['Hücre Biyolojisi','Histoloji ve Doku','Dijital Patoloji','Organoid ve 3D Modeller','Tümör Mikroçevresi','Biyobanka ve Numune'],
-['Meme Kanseri Genetiği','BRCA1–BRCA2','RNA ve Gen İfadesi','Protein ve Sinyal Yolları','Epigenetik Araştırmalar','Hücresel Mekanizmalar'],
-['Hücre Göçü ve İnvazyon','Metastaz Araştırmaları','Tümör İmmünolojisi','Anjiyogenez','Kanser Kök Hücreleri','Molekül Keşfi'],
-['Tedavi Direnci','Yapay Zekâ ve Patoloji','Kişiselleştirilmiş Tıp','Biyobelirteç Araştırmaları','İlaç Geliştirme','Klinik Veri ve Biyoistatistik']
-];
-function sign(text,x,y,z){
- const c=document.createElement('canvas');c.width=512;c.height=128;const q=c.getContext('2d');q.fillStyle='#263b43';q.fillRect(0,0,512,128);q.fillStyle='#f5f6f2';q.font='600 27px Arial';q.textAlign='center';q.fillText(text.toLocaleUpperCase('tr-TR'),256,78);
- const tex=new T.CanvasTexture(c);const s=new T.Sprite(new T.SpriteMaterial({map:tex}));s.position.set(x,y,z);s.scale.set(4.4,1.1,1);scene.add(s);
-}
-for(let f=1;f<4;f++){
- const y=levels[f];
- // Three suites along each outer side; partitions and doors face the main circulation.
- for(let side of [-1,1]){
-  const z=side*19.3;
-  for(let j=0;j<3;j++){
-   const x=-17+j*17;
-   box(15.8,3.55,.22,wall,x,y+1.78,z);
-   box(.22,3.55,8.2,wall,x-7.9,y+1.78,side*15.2);
-   box(.22,3.55,8.2,wall,x+7.9,y+1.78,side*15.2);
-   box(2.0,2.65,.12,oak,x,y+1.32,side*15.1);
-   box(2.2,.42,.12,dark,x,y+3.08,side*15.0);
-   sign(roomNames[f-1][(side===-1?0:3)+j],x,y+3.35,side*14.85);
-   // interior desks and seating, visible from the open door zone
-   for(let dx of [-4.6,4.6]){box(2.3,.12,1.15,oak,x+dx,y+1.05,side*18.2);box(.12,.9,.12,metal,x+dx-1,y+.52,side*18.2);box(.12,.9,.12,metal,x+dx+1,y+.52,side*18.2)}
-   box(1.15,.5,.12,fabric,x,y+.55,side*18.1);
-  }
- }
-}
-// Ground floor welcome lounge, reception, auditorium-style gathering and café seating
-box(8,.95,1.8,dark,0,.72,-16.7);box(8.2,.13,1.95,oak,0,1.27,-16.7);
-box(13,4.2,.28,white,0,2.25,-22.3);
-sign('Meme Kanseri Araştırma Enstitüsü',0,3.55,-22.0);
-for(let x of [-16,-11,11,16])for(let z of [-17,-11,11,17]){
- cyl(.72,.82,.22,oak,x,.12,z);cyl(.64,.64,.1,leafMats[1],x,.29,z);
-}
-function bench(x,z,rot=0){const g=new T.Group();const seat=new T.Mesh(new T.BoxGeometry(3,.2,.85),oak);seat.position.y=.55;g.add(seat);const back=new T.Mesh(new T.BoxGeometry(3,.85,.14),fabric);back.position.set(0,1,-.35);g.add(back);g.position.set(x,0,z);g.rotation.y=rot;scene.add(g)}
-bench(-17,2,Math.PI/2);bench(17,2,-Math.PI/2);bench(-17,8,Math.PI/2);bench(17,8,-Math.PI/2);
-for(let x of [-8,8]){box(3,.72,1.2,oak,x,.38,-8);for(let dx of [-1,1])cyl(.12,.12,.8,metal,x+dx,.4,-8)}
-// multi-layer botanical atrium: clustered shrubs, varied broadleaf plants, palms and hanging greenery
-function leaf(x,y,z,scale,rotation,material){const o=new T.Mesh(new T.SphereGeometry(1,10,8),material);o.scale.set(.24*scale,.075*scale,.62*scale);o.position.set(x,y,z);o.rotation.set(.2,rotation,.45);o.castShadow=true;scene.add(o)}
-function plantCluster(x,z,scale=1){
- cyl(1.2*scale,1.35*scale,.45,stone,x,.22,z);cyl(1.08*scale,1.08*scale,.18,soil,x,.5,z);
- for(let k=0;k<4;k++){const a=k*Math.PI/2+.4;const h=(1.3+Math.random()*.9)*scale;const px=x+Math.cos(a)*.38*scale,pz=z+Math.sin(a)*.38*scale;cyl(.045*scale,.08*scale,h*.6,greenMat(),px,.5+h*.3,pz);for(let n=0;n<6;n++){const ang=a+n*1.047;leaf(px+Math.cos(ang)*.3*scale,.62+h*.52,pz+Math.sin(ang)*.3*scale,(.9+Math.random()*.5)*scale,ang,leafMats[(k+n)%leafMats.length])}}
-}
-function greenMat(){return leafMats[1]}
-function palm(x,z,s=1){
- cyl(.12*s,.2*s,3.2*s,oak,x,1.6*s,z);
- for(let i=0;i<9;i++){const a=i*Math.PI*2/9;const l=new T.Mesh(new T.ConeGeometry(.22*s,2.4*s,7),leafMats[i%4]);l.position.set(x+Math.cos(a)*.78*s,3.1*s,z+Math.sin(a)*.78*s);l.rotation.z=-Math.cos(a)*.9;l.rotation.x=Math.sin(a)*.9;scene.add(l)}
-}
-plantCluster(-5,-3,1.2);plantCluster(5,-3,1.1);plantCluster(-5,4,1.0);plantCluster(5,4,1.25);palm(-2,1,1.1);palm(2,2,.9);
-for(let i=0;i<18;i++){const x=-8+Math.random()*16,z=-6+Math.random()*12; if(Math.abs(x)>4.5||Math.abs(z)>3.5)plantCluster(x,z,.34+Math.random()*.25)}
-// hanging botanical vines from upper gallery edges
-for(let f=1;f<4;f++)for(let x=-7;x<=7;x+=2){const vine=new T.Mesh(new T.CylinderGeometry(.018,.025,1.4+(x%3)*.15,6),leafMats[1]);vine.position.set(x,levels[f]+3.8,-8.1);scene.add(vine);for(let k=0;k<4;k++)leaf(x+Math.sin(k)*.2,levels[f]+3.1-k*.25,-8.1,.42,k,leafMats[k%4])}
-// Wide sculptural stairs on both atrium sides, with landings
-function stairs(x,z,base,dir=1){const count=22,run=8.8,rise=H/count;for(let i=0;i<count;i++){const h=(i+1)*rise;box(4.2,h,run/count+.04,stone,x,base+h/2,z+dir*i*run/count)}box(4.5,.2,1.8,white,x,base+H+.08,z+dir*(run+.85))}
-for(let f=0;f<3;f++){stairs(-21,-5,levels[f],1);stairs(21,-5,levels[f],1)}
-// two glass lifts, four landings
-for(let x of [-23,23]){box(3.4,20.5,.3,glass,x,10.25,-18.7);box(3.4,20.5,.3,glass,x,10.25,-22);for(let f=0;f<4;f++){box(1.3,2.6,.12,metal,x,levels[f]+1.35,-18.45);sign('Asansör',x,levels[f]+3.2,-18.2)}}
-// Human-scale figures: reception staff and visitors, understated and non-cartoonish
-const skin=mat(0xb98569),shirts=[mat(0x536b72),mat(0x8c7561),mat(0x536452),mat(0x65758a)],pants=mat(0x303c43);
-function person(x,z,scale=1,shirt=shirts[0],rot=0){
- const g=new T.Group();
- const torso=new T.Mesh(new T.CapsuleGeometry(.24,.66,4,8),shirt);torso.position.y=1.22;g.add(torso);
- const head=new T.Mesh(new T.SphereGeometry(.17,12,10),skin);head.position.y=1.9;g.add(head);
- const hair=new T.Mesh(new T.SphereGeometry(.175,10,8),dark);hair.scale.set(1, .55,1);hair.position.y=2.0;g.add(hair);
- for(let s of [-1,1]){const arm=new T.Mesh(new T.CapsuleGeometry(.075,.48,4,7),shirt);arm.position.set(s*.31,1.25,0);arm.rotation.z=s*.16;g.add(arm);const leg=new T.Mesh(new T.CapsuleGeometry(.09,.55,4,7),pants);leg.position.set(s*.13,.48,0);g.add(leg)}
- g.position.set(x,0,z);g.scale.setScalar(scale);g.rotation.y=rot;scene.add(g)
-}
-person(-2,-14,1,shirts[0],Math.PI);person(3,-13,.98,shirts[2],-.4);person(-13,1,1.02,shirts[1],Math.PI/2);person(13,5,1,shirts[3],-Math.PI/2);
-for(let f=1;f<4;f++){person(-18,0,.98,shirts[f%4],Math.PI/2);person(18,4,.98,shirts[(f+1)%4],-Math.PI/2)}
-// Skylight, roof ribs, columns and architectural lighting
-box(19,.18,17,glass,0,20.72,0);for(let p=-8;p<=8;p+=2){box(.06,.12,17,metal,p,20.84,0,false);box(19,.12,.06,metal,0,20.84,p,false)}
-for(let y of levels)for(let x of [-25,25])for(let z of [-21,21])cyl(.24,.28,H,white,x,y+H/2,z);
-for(let x=-10;x<=10;x+=.5)box(.045,4.1,.12,oak,x,2.05,-22.05,false);
-// floor indicators
-for(let f=1;f<4;f++)sign('KAT '+f,0,levels[f]+3.8,0);
-// first-person navigation, corrected forward/back direction
-let yaw=0,pitch=0,locked=false,currentFloor=0;const keys={};const move=new T.Vector3();
+"use strict";
+const canvas=document.getElementById("scene"),fallback=document.getElementById("fallback"),start=document.getElementById("start");
+const promptEl=document.getElementById("prompt"),notice=document.getElementById("notice"),statusText=document.getElementById("statusText");
+const panelEyebrow=document.getElementById("panelEyebrow"),panelTitle=document.getElementById("panelTitle"),panelDesc=document.getElementById("panelDesc");
+const panelMetricLabs=document.getElementById("panelMetricLabs"),panelMetricExperiments=document.getElementById("panelMetricExperiments"),panelMetricDone=document.getElementById("panelMetricDone");
+const resultToast=document.getElementById("resultToast"),resultTitle=document.getElementById("resultTitle"),resultText=document.getElementById("resultText");
+const progressText=document.getElementById("progressText"),records=document.getElementById("records"),recordsList=document.getElementById("recordsList");
+const THREE=window.THREE;
+if(!THREE){fallback.style.display="block";canvas.style.display="none";start.style.display="none";statusText.textContent="3B yerine içerik görünümü";return;}
+function say(message){notice.textContent=message;notice.style.opacity="1";clearTimeout(say.timer);say.timer=setTimeout(()=>notice.style.opacity="0",2600);}
+function showResult(title,text){resultTitle.textContent=title;resultText.textContent=text;resultToast.style.display="block";clearTimeout(showResult.timer);showResult.timer=setTimeout(()=>resultToast.style.display="none",7200);}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===canvas;statusText.textContent=locked?'Serbest dolaşım aktif':'Mimari alan hazır';if(locked)start.style.display='none'});
-document.addEventListener('mousemove',e=>{if(!locked)return;yaw-=e.movementX*.0022;pitch=clamp(pitch-e.movementY*.0018,-1.15,1.15);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch});
-canvas.addEventListener('click',()=>{if(!locked&&start.style.display==='none')canvas.requestPointerLock?.()});
-document.addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault()});
-document.addEventListener('keyup',e=>keys[e.code]=false);
-window.__setFloor=function(n){currentFloor=n;camera.position.set(0,levels[n]+1.7,24);yaw=0;pitch=0;camera.rotation.set(0,0,0);if(locked)document.exitPointerLock();say(['Zemin kata geçildi','Birinci kata geçildi','İkinci kata geçildi','Üçüncü kata geçildi'][n])};
-document.getElementById('enter').addEventListener('click',()=>{start.style.display='none';canvas.requestPointerLock?.()});
-const clock=new T.Clock();
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(locked){
- const forwardAmount=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
- const sideAmount=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
- move.set(0,0,0);
- const forward=new T.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
- const right=new T.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
- const speed=keys.ShiftLeft?8:5.2;
- move.addScaledVector(forward,forwardAmount).addScaledVector(right,sideAmount);
- if(move.lengthSq()>0){move.normalize();camera.position.addScaledVector(move,speed*dt)}
- camera.position.x=clamp(camera.position.x,-25,25);camera.position.z=clamp(camera.position.z,-21,21);
- camera.position.y=levels[currentFloor]+1.7;
- }renderer.render(scene,camera)}
-window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6))});
-animate();statusText.textContent='Genişletilmiş 3D mimari yüklendi';
-}catch(err){console.error(err);canvas.style.display='none';fallback.style.display='block';statusText.textContent='Mimari yerleşim görünümü';start.style.display='none'}
+const levels=[0,5.2,10.4,15.6],FLOOR_H=5.2,BUILD_W=54,BUILD_D=46;
+const labData=[
+ {id:"B-201",name:"Meme Kanseri Hücre Laboratuvarı",short:"Hücre biyolojisi",side:-1,z:-15,experiments:[
+  {name:"MCF-7 hücre canlılığı ölçümü",item:"Temsili hücre plakası",device:"Mikroplaka okuyucu",result:"Temsili eğitim verisi: karşılaştırma gruplarının hücre canlılığı değerleri aynı ölçekte görüntülendi. Bu değerler gerçek MCF-7 ölçümü değildir."},
+  {name:"Meme kanseri hücre sayımı",item:"Hücre sayım kartı",device:"Dijital sayım istasyonu",result:"Temsili eğitim verisi: görüntü alanında 126 model hücre işaretlendi. Gerçek örnek sayımı veya biyolojik sonuç değildir."},
+  {name:"Koloni oluşumu deneyi",item:"Koloni modeli plakası",device:"Koloni görüntüleme ünitesi",result:"Temsili eğitim verisi: görüntüde 18 model koloni sayıldı. Koloni görüntüsü ve sayısı örnek amaçlı üretilmiştir."}
+ ]},
+ {id:"B-202",name:"Meme Kanseri Moleküler Biyoloji Laboratuvarı",short:"Moleküler biyoloji",side:1,z:-15,experiments:[
+  {name:"DNA izolasyonu ve kalite kontrolü",item:"Temsili DNA tüpü",device:"Nükleik asit kalite analizörü",result:"Temsili eğitim verisi: DNA örneği için miktar ve saflık göstergeleri raporlandı. Gerçek numune ölçümü değildir."},
+  {name:"RNA izolasyonu ve kalite kontrolü",item:"Temsili RNA tüpü",device:"RNA bütünlük analizörü",result:"Temsili eğitim verisi: RNA bütünlüğü göstergesi ve örnek kalite sınıfı görüntülendi. Gerçek biyolojik ölçüm değildir."},
+  {name:"RT-qPCR ile gen ifadesi ölçümü",item:"Gen ifade paneli kartı",device:"Gerçek zamanlı PCR simülatörü",result:"Temsili eğitim verisi: ESR1, PGR, ERBB2 ve MKI67 için göreceli ifade grafiği oluşturuldu. Klinik test veya gerçek gen ifadesi sonucu değildir."}
+ ]},
+ {id:"B-203",name:"Meme Kanseri Genetik Laboratuvarı",short:"Genetik",side:-1,z:0,experiments:[
+  {name:"BRCA1 varyant analizi",item:"BRCA1 sanal varyant kartı",device:"Dizi analizi görüntüleyicisi",result:"Temsili eğitim verisi: BRCA1 sanal dizisindeki farklılık işaretlendi. Varyantın klinik sınıflandırması veya kişisel genetik sonucu değildir."},
+  {name:"BRCA2 varyant analizi",item:"BRCA2 sanal varyant kartı",device:"Genetik veri analiz ünitesi",result:"Temsili eğitim verisi: BRCA2 örnek dizisinde bir varyant kaydı bulundu. Klinik anlamı bu simülasyondan çıkarılamaz."},
+  {name:"HER2 / ERBB2 gen kopya sayısı analizi",item:"ERBB2 sinyal kartı",device:"Gen kopya sayısı analizörü",result:"Temsili eğitim verisi: ERBB2 sinyal yoğunluğu için örnek bir kopya sayısı profili oluşturuldu. Hasta sonucu veya tanı değildir."}
+ ]},
+ {id:"B-204",name:"Meme Tümörü Patoloji Laboratuvarı",short:"Tümör patolojisi",side:1,z:0,experiments:[
+  {name:"Meme dokusu H&E boyama incelemesi",item:"Hazır H&E doku lamı",device:"Patoloji mikroskobu",result:"Hazır eğitim preparatında doku mimarisi işaretlendi. Bu inceleme tanı koymaz ve gerçek hasta örneği içermez."},
+  {name:"ER / PR immünohistokimyasal boyama",item:"ER / PR eğitim lamı",device:"İmmünohistokimya görüntüleyicisi",result:"Temsili boyanma görüntüsünde ER ve PR işaretleri ayrı ayrı değerlendirildi. Klinik reseptör sonucu değildir."},
+  {name:"HER2 immünohistokimyasal boyama",item:"HER2 eğitim lamı",device:"Doku boyama görüntüleyicisi",result:"Hazır eğitim görüntüsünde HER2 boyanma örüntüsü sınıflandırıldı. Gerçek klinik skor veya tedavi kararı değildir."}
+ ]},
+ {id:"B-205",name:"Meme Kanseri Görüntüleme Laboratuvarı",short:"Hücresel görüntüleme",side:-1,z:15,experiments:[
+  {name:"MCF-7 hücre mikroskopisi",item:"MCF-7 eğitim lamı",device:"Ters mikroskop",result:"Temsili görüntüde hücre sınırları ve çekirdekler işaretlendi. Görüntü gerçek hücre kültüründen alınmamıştır."},
+  {name:"Floresan görüntüleme deneyi",item:"Floresan işaretli lam",device:"Floresan mikroskop",result:"Temsili görüntüde floresan sinyallerin konumu ve dağılımı gösterildi. Gerçek örnek ölçümü değildir."},
+  {name:"Dijital tümör görüntüsü analizi",item:"Dijital doku görüntüsü kartı",device:"Dijital patoloji tarayıcısı",result:"Örnek görüntüde tümör alanı maskesi ve hücre çekirdeği işaretleri üretildi. Otomatik çıktı tanı yerine geçmez."}
+ ]},
+ {id:"B-206",name:"Meme Kanseri İmmünoloji Laboratuvarı",short:"Kanser immünolojisi",side:1,z:15,experiments:[
+  {name:"CD8 immün boyama incelemesi",item:"CD8 eğitim doku lamı",device:"İmmün boyama mikroskobu",result:"Temsili görüntüde CD8 pozitif hücre işaretleri sayıldı ve dağılımı gösterildi. Gerçek hasta dokusu sonucu değildir."},
+  {name:"CD4 / FOXP3 boyama incelemesi",item:"CD4–FOXP3 eğitim lamı",device:"Çoklu belirteç görüntüleyicisi",result:"Hazır eğitim görüntüsünde CD4 ve FOXP3 etiketleri ayrı ayrı işaretlendi. Klinik bağışıklık profili değildir."},
+  {name:"PD-L1 immünohistokimyasal boyama",item:"PD-L1 eğitim doku lamı",device:"PD-L1 görüntüleme ünitesi",result:"Temsili görüntüde PD-L1 boyanma dağılımı sınıflandırıldı. Gerçek klinik skor veya tedavi yönlendirmesi değildir."}
+ ]}
+];
+const nextFloorLabs=[
+ ["B-301","Kanser Farmakolojisi Laboratuvarı"],["B-302","İlaç Geliştirme Laboratuvarı"],["B-303","Doğal Bileşikler Laboratuvarı"],
+ ["B-304","Tedavi Direnci Laboratuvarı"],["B-305","Hedefe Yönelik Tedaviler Laboratuvarı"],["B-306","Translasyonel Onkoloji Laboratuvarı"]
+];
+const advancedLabs=[
+ ["B-401","Biyoinformatik Laboratuvarı"],["B-402","Proteomik Laboratuvarı"],["B-403","Biyokimya Laboratuvarı"],
+ ["B-404","Kanser Metabolizması Laboratuvarı"],["B-405","Biyobelirteç Laboratuvarı"],["B-406","Yapay Zekâ ve Kanser Analizi Laboratuvarı"]
+];
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xdbe4e5);scene.fog=new THREE.Fog(0xdbe4e5,52,118);
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.08,220);camera.position.set(0,levels[1]+1.68,19);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+scene.add(new THREE.HemisphereLight(0xf7fbff,0x718078,2.05));
+const sunlight=new THREE.DirectionalLight(0xfff1da,2.65);sunlight.position.set(-22,32,26);sunlight.castShadow=true;sunlight.shadow.mapSize.set(2048,2048);sunlight.shadow.camera.left=-42;sunlight.shadow.camera.right=42;sunlight.shadow.camera.top=42;sunlight.shadow.camera.bottom=-42;scene.add(sunlight);
+const fillLight=new THREE.DirectionalLight(0xd9e9ed,1.15);fillLight.position.set(25,18,-28);scene.add(fillLight);
+const point=new THREE.PointLight(0xe3f2ee,38,44);point.position.set(0,18,0);scene.add(point);
+const mat=(color,roughness=.65,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const M={
+ floor:mat(0xc7c9c5,.28),stone:mat(0xd7d9d3,.34),wall:mat(0xe8ece8,.72),white:mat(0xf7f8f3,.5),
+ oak:mat(0x927553,.48),oakLight:mat(0xb2936c,.48),dark:mat(0x34474d,.45),metal:mat(0x849499,.32,.62),
+ cabinet:mat(0xd7dedf,.48),fabric:mat(0xb8b9b1,.88),skin:mat(0xc58f75,.62),hair:mat(0x3c3937,.8),
+ leaf:[mat(0x426d59,.84),mat(0x5f8468,.84),mat(0x78946e,.84),mat(0x9ba77a,.84),mat(0x315d4c,.84)],
+ soil:mat(0x463e34,.96),rock:mat(0x4c5551,.88),black:mat(0x202a2a,.26,.16),
+ glass:new THREE.MeshPhysicalMaterial({color:0xc7e1e5,roughness:.12,metalness:.08,transparent:true,opacity:.20,transmission:.25,thickness:.12,side:THREE.DoubleSide}),
+ water:new THREE.MeshPhysicalMaterial({color:0x98cbd0,roughness:.11,metalness:.12,transparent:true,opacity:.24,side:THREE.DoubleSide}),
+ waterLine:new THREE.MeshBasicMaterial({color:0xc9edf0,transparent:true,opacity:.22}),
+ board:mat(0x34474d,.46),coat:mat(0xf0f2ee,.88),glove:mat(0x68a8c3,.34),shirt:mat(0xcac9bf,.82)
+};
+function box(parent,w,h,d,material,x,y,z,cast=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;parent.add(o);return o}
+function cylinder(parent,rt,rb,h,material,x,y,z,segments=20){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,segments),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function sphere(parent,rx,ry,rz,material,x,y,z){const o=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),material);o.scale.set(rx,ry,rz);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
+function textPlane(parent,text,w,h,x,y,z,rotationY=0,bg="#30454c",fg="#f7f8f3",fontSize=32){
+ const c=document.createElement("canvas");c.width=768;c.height=192;const ctx=c.getContext("2d");ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);
+ ctx.fillStyle=fg;ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="700 "+fontSize+"px Arial";
+ const words=String(text).split(" ");let lines=[],line="";
+ words.forEach(word=>{const t=line?line+" "+word:word;if(ctx.measureText(t).width>690&&line){lines.push(line);line=word}else line=t});if(line)lines.push(line);
+ const lineH=44,startY=96-(lines.length-1)*lineH/2;lines.slice(0,3).forEach((v,i)=>ctx.fillText(v,384,startY+i*lineH));
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide,transparent:true}));mesh.position.set(x,y,z);mesh.rotation.y=rotationY;parent.add(mesh);return mesh;
+}
+function makeFloor(y,level){
+ if(level===0){box(scene,BUILD_W,.42,BUILD_D,M.floor,0,y-.25,0);return;}
+ const vW=18,vD=16;
+ box(scene,(BUILD_W-vW)/2,.28,BUILD_D,M.white,-(BUILD_W+vW)/4,y,0);
+ box(scene,(BUILD_W-vW)/2,.28,BUILD_D,M.white,(BUILD_W+vW)/4,y,0);
+ box(scene,vW,.28,(BUILD_D-vD)/2,M.white,0,y,-(BUILD_D+vD)/4);
+ box(scene,vW,.28,(BUILD_D-vD)/2,M.white,0,y,(BUILD_D+vD)/4);
+ // glass balustrades facing the central garden
+ const railMat=new THREE.MeshPhysicalMaterial({color:0xc9d9d9,transparent:true,opacity:.25,roughness:.18,metalness:.12});
+ for(const z of [-vD/2,vD/2]){box(scene,vW,.11,.16,M.metal,0,y+.72,z);box(scene,vW,.07,.08,railMat,0,y+1.15,z);for(let x=-8;x<=8;x+=1.4)box(scene,.035,.55,.045,M.metal,x,y+.99,z,false);}
+ for(const x of [-vW/2,vW/2]){box(scene,.16,.11,vD,M.metal,x,y+.72,0);box(scene,.08,.07,vD,railMat,x,y+1.15,0);for(let z=-7;z<=7;z+=1.4)box(scene,.045,.55,.035,M.metal,x,y+.99,z,false);}
+}
+for(let f=0;f<4;f++){
+ const y=levels[f];makeFloor(y,f);
+ box(scene,.38,FLOOR_H,BUILD_D,M.wall,-BUILD_W/2,y+FLOOR_H/2,0);
+ box(scene,.38,FLOOR_H,BUILD_D,M.wall,BUILD_W/2,y+FLOOR_H/2,0);
+ box(scene,BUILD_W,FLOOR_H,.38,M.wall,0,y+FLOOR_H/2,-BUILD_D/2);
+ // front glazed facade
+ box(scene,BUILD_W,FLOOR_H,.32,M.wall,0,y+FLOOR_H/2,BUILD_D/2);
+ for(let x=-24;x<=24;x+=8){
+  box(scene,.32,FLOOR_H,.42,M.white,x,y+FLOOR_H/2,BUILD_D/2-.03);
+  box(scene,7.65,3.95,.10,M.glass,x+4,y+2.7,BUILD_D/2-.06);
+ }
+ // rear clerestory glass panels
+ for(let x=-22;x<=22;x+=7.3)box(scene,6.8,2.35,.08,M.glass,x,y+3.65,-BUILD_D/2+.22);
+}
+ // Roof and broad skylight over the atrium
+box(scene,19,.18,17,M.glass,0,20.9,0,false);
+for(let p=-8;p<=8;p+=2){box(scene,.07,.12,17,M.metal,p,21.02,0,false);box(scene,19,.12,.07,M.metal,0,21.02,p,false);}
+for(let f=0;f<4;f++)for(const x of [-25.2,25.2])for(const z of [-21.3,21.3])cylinder(scene,.23,.27,FLOOR_H,M.white,x,levels[f]+FLOOR_H/2,z,18);
+// Facade entry doors
+for(const x of [-2.2,2.2])box(scene,2.0,3.3,.10,M.glass,x,1.65,22.78);
+box(scene,9,.25,.38,M.oak,0,.12,20.4);
+textPlane(scene,"MEME KANSERİ ARAŞTIRMA ENSTİTÜSÜ",7.5,.85,0,3.55,22.65,0,"#293f47","#f5f6ef",27);
+
+// Central glass botanical conservatory, spanning four floors like the supplied reference.
+const garden=new THREE.Group();scene.add(garden);
+const glassX=8.25,glassZ=7.25;
+for(const x of [-glassX,glassX]){
+ box(garden,.12,20.6,glassZ*2,M.glass,x,10.3,0,false);
+ box(garden,.22,20.6,.22,M.metal,x,10.3,-glassZ,false);
+ box(garden,.22,20.6,.22,M.metal,x,10.3,glassZ,false);
+}
+for(const z of [-glassZ,glassZ])box(garden,glassX*2,.12,20.6,M.glass,0,10.3,z,false);
+for(const x of [-glassX,glassX])for(const z of [-glassZ,glassZ])cylinder(garden,.1,.13,20.6,M.metal,x,10.3,z,12);
+box(garden,15.7,.32,13.6,M.black,0,.18,0);
+box(garden,14.9,.12,12.8,M.soil,0,.4,0);
+for(let x=-7.2;x<=7.2;x+=1.2)for(let z=-6.2;z<=6.2;z+=1.2){if((Math.abs(x)>5.5&&Math.abs(z)>5.0)||((Math.round(x*10)+Math.round(z*10))%4===0))sphere(garden,.11,.08,.12,M.rock,x,.49,z);}
+function leaf(parent,x,y,z,scale,angle,material,tilt=0){
+ const o=sphere(parent,.12*scale,.055*scale,.58*scale,material,x,y,z);o.rotation.y=angle;o.rotation.x=tilt;o.rotation.z=Math.sin(angle)*-.22;return o;
+}
+function broadPlant(parent,x,y,z,scale,seed){
+ const stem=cylinder(parent,.035*scale,.055*scale,1.25*scale,M.leaf[(seed+1)%M.leaf.length],x,y+.62*scale,z,10);
+ stem.rotation.z=(seed%2?.12:-.12);
+ for(let k=0;k<9;k++){const a=(k/9)*Math.PI*2+seed*.25;const len=(.85+((k*7+seed)%5)*.12)*scale;leaf(parent,x+Math.cos(a)*len*.52,y+scale*(.55+(k%3)*.2),z+Math.sin(a)*len*.52,scale*(.85+(k%2)*.15),a,M.leaf[(k+seed)%M.leaf.length],(k%2?.16:-.12));}
+}
+function palm(parent,x,y,z,scale,seed){
+ const trunk=cylinder(parent,.12*scale,.19*scale,4.6*scale,M.oak,x,y+2.3*scale,z,14);trunk.rotation.z=(seed%2?.06:-.06);
+ for(let k=0;k<11;k++){const a=k*Math.PI*2/11+seed*.2;const len=(2.1+(k%3)*.25)*scale;const midX=x+Math.cos(a)*len*.48,midZ=z+Math.sin(a)*len*.48;const l=leaf(parent,midX,y+4.25*scale,z+Math.sin(a)*len*.45,scale*1.4,a,M.leaf[(k+seed)%M.leaf.length],-.18);l.rotation.x=Math.cos(a)*.55;l.rotation.y=a;l.scale.z=len*.52;}
+}
+function planterShelf(x,y,z,w,d,seed){
+ box(garden,w,.28,d,M.stone,x,y,z);box(garden,w-.2,.12,d-.2,M.soil,x,y+.2,z);
+ for(let i=0;i<7;i++){const px=x-w*.42+i*w*.14; broadPlant(garden,px,y+.32,z+Math.sin(i*1.7)*d*.25,.58+(i%3)*.12,seed+i);}
+ for(let i=0;i<3;i++){const px=x-w*.3+i*w*.3;palm(garden,px,y+.32,z+(i%2?d*.23:-d*.22),.42+(i%2)*.09,seed+i+2);}
+}
+palm(garden,-4.8,.5,-3.6,1.02,1);palm(garden,4.9,.5,-3.4,.92,2);palm(garden,-2.6,.5,3.8,.78,3);palm(garden,2.9,.5,4.1,.84,4);
+for(let i=0;i<17;i++){const x=-6.5+(i%6)*2.55,z=-5.5+Math.floor(i/6)*4.5;broadPlant(garden,x,.52,z,.72+(i%3)*.12,i+1);}
+for(let i=0;i<8;i++){const x=-7+(i%4)*4.6,z=(i<4?-6.1:6.1);broadPlant(garden,x,.6,z,.95,i+5);}
+planterShelf(-5.6,5.7,0,3.2,12,8);planterShelf(5.6,5.7,0,3.2,12,13);
+planterShelf(0,10.9,-5.1,12.2,2.4,19);planterShelf(0,10.9,5.1,12.2,2.4,23);
+planterShelf(-4.3,16.0,0,2.4,8.8,28);planterShelf(4.3,16.0,0,2.4,8.8,33);
+for(let i=0;i<19;i++){
+ const x=-7.5+(i%7)*2.45,z=-6.2+((i*3)%6)*2.35,y=20.1-(i%4)*.12;
+ const len=2.5+(i%5)*.55;
+ const vine=cylinder(garden,.018,.024,len,M.leaf[(i+1)%M.leaf.length],x,y-len/2,z,7);
+ for(let k=0;k<4;k++)leaf(garden,x+Math.sin(i+k)*.18,y-len*(k+1)/5,z+Math.cos(i+k)*.18,.42,(i+k)*.8,M.leaf[(i+k)%M.leaf.length],.12);
+}
+// Water curtain: fine translucent vertical threads at the glass enclosure edges.
+for(let i=0;i<76;i++){
+ const z=-6.9+(i%38)*.37;const x=i<38?-8.08:8.08;const line=box(garden,.012,19.7,.012,M.waterLine,x,10.0,z,false);line.userData.water=true;
+}
+for(let i=0;i<38;i++){
+ const x=-7.7+i*.405;box(garden,.01,18.8,.01,M.waterLine,x,10.0,-7.05,false);
+}
+// Subtle water basin / wet stone line at garden floor
+const waterPool=new THREE.Mesh(new THREE.PlaneGeometry(13.5,11.5),M.water);waterPool.rotation.x=-Math.PI/2;waterPool.position.set(0,.46,0);garden.add(waterPool);
+
+// Ground floor welcome reception and seating, below the atrium.
+box(scene,8,.88,1.65,M.dark,0,.72,-17.0);box(scene,8.2,.14,1.8,M.oakLight,0,1.25,-17);
+textPlane(scene,"KARŞILAMA",4.5,.58,0,1.85,-16.05,0,"#34484b","#f4f5ef",32);
+for(const x of [-16,16])for(const z of [-14,0,14]){
+ cylinder(scene,.68,.78,.2,M.oak,x,.12,z,24);sphere(scene,.55,.5,.55,M.leaf[1],x,.58,z);
+}
+function bench(x,z,rot=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);box(g,2.8,.18,.72,M.oak,0,.52,0);box(g,2.8,.65,.12,M.fabric,0,.92,-.3);for(const sx of [-1,1])box(g,.09,.5,.09,M.metal,sx*1.18,.25,.2);}
+bench(-17,2,Math.PI/2);bench(17,2,-Math.PI/2);bench(-17,8,Math.PI/2);bench(17,8,-Math.PI/2);
+for(const x of [-8,8]){box(scene,2.6,.65,1.0,M.oak,x,.35,-7.7);box(scene,2.7,.08,1.1,M.oakLight,x,.72,-7.7);}
+
+// Helpers for furnishings and realistic research rooms.
+function makeDesk(parent,x,y,z,w=2.5,d=1.05){
+ const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);
+ box(g,w,.13,d,M.white,0,1.02,0);box(g,w,.12,d,M.oakLight,0,1.11,0);
+ for(const sx of [-1,1])for(const sz of [-1,1])box(g,.08,.95,.08,M.metal,sx*(w/2-.12),.5,sz*(d/2-.12));
+ box(g,w*.9,.52,.09,M.cabinet,0,.3,-d/2+.12);
+ return g;
+}
+function makeChair(parent,x,y,z,rot=0){
+ const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rot;parent.add(g);
+ box(g,.75,.12,.72,M.fabric,0,.55,0);box(g,.75,.72,.12,M.fabric,0,.94,-.3);
+ cylinder(g,.07,.09,.5,M.metal,0,.25,0,12);for(let k=0;k<5;k++){const a=k*Math.PI*2/5;box(g,.52,.07,.07,M.metal,Math.cos(a)*.23,.05,Math.sin(a)*.23);}
+ return g;
+}
+function makeMicroscope(parent,x,y,z,scale=1){
+ const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(scale);parent.add(g);
+ box(g,.85,.15,.58,M.dark,0,1.12,0);box(g,.18,.62,.18,M.metal,-.22,1.48,-.08);
+ const arm=cylinder(g,.09,.12,.9,M.metal,.08,1.65,-.08,16);arm.rotation.z=-.35;
+ box(g,.22,.2,.48,M.dark,.28,1.98,-.08);cylinder(g,.105,.105,.34,M.metal,.28,2.15,-.28,16);
+ box(g,.5,.08,.48,M.oakLight,.15,1.22,.28);
+ for(let i=0;i<3;i++)cylinder(g,.035,.035,.26,M.metal,.05+i*.1,1.4,.26,12);
+ return g;
+}
+function makeMachine(parent,x,y,z,accent=0x5d8790,scale=1){
+ const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(scale);parent.add(g);
+ box(g,1.55,1.18,1.15,M.cabinet,0,.72,0);
+ box(g,1.26,.12,.95,M.white,0,1.35,0);
+ box(g,.75,.43,.06,M.dark,0,1.0,-.59);
+ box(g,.67,.34,.025,mat(0x9fc3c7,.25),0,1.02,-.635,false);
+ box(g,.28,.09,.035,mat(accent,.35),.45,.75,-.6,false);
+ cylinder(g,.07,.07,.04,mat(0x5b9978,.35),-.47,.75,-.6,16);
+ const slot=new THREE.Group();slot.position.set(0,1.43,.05);g.add(slot);
+ const button=cylinder(g,.11,.11,.08,mat(accent,.25,.1),.52,.78,-.58,16);
+ button.userData.isDeviceButton=true;
+ g.userData.slot=slot;g.userData.button=button;return g;
+}
+function addInvisibleTarget(parent,w,h,d,x,y,z,data){
+ const invisible=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
+ invisible.position.set(x,y,z);invisible.userData=data;parent.add(invisible);interactables.push(invisible);return invisible;
+}
+const interactables=[];
+const experimentProgress={};
+const completed=new Set();
+let currentFloor=1,currentLab=null,currentOffice=null,locked=false,yaw=0,pitch=0,heldObject=null,currentTarget=null;
+const worn={coat:false,gloves:false,glasses:false};
+let handReach=0,handHolding=0;
+function updateProgress(){
+ const total=completed.size;progressText.textContent=total+" / 18";panelMetricDone.textContent=total+" / 18";recordsList.innerHTML="";
+ labData.forEach(lab=>{
+  const done=lab.experiments.filter((e,i)=>completed.has(lab.id+"-"+i)).map(e=>e.name);
+  const d=document.createElement("div");d.className="records-lab";
+  const p=document.createElement("p");p.textContent=done.length?("Tamamlandı ("+done.length+"/3): "+done.join(" · ")):"Henüz deney tamamlanmadı.";
+  const strong=document.createElement("strong");strong.textContent=lab.id+" · "+lab.name;d.append(strong,p);recordsList.appendChild(d);
+ });
+}
+function updatePanel(){
+ if(currentLab){
+  const lab=labData.find(v=>v.id===currentLab);panelEyebrow.textContent="BİRİNCİ KAT · "+lab.id;panelTitle.textContent=lab.name;panelDesc.textContent="Hazırlık masasından önlük, eldiven ve koruyucu gözlüğünü giy. Ardından üç ayrı fiziksel deney istasyonuna geç.";
+  panelMetricLabs.textContent="1 aktif oda";panelMetricExperiments.textContent="3 deney";
+  const ul=document.getElementById("panelExperiments");ul.innerHTML="";lab.experiments.forEach((e,i)=>{const li=document.createElement("li");li.textContent=(completed.has(lab.id+"-"+i)?"✓ ":"")+e.name;ul.appendChild(li)});
+ }else if(currentOffice){
+  panelEyebrow.textContent="BİRİNCİ KAT · YÖNETİM";panelTitle.textContent=currentOffice.name;panelDesc.textContent=currentOffice.desc;
+  panelMetricLabs.textContent="Yönetim alanı";panelMetricExperiments.textContent="—";document.getElementById("panelExperiments").innerHTML="";
+ }else{
+  panelEyebrow.textContent="KAT "+currentFloor+" · "+(currentFloor===1?"ARAŞTIRMA ALANI":"AKADEMİK ALAN");
+  panelTitle.textContent=currentFloor===0?"Karşılama ve botanik atriyum":currentFloor===1?"Hücre ve moleküler araştırmalar":currentFloor===2?"İlaç ve akademik araştırmalar":"İleri araştırma ve analiz";
+  panelDesc.textContent=currentFloor===1?"Altı meme kanseri laboratuvarı, 18 deney istasyonu; müdürlük, yönetim toplantı salonu ve ortak alanlar.":currentFloor===0?"Dört kat boyunca yükselen cam botanik bahçesi, su perdesi, mermer dolaşım alanı ve karşılama salonu.":currentFloor===2?"İlaç araştırmaları için altı laboratuvar, bilimsel kütüphane ve akademik toplantı alanları.": "Altı ileri araştırma ve analiz laboratuvarı. Bu kattaki deney içerikleri sonraki tasarım aşamasında eklenecek.";
+  panelMetricLabs.textContent=currentFloor===1?"6 aktif oda":currentFloor===0?"—":"6 birim";panelMetricExperiments.textContent=currentFloor===1?"18 deney":"Hazırlanıyor";document.getElementById("panelExperiments").innerHTML="";
+ }
+ updateProgress();
+}
+function setFloor(n){
+ if(currentLab||currentOffice){currentLab=null;currentOffice=null;heldObject=null;if(heldObject)camera.remove(heldObject);}
+ currentFloor=clamp(n,0,3);camera.position.set(0,levels[currentFloor]+1.68,19);yaw=0;pitch=0;camera.rotation.set(0,0,0);
+ updatePanel();statusText.textContent=["Zemin kat","Birinci kat · Koridor","İkinci kat","Üçüncü kat"][currentFloor];
+ say(["Zemin kata geçildi","Birinci kata geçildi","İkinci kata geçildi","Üçüncü kata geçildi"][currentFloor]);
+}
+function person(x,y,z,shirt,rot=0){
+ const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rot;scene.add(g);
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.24,.66,4,8),shirt);torso.position.y=1.22;g.add(torso);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),M.skin);head.position.y=1.9;g.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.175,10,8),M.hair);hair.scale.set(1,.55,1);hair.position.y=2.0;g.add(hair);
+ for(const s of [-1,1]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.48,4,7),shirt);arm.position.set(s*.31,1.25,0);arm.rotation.z=s*.16;g.add(arm);const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.55,4,7),M.dark);leg.position.set(s*.13,.48,0);g.add(leg);}
+ return g;
+}
+person(-2,0,-14,mat(0x657d7b),Math.PI);person(3,0,-14,mat(0x8c7561),-.4);person(-16,levels[1],4,mat(0x667d86),Math.PI/2);person(16,levels[1],-4,mat(0x78856e),-Math.PI/2);
+
+// First floor: three laboratories on each side of the atrium, with a separate management wing.
+const floorY=levels[1];
+function makeLabShell(lab){
+ const side=lab.side,zc=lab.z,cx=side*18.35,y=floorY,w=14.4,d=12.8,doorX=side*10.9;
+ // side and end walls create a dedicated room; the entrance wall has a clear glass doorway.
+ box(scene,.22,3.95,d,M.wall,side*25.55,y+2.0,zc);
+ box(scene,w,3.95,.22,M.wall,cx,y+2.0,zc-d/2);
+ box(scene,w,3.95,.22,M.wall,cx,y+2.0,zc+d/2);
+ box(scene,.22,3.95,5.15,M.wall,doorX,y+2.0,zc-3.83);
+ box(scene,.22,3.95,5.15,M.wall,doorX,y+2.0,zc+3.83);
+ // doorway frame and open sliding glass panels
+ box(scene,.18,3.2,.16,M.metal,doorX,y+1.6,zc-1.42);
+ box(scene,.18,3.2,.16,M.metal,doorX,y+1.6,zc+1.42);
+ box(scene,.18,.16,2.95,M.metal,doorX,y+3.22,zc);
+ box(scene,.08,2.75,.38,M.glass,doorX,y+1.38,zc-1.18,false);
+ box(scene,.08,2.75,.38,M.glass,doorX,y+1.38,zc+1.18,false);
+ textPlane(scene,lab.id+"  |  "+lab.name,4.0,.85,doorX-side*.23,y+3.72,zc,-side*Math.PI/2,"#293f47","#f7f8f3",23);
+ const trigger=new THREE.Mesh(new THREE.BoxGeometry(.8,2.8,2.5),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+ trigger.position.set(doorX-side*.15,y+1.4,zc);trigger.userData={action:"labDoor",labId:lab.id};scene.add(trigger);interactables.push(trigger);
+}
+labData.forEach(makeLabShell);
+
+// First floor management rooms along the north gallery.
+const offices=[
+ {id:"director",name:"Enstitü Müdürü Odası",x:-6,desc:"Müdür çalışma odası, kitaplık, görüşme masası ve atriyuma bakan cam cephe."},
+ {id:"deputy",name:"Müdür Yardımcısı Odası",x:0,desc:"Müdür yardımcısının çalışma alanı ve küçük görüşme bölümü."},
+ {id:"board",name:"Yönetim Toplantı Salonu",x:6,desc:"Yönetim kurulu için geniş toplantı masası, ekran ve ortak karar alanı."}
+];
+function makeOffice(office){
+ const x=office.x,z0=-16.4,y=floorY,w=5.8,d=12.1;
+ box(scene,.2,3.95,d,M.wall,x-w/2,y+2,z0);
+ box(scene,.2,3.95,d,M.wall,x+w/2,y+2,z0);
+ box(scene,w,3.95,.2,M.wall,x,y+2,z0-d/2);
+ box(scene,(w-1.7)/2,3.95,.2,M.wall,x-(w+1.7)/4,y+2,z0+d/2);
+ box(scene,(w-1.7)/2,3.95,.2,M.wall,x+(w+1.7)/4,y+2,z0+d/2);
+ box(scene,.16,3.1,.16,M.metal,x-.87,y+1.55,z0+d/2);
+ box(scene,.16,3.1,.16,M.metal,x+.87,y+1.55,z0+d/2);
+ textPlane(scene,office.name,4.1,.72,x,y+3.65,z0+d/2+.08,0,"#293f47","#f7f8f3",22);
+ const trigger=new THREE.Mesh(new THREE.BoxGeometry(1.7,2.7,.7),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+ trigger.position.set(x,y+1.4,z0+d/2-.15);trigger.userData={action:"officeDoor",officeId:office.id};scene.add(trigger);interactables.push(trigger);
+ if(office.id==="board"){
+  const table=box(scene,4.2,.18,1.55,M.oak,x,y+1.08,z0-.8);
+  for(let i=0;i<4;i++){makeChair(scene,x-2.35+i*1.55,y,z0-2.05,0);makeChair(scene,x-2.35+i*1.55,y,z0+.3,Math.PI);}
+  box(scene,3.2,1.5,.12,M.dark,x,y+2.2,z0-5.6);textPlane(scene,"YÖNETİM KURULU",2.6,.4,x,y+2.1,z0-5.5,0,"#40545b","#f7f8f3",22);
+ }else{
+  makeDesk(scene,x,y,z0-2.5,2.45,1.15);makeChair(scene,x,y,z0-4.0,0);
+  box(scene,1.6,2.2,.42,M.oak,x-1.9,y+1.1,z0-5.4);
+  for(let k=0;k<4;k++)box(scene,1.4,.04,.34,M.oakLight,x-1.9,y+.45+k*.48,z0-5.15);
+  box(scene,1.05,.7,.75,M.fabric,x+1.6,y+.38,z0-.2);
+  box(scene,.08,2.1,.06,M.metal,x+2.2,y+1.1,z0-5.2);
+ }
+}
+offices.forEach(makeOffice);
+
+// Lab rooms are furnished with three individual physical experiment stations and a PPE preparation table.
+function makePreparationTable(lab){
+ const side=lab.side,zc=lab.z,x=side*14.35,y=floorY;
+ makeDesk(scene,x,y,zc,2.75,1.35);
+ textPlane(scene,"HAZIRLIK MASASI",2.5,.46,x,y+2.05,zc-0.82,0,"#40545b","#f7f8f3",22);
+ // Folded lab coat on a small stand.
+ const coat=new THREE.Group();coat.position.set(x-.78,y+1.28,zc-.16);scene.add(coat);
+ box(coat,.55,.62,.15,M.coat,0,.12,0);box(coat,.18,.46,.14,M.coat,-.35,.1,0);box(coat,.18,.46,.14,M.coat,.35,.1,0);
+ box(coat,.18,.18,.17,M.oakLight,0,.46,.02);
+ coat.userData={action:"gear",gearType:"coat",label:"Laboratuvar önlüğü"};interactables.push(coat);
+ // Pair of light-blue gloves.
+ const gloves=new THREE.Group();gloves.position.set(x, y+1.27, zc-.18);scene.add(gloves);
+ for(let s of [-1,1]){box(gloves,.22,.11,.15,M.glove,s*.16,0,0);for(let f=0;f<4;f++)cylinder(gloves,.025,.025,.18,M.glove,s*.16+(f-1.5)*.045,.12,.02,8);box(gloves,.12,.08,.12,M.glove,s*.16-.09,-.02,.02);}
+ gloves.userData={action:"gear",gearType:"gloves",label:"Eldiven"};interactables.push(gloves);
+ // Protective glasses, represented as a compact physical frame.
+ const glasses=new THREE.Group();glasses.position.set(x+.78,y+1.28,zc-.16);scene.add(glasses);
+ const frameMat=mat(0x415862,.25,.45),lensMat=new THREE.MeshPhysicalMaterial({color:0xb5d9df,transparent:true,opacity:.2,roughness:.1,metalness:.08});
+ for(const s of [-1,1]){const ring=new THREE.Mesh(new THREE.TorusGeometry(.17,.025,8,24),frameMat);ring.position.set(s*.2,0,0);glasses.add(ring);const lens=new THREE.Mesh(new THREE.CircleGeometry(.14,24),lensMat);lens.position.set(s*.2,0,.01);glasses.add(lens);}
+ box(glasses,.12,.04,.05,frameMat,0,0,0);
+ glasses.userData={action:"gear",gearType:"glasses",label:"Koruyucu gözlük"};interactables.push(glasses);
+ textPlane(scene,"ÖNLÜK  ·  ELDİVEN  ·  GÖZLÜK",3.3,.46,x,y+2.42,zc-.65,0,"#40545b","#f7f8f3",18);
+}
+function makeSample(parent,x,y,z,index){
+ const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);
+ const colors=[0x7aa6b4,0x83a38b,0xc49a69,0x9b8ab0,0x8dabb0,0xb38d88];
+ const color=mat(colors[index%colors.length],.32,.06);
+ if(index%3===0){
+  cylinder(g,.19,.18,.28,M.white,0,.1,0,24);cylinder(g,.14,.15,.24,color,0,.34,0,24);cylinder(g,.155,.155,.11,M.dark,0,.52,0,24);
+ }else if(index%3===1){
+  box(g,.56,.08,.82,M.white,0,.06,0);box(g,.48,.035,.72,color,0,.12,0);
+  for(let k=0;k<9;k++)sphere(g,.045,.025,.045,M.leaf[k%M.leaf.length],-.18+(k%3)*.18,.17,-.22+Math.floor(k/3)*.2);
+ }else{
+  box(g,.7,.055,.95,M.glass,0,.06,0,false);box(g,.38,.04,.55,color,0,.1,0,false);
+  for(let k=0;k<6;k++)sphere(g,.035,.03,.035,M.dark,-.2+(k%3)*.2,.14,-.16+Math.floor(k/3)*.22);
+ }
+ g.userData={action:"sample",experimentIndex:index};interactables.push(g);return g;
+}
+function makeWorkstation(lab,experiment,index){
+ const side=lab.side,zc=lab.z,stationZ=zc-3.75+index*3.75,x=side*20.1,y=floorY;
+ const g=new THREE.Group();g.position.set(x,y,stationZ);scene.add(g);
+ // A generous bench with drawers and a light stone surface.
+ box(g,2.9,.15,2.05,M.white,0,1.0,0);box(g,2.92,.08,2.08,M.oakLight,0,1.11,0);
+ box(g,2.6,.72,1.72,M.cabinet,0,.47,0);for(let s of [-1,1]){box(g,.035,.52,.04,M.metal,s*1.0,.47,-.88);box(g,.035,.52,.04,M.metal,s*1.0,.47,.88);}
+ const machine=makeMachine(g,.18,0,-.12,index===0?0x5b8792:index===1?0x71936f:0x987b59,.88);
+ machine.userData.action="device";machine.userData.labId=lab.id;machine.userData.experimentIndex=index;machine.userData.experiment=experiment;machine.userData.slot=machine.userData.slot;
+ interactables.push(machine);
+ const sample=makeSample(g,-.82,1.2,.48,index+lab.id.charCodeAt(4));
+ sample.userData.labId=lab.id;sample.userData.experimentIndex=index;sample.position.set(-.82,1.2,.48);
+ textPlane(g,"DENEY "+String(index+1).padStart(2,"0"),1.6,.3,0,2.0,-.95,0,"#344a51","#f6f7f1",20);
+ textPlane(g,experiment.name,2.8,.46,0,2.38,-.95,0,"#405b62","#f7f8f3",15);
+ // A small printout panel becomes visible when the station is completed.
+ const print=new THREE.Group();print.position.set(0,1.22,.82);g.add(print);print.visible=false;machine.userData.printout=print;
+ box(print,.68,.035,.9,M.white,0,0,0,false);
+ machine.userData.stationRoot=g;machine.userData.sample=sample;machine.userData.localLab=lab.id;
+ // Microscope-like details where they fit the experiment.
+ if(lab.id==="B-201"||lab.id==="B-204"||lab.id==="B-205"||lab.id==="B-206")makeMicroscope(g,.93,0,.18,.58);
+ // Visible control button at the front of the device, target resolves to machine group.
+ const button=machine.userData.button;button.userData.parentDevice=machine;
+ return {group:g,machine,sample};
+}
+labData.forEach(lab=>{
+ makePreparationTable(lab);
+ lab.stations=lab.experiments.map((experiment,index)=>makeWorkstation(lab,experiment,index));
+});
+
+// Basic shell and signboard for floors whose experimental details will be designed later.
+function makeFutureLab(floor,index,pair){
+ const side=index%2===0?-1:1,within=Math.floor(index/2),z=[-15,0,15][within],y=levels[floor],doorX=side*10.9,cx=side*18.35;
+ box(scene,.22,3.95,12.8,M.wall,side*25.55,y+2,z);
+ box(scene,14.4,3.95,.22,M.wall,cx,y+2,z-6.4);box(scene,14.4,3.95,.22,M.wall,cx,y+2,z+6.4);
+ box(scene,.22,3.95,5.15,M.wall,doorX,y+2,z-3.83);box(scene,.22,3.95,5.15,M.wall,doorX,y+2,z+3.83);
+ box(scene,.18,3.2,.16,M.metal,doorX,y+1.6,z-1.42);box(scene,.18,3.2,.16,M.metal,doorX,y+1.6,z+1.42);
+ textPlane(scene,pair[0]+"  |  "+pair[1],4,.85,doorX-side*.23,y+3.72,z,-side*Math.PI/2,"#293f47","#f7f8f3",22);
+ const t=new THREE.Mesh(new THREE.BoxGeometry(.8,2.8,2.5),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+ t.position.set(doorX-side*.15,y+1.4,z);t.userData={action:"closedLab",code:pair[0]};scene.add(t);interactables.push(t);
+}
+nextFloorLabs.forEach((v,i)=>makeFutureLab(2,i,v));
+advancedLabs.forEach((v,i)=>makeFutureLab(3,i,v));
+
+// Second-floor library, academic meeting room and research coordination office.
+function makeCommonRoom(x,z,y,w,name,type){
+ box(scene,.18,3.9,10.8,M.wall,x-w/2,y+2,z);box(scene,.18,3.9,10.8,M.wall,x+w/2,y+2,z);
+ box(scene,w,3.9,.18,M.wall,x,y+2,z-5.4);
+ box(scene,(w-1.5)/2,3.9,.18,M.wall,x-(w+1.5)/4,y+2,z+5.4);box(scene,(w-1.5)/2,3.9,.18,M.wall,x+(w+1.5)/4,y+2,z+5.4);
+ textPlane(scene,name,Math.min(w-0.6,4.8),.7,x,y+3.65,z+5.5,0,"#293f47","#f7f8f3",20);
+ if(type==="library"){
+  for(let s of [-1,1]){box(scene,.45,2.25,7.5,M.oak,x+s*(w/2-.5),y+1.15,z);for(let k=0;k<6;k++)box(scene,.42,.05,7.2,M.oakLight,x+s*(w/2-.5),y+.35+k*.34,z);}
+  makeDesk(scene,x,y,z,2.3,1.1);makeChair(scene,x,y,z+1.3,Math.PI);
+ }else if(type==="meeting"){
+  box(scene,w*.56,.16,2.0,M.oak,x,y+1.05,z);for(let i=0;i<4;i++){makeChair(scene,x-w*.28+i*w*.19,y,z-1.6);makeChair(scene,x-w*.28+i*w*.19,y,z+1.6,Math.PI);}
+ }else{makeDesk(scene,x,y,z-1,2.5,1.1);makeChair(scene,x,y,z-2.5);}
+}
+makeCommonRoom(-6,-16.4,levels[2],5.8,"BİLİMSEL KÜTÜPHANE","library");
+makeCommonRoom(0,-16.4,levels[2],5.8,"AKADEMİK TOPLANTI SALONU","meeting");
+makeCommonRoom(6,-16.4,levels[2],5.8,"ARAŞTIRMA KOORDİNATÖRLÜĞÜ","office");
+
+// Exterior stairs at the back/south ends and two glazed lifts.
+function stairFlight(x,z,base,dir=1){
+ const count=20,run=7.5,rise=FLOOR_H/count;
+ for(let i=0;i<count;i++){const h=(i+1)*rise;box(scene,3.6,h,run/count+.035,M.stone,x,base+h/2,z+dir*i*run/count);}
+ box(scene,3.9,.16,1.4,M.white,x,base+FLOOR_H+.08,z+dir*(run+.7));
+}
+for(let f=0;f<3;f++){stairFlight(-24.5,8,levels[f],1);stairFlight(24.5,8,levels[f],1);}
+for(const x of [-25,25]){
+ box(scene,2.7,20.7,.22,M.glass,x,10.35,-19.3,false);box(scene,2.7,20.7,.22,M.glass,x,10.35,-22.0,false);
+ for(let f=0;f<4;f++){box(scene,1.25,2.55,.1,M.metal,x,levels[f]+1.3,-18.9);textPlane(scene,"ASANSÖR",1.8,.35,x,levels[f]+3.0,-18.7,0,"#34474d","#f7f8f3",20);}
+}
+
+// First-person hands ported from the centre's existing hand model; initially bare.
+function hallHand(side){
+ const root=new THREE.Group();root.position.set(side*.37,-.31,-.57);root.rotation.set(-.2,side*.15,side*-.24);camera.add(root);
+ const skin=new THREE.MeshStandardMaterial({color:0xc58f75,roughness:.62});
+ const shirt=new THREE.MeshStandardMaterial({color:0xcac9bf,roughness:.82});
+ const coat=new THREE.MeshStandardMaterial({color:0xf0f2ee,roughness:.86});
+ const glove=new THREE.MeshPhysicalMaterial({color:0x68a8c3,roughness:.32,metalness:0,clearcoat:.38,clearcoatRoughness:.26});
+ const cuff=new THREE.MeshStandardMaterial({color:0x9dabb0,roughness:.5});
+ const part=(geo,material,x,y,z,parent=root,role="skin")=>{const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.castShadow=true;parent.add(o);o.userData.handRole=role;o.userData.skinMaterial=skin;o.userData.shirtMaterial=shirt;o.userData.coatMaterial=coat;o.userData.gloveMaterial=glove;handParts.push(o);return o;};
+ part(new THREE.CylinderGeometry(.105,.13,.25,28),shirt,0,-.22,0,root,"sleeve");
+ part(new THREE.CylinderGeometry(.119,.119,.09,28),cuff,0,-.085,0,root,"cuff");
+ part(new THREE.BoxGeometry(.205,.235,.095),skin,0,.025,-.005,root,"skin");
+ const fingers=[];
+ for(let i=0;i<4;i++){const x=(i-1.5)*.048,len=[.135,.17,.18,.15][i],finger=new THREE.Group();finger.position.set(x,.125,-.005);root.add(finger);
+  part(new THREE.CapsuleGeometry(.021,len*.45,6,12),skin,0,len*.36,0,finger,"skin");
+  part(new THREE.SphereGeometry(.021,14,12),skin,0,len*.72,0,finger,"skin");
+  part(new THREE.CapsuleGeometry(.018,len*.22,5,10),skin,0,len*.88,-.002,finger,"skin");fingers.push(finger);
+ }
+ const thumb=new THREE.Group();thumb.position.set(side*-.112,-.015,-.015);thumb.rotation.z=side*-.72;root.add(thumb);
+ part(new THREE.CapsuleGeometry(.025,.12,6,12),skin,0,.06,0,thumb,"skin");
+ part(new THREE.SphereGeometry(.024,14,12),skin,0,.125,-.005,thumb,"skin");
+ root.userData.fingers=fingers;root.userData.thumb=thumb;root.userData.side=side;handRoots.push(root);return root;
+}
+const handParts=[],handRoots=[];const hands=[hallHand(-1),hallHand(1)];
+const goggles=new THREE.Group();camera.add(goggles);
+const gFrame=mat(0x46585e,.28,.3),gLens=new THREE.MeshPhysicalMaterial({color:0xb7d9df,transparent:true,opacity:.16,roughness:.08,metalness:.05,side:THREE.DoubleSide});
+for(const s of [-1,1]){const ring=new THREE.Mesh(new THREE.TorusGeometry(.073,.012,7,24),gFrame);ring.position.set(s*.09,.16,-.54);goggles.add(ring);const lens=new THREE.Mesh(new THREE.CircleGeometry(.066,24),gLens);lens.position.set(s*.09,.16,-.535);goggles.add(lens);}
+box(goggles,.11,.025,.025,gFrame,0,.16,-.54);goggles.visible=false;
+function applyWear(){
+ handParts.forEach(o=>{if(o.userData.handRole==="skin")o.material=worn.gloves?o.userData.gloveMaterial:o.userData.skinMaterial;if(o.userData.handRole==="sleeve")o.material=worn.coat?o.userData.coatMaterial:o.userData.shirtMaterial;if(o.userData.handRole==="cuff")o.material=worn.coat?o.userData.coatMaterial:o.material;});
+ goggles.visible=worn.glasses;
+}
+
+// Utility helpers for physical interaction.
+function getRootWithAction(obj){let p=obj;while(p&&p!==scene&&!p.userData.action)p=p.parent;return p&&p.userData.action?p:null;}
+const raycaster=new THREE.Raycaster();const center=new THREE.Vector2(0,0);
+function findTarget(){
+ raycaster.setFromCamera(center,camera);
+ const hits=raycaster.intersectObjects(interactables,true);
+ for(const hit of hits){if(hit.distance>4.4)continue;const root=getRootWithAction(hit.object);if(root)return root;}
+ return null;
+}
+function attachHeld(obj){
+ if(obj.parent)obj.parent.remove(obj);camera.add(obj);obj.position.set(.34,-.22,-.72);obj.rotation.set(.15,.2,0);obj.scale.setScalar(.82);heldObject=obj;handHolding=1;handReach=1;
+}
+function removeHeld(){if(heldObject){camera.remove(heldObject);heldObject=null;}handHolding=0;handReach=0;}
+function wearGear(type,obj){
+ if(obj.parent)obj.parent.remove(obj);const i=interactables.indexOf(obj);if(i>=0)interactables.splice(i,1);
+ if(type==="coat")worn.coat=true;if(type==="gloves")worn.gloves=true;if(type==="glasses")worn.glasses=true;
+ applyWear();handReach=1;
+ setTimeout(()=>handReach=0,450);
+ say(type==="coat"?"Laboratuvar önlüğünü giydin.":type==="gloves"?"Eldivenleri giydin.":"Koruyucu gözlüğü taktın.");
+ if(worn.coat&&worn.gloves&&worn.glasses){statusText.textContent="Kişisel koruyucu ekipman tamam";say("Hazırlık tamamlandı. Şimdi üç deney istasyonunda çalışabilirsin.");}
+}
+function addResultPaper(machine,experiment){
+ const p=machine.userData.printout;if(!p)return;p.visible=true;
+ textPlane(p,"SİMÜLASYON SONUCU",.82,.18,0,.12,.1,0,"#354b51","#ffffff",13);
+ textPlane(p,experiment.name.slice(0,30),.82,.25,0,-.05,.1,0,"#edf0eb","#263b43",10);
+}
+function performExperiment(device){
+ const lab=labData.find(v=>v.id===device.userData.labId);const index=device.userData.experimentIndex;const experiment=lab.experiments[index];const key=lab.id+"-"+index;
+ if(completed.has(key)){say("Bu deneyin simülasyon kaydı zaten tamamlandı.");return;}
+ completed.add(key);device.userData.done=true;device.userData.button.material=mat(0x5f9c7b,.2,.1);addResultPaper(device,experiment);
+ showResult(lab.id+" · "+experiment.name,experiment.result);
+ updatePanel();say("Simülasyon tamamlandı. Temsili sonuç ve deney kaydı güncellendi.");
+}
+function placeHeld(device){
+ if(!heldObject)return;
+ const obj=heldObject;camera.remove(obj);device.userData.slot.add(obj);obj.position.set(0,.22,0);obj.rotation.set(0,0,0);obj.scale.setScalar(.65);heldObject=null;handHolding=0;handReach=0;device.userData.ready=true;
+ say("Örneği cihazın yuvasına yerleştirdin. Şimdi cihazın başlatma düğmesine bakıp E'ye bas.");
+}
+function enterLab(lab){
+ currentLab=lab.id;currentOffice=null;const side=lab.side;camera.position.set(side*12.7,floorY+1.68,lab.z);yaw=-side*Math.PI/2;pitch=0;camera.rotation.order="YXZ";camera.rotation.set(0,yaw,0);
+ updatePanel();statusText.textContent=worn.coat&&worn.gloves&&worn.glasses?"Laboratuvar · Hazırlık tamam":"Laboratuvar · Hazırlık masası";say(lab.id+" laboratuvarına girdin. İçerideki hazırlık masasından önlük, eldiven ve gözlüğünü al.");}
+function exitLab(){
+ const lab=labData.find(v=>v.id===currentLab);if(!lab)return;
+ removeHeld();const side=lab.side;camera.position.set(side*9.35,floorY+1.68,lab.z);yaw=side*Math.PI/2;pitch=0;camera.rotation.set(0,yaw,0);currentLab=null;updatePanel();statusText.textContent="Birinci kat · Koridor";say("Laboratuvardan koridora çıktın. Koruyucu ekipmanların üzerinde kalıyor.");}
+function enterOffice(office){
+ currentOffice=office;currentLab=null;camera.position.set(office.x,floorY+1.68,-12.2);yaw=Math.PI;pitch=0;camera.rotation.set(0,yaw,0);updatePanel();statusText.textContent="Yönetim alanı";say(office.name+" alanına girdin.");}
+function exitOffice(){
+ camera.position.set(currentOffice.x,floorY+1.68,-9.15);yaw=0;pitch=0;camera.rotation.set(0,0,0);currentOffice=null;updatePanel();statusText.textContent="Birinci kat · Koridor";say("Yönetim alanından koridora çıktın.");}
+function handleInteract(target){
+ if(!target)return;
+ const data=target.userData;
+ if(data.action==="labDoor"){
+  const lab=labData.find(v=>v.id===data.labId);if(lab)enterLab(lab);return;
+ }
+ if(data.action==="officeDoor"){
+  const office=offices.find(v=>v.id===data.officeId);if(office)enterOffice(office);return;
+ }
+ if(data.action==="closedLab"){say(data.code+" biriminin iç tasarımı sonraki aşamada açılacak.");return;}
+ if(data.action==="gear"){
+  const type=data.gearType;if(worn[type]){say("Bu ekipmanı zaten giydin.");return;}wearGear(type,target);return;
+ }
+ if(data.action==="sample"){
+  if(!currentLab){say("Örneği yalnızca laboratuvar içinde alabilirsin.");return;}
+  if(!(worn.coat&&worn.gloves&&worn.glasses)){say("Önce hazırlık masasındaki önlük, eldiven ve gözlüğünü tamamla.");return;}
+  if(heldObject){say("Elindeki örneği önce bir cihaza yerleştir.");return;}
+  if(completed.has(data.labId+"-"+data.experimentIndex)){say("Bu istasyonun eğitim simülasyonu tamamlandı.");return;}
+  const sample=target;attachHeld(sample);say("Örneği eline aldın. Şimdi ilgili cihazın üzerindeki yuvasına yerleştir.");return;
+ }
+ if(data.action==="device"){
+  if(!(worn.coat&&worn.gloves&&worn.glasses)){say("Deney istasyonlarını kullanmadan önce koruyucu ekipmanlarını giy.");return;}
+  if(heldObject){placeHeld(target);return;}
+  if(target.userData.ready){performExperiment(target);return;}
+  say("Önce tezgâhtaki temsili örneği alıp bu cihazın yuvasına yerleştir.");return;
+ }
+ if(data.action==="officeExit"){exitOffice();return;}
+ if(data.action==="labExit"){exitLab();return;}
+}
+function makeExitTargets(){
+ labData.forEach(lab=>{
+  const t=new THREE.Mesh(new THREE.BoxGeometry(.8,2.8,2.5),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+  t.position.set(lab.side*11.35,floorY+1.4,lab.z);t.userData={action:"labExit",labId:lab.id};scene.add(t);interactables.push(t);
+ });
+ offices.forEach(o=>{
+  const t=new THREE.Mesh(new THREE.BoxGeometry(1.8,2.7,.7),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+  t.position.set(o.x,floorY+1.35,-10.25);t.userData={action:"officeExit",officeId:o.id};scene.add(t);interactables.push(t);
+ });
+}
+makeExitTargets();
+function targetPrompt(target){
+ if(!target)return "";
+ const d=target.userData;
+ if(d.action==="labDoor"){const l=labData.find(v=>v.id===d.labId);return "E — "+l.id+" · Laboratuvara gir";}
+ if(d.action==="officeDoor"){const o=offices.find(v=>v.id===d.officeId);return "E — "+o.name+" içine gir";}
+ if(d.action==="closedLab")return "E — "+d.code+" birim bilgisi";
+ if(d.action==="labExit")return "E — Laboratuvardan koridora çık";
+ if(d.action==="officeExit")return "E — Koridora çık";
+ if(d.action==="gear")return "E — "+d.label+" al ve giy";
+ if(d.action==="sample")return heldObject?"Önce elindeki örneği yerleştir":"E — "+target.userData.labId+" örneğini eline al";
+ if(d.action==="device"){
+  if(heldObject)return "E — Örneği cihazın yuvasına yerleştir";
+  if(d.ready)return "E — Simülasyon ölçümünü başlat";
+  return "Cihaz hazır · Önce örneği getir";
+ }
+ return "";
+}
+function setPointer(){if(canvas.requestPointerLock)canvas.requestPointerLock();}
+document.getElementById("enter").addEventListener("click",()=>{start.style.display="none";setFloor(1);setPointer();});
+document.querySelectorAll("[data-floor]").forEach(b=>b.addEventListener("click",()=>{setFloor(Number(b.dataset.floor));}));
+document.getElementById("recordOpen").addEventListener("click",()=>{records.classList.add("open");updateProgress();});
+document.getElementById("recordClose").addEventListener("click",()=>records.classList.remove("open"));
+document.addEventListener("pointerlockchange",()=>{locked=document.pointerLockElement===canvas;statusText.textContent=locked?(currentLab?"Laboratuvar · Serbest dolaşım":currentOffice?"Yönetim alanı · Serbest dolaşım":"Serbest dolaşım aktif"):"İmleç serbest";});
+document.addEventListener("mousemove",e=>{if(!locked)return;yaw-=e.movementX*.00215;pitch=clamp(pitch-e.movementY*.00175,-1.12,1.12);camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;});
+canvas.addEventListener("click",()=>{if(!locked&&start.style.display==="none"&&!records.classList.contains("open"))setPointer();});
+document.addEventListener("keydown",e=>{
+ if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();
+ if(e.code==="KeyE"&&!e.repeat&&locked){handleInteract(currentTarget||findTarget());}
+ if(e.code==="Digit1")setFloor(0);if(e.code==="Digit2")setFloor(1);if(e.code==="Digit3")setFloor(2);if(e.code==="Digit4")setFloor(3);
+ keys[e.code]=true;
+});
+document.addEventListener("keyup",e=>{keys[e.code]=false;});
+const keys={};
+function clampPlayer(){
+ const y=levels[currentFloor]+1.68;camera.position.y=y;
+ if(currentLab){
+  const lab=labData.find(v=>v.id===currentLab);if(lab){camera.position.x=clamp(camera.position.x,lab.side<0?-25.0:11.5,lab.side<0?-11.5:25.0);camera.position.z=clamp(camera.position.z,lab.z-5.75,lab.z+5.75);}
+ }else if(currentOffice){
+  camera.position.x=clamp(camera.position.x,currentOffice.x-2.6,currentOffice.x+2.6);camera.position.z=clamp(camera.position.z,-21.4,-10.8);
+ }else{
+  camera.position.x=clamp(camera.position.x,-10.3,10.3);camera.position.z=clamp(camera.position.z,-22,22);
+ }
+}
+function movePlayer(dt){
+ if(!locked)return;
+ const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
+ const strafe=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+ const dir=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
+ const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+ const move=new THREE.Vector3();move.addScaledVector(dir,forward).addScaledVector(right,strafe);
+ if(move.lengthSq()>0){move.normalize();camera.position.addScaledVector(move,(keys.ShiftLeft?7.2:4.7)*dt);}
+ clampPlayer();
+}
+function animateHands(t){
+ const bob=locked?Math.sin(t*7)*.008:0;
+ hands.forEach((h,i)=>{
+  h.position.y=-.31+bob+(handReach?Math.sin(t*14)*.025:0);
+  h.rotation.x=-.2+(handHolding?.18:0)+(handReach?.12:0);
+  h.rotation.z=(i?1:-1)*(.24+Math.sin(t*1.7+i)*.018);
+  h.userData.fingers.forEach((f,j)=>{f.rotation.z=handHolding?.38:(handReach?.2:0);});
+ });
+}
+function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));}
+window.addEventListener("resize",resize);
+let last=0;
+function animate(now){
+ requestAnimationFrame(animate);const dt=Math.min((now-last)/1000||.016,.04);last=now;
+ movePlayer(dt);
+ const t=now/1000;animateHands(t);
+ currentTarget=locked?findTarget():null;
+ const promptText=targetPrompt(currentTarget);
+ promptEl.textContent=promptText;promptEl.style.display=promptText?"block":"none";
+ // Slight movement in the falling water threads and soft light in the conservatory.
+ garden.children.forEach((o,i)=>{if(o.userData.water){o.position.y=10+Math.sin(t*1.5+i*.17)*.04;}});
+ renderer.render(scene,camera);
+}
+updatePanel();updateProgress();statusText.textContent="Birinci kat hazır";requestAnimationFrame(animate);
 })();
 </script>
-</body></html>
+</body>
+</html>
