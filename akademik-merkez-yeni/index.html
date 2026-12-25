@@ -141,6 +141,8 @@ const panelMetricLabs=document.getElementById("panelMetricLabs"),panelMetricExpe
 const resultToast=document.getElementById("resultToast"),resultTitle=document.getElementById("resultTitle"),resultText=document.getElementById("resultText");
 const progressText=document.getElementById("progressText"),records=document.getElementById("records"),recordsList=document.getElementById("recordsList");
 const THREE=window.THREE;
+window.addEventListener("error",function(){fallback.style.display="block";canvas.style.display="none";start.style.display="none";statusText.textContent="Yedek içerik görünümü";});
+window.addEventListener("unhandledrejection",function(){fallback.style.display="block";canvas.style.display="none";start.style.display="none";statusText.textContent="Yedek içerik görünümü";});
 if(!THREE){fallback.style.display="block";canvas.style.display="none";start.style.display="none";statusText.textContent="3B yerine içerik görünümü";return;}
 function say(message){notice.textContent=message;notice.style.opacity="1";clearTimeout(say.timer);say.timer=setTimeout(()=>notice.style.opacity="0",2600);}
 function showResult(title,text){resultTitle.textContent=title;resultText.textContent=text;resultToast.style.display="block";clearTimeout(showResult.timer);showResult.timer=setTimeout(()=>resultToast.style.display="none",7200);}
@@ -304,7 +306,7 @@ for(let i=0;i<38;i++){
  const x=-7.7+i*.405;box(garden,.01,18.8,.01,M.waterLine,x,10.0,-7.05,false);
 }
 // Subtle water basin / wet stone line at garden floor
-const waterPool=new THREE.Mesh(new THREE.PlaneGeometry(13.5,11.5),M.water);waterPool.rotation.x=-Math.PI/2;waterPool.position.set(0,.46,0);garden.add(waterPool);
+const waterPool=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.4),M.water);waterPool.rotation.x=-Math.PI/2;waterPool.position.set(0,.46,5.55);garden.add(waterPool);
 
 // Ground floor welcome reception and seating, below the atrium.
 box(scene,8,.88,1.65,M.dark,0,.72,-17.0);box(scene,8.2,.14,1.8,M.oakLight,0,1.25,-17);
@@ -560,10 +562,10 @@ function stairFlight(x,z,base,dir=1){
  for(let i=0;i<count;i++){const h=(i+1)*rise;box(scene,3.6,h,run/count+.035,M.stone,x,base+h/2,z+dir*i*run/count);}
  box(scene,3.9,.16,1.4,M.white,x,base+FLOOR_H+.08,z+dir*(run+.7));
 }
-for(let f=0;f<3;f++){stairFlight(-24.5,8,levels[f],1);stairFlight(24.5,8,levels[f],1);}
-for(const x of [-25,25]){
- box(scene,2.7,20.7,.22,M.glass,x,10.35,-19.3,false);box(scene,2.7,20.7,.22,M.glass,x,10.35,-22.0,false);
- for(let f=0;f<4;f++){box(scene,1.25,2.55,.1,M.metal,x,levels[f]+1.3,-18.9);textPlane(scene,"ASANSÖR",1.8,.35,x,levels[f]+3.0,-18.7,0,"#34474d","#f7f8f3",20);}
+for(let f=0;f<3;f++){stairFlight(-5.2,22,levels[f],-1);stairFlight(5.2,22,levels[f],-1);}
+for(const x of [-9.25,9.25]){
+ box(scene,2.7,20.7,.22,M.glass,x,10.35,19.3,false);box(scene,2.7,20.7,.22,M.glass,x,10.35,22.0,false);
+ for(let f=0;f<4;f++){box(scene,1.25,2.55,.1,M.metal,x,levels[f]+1.3,19.0);textPlane(scene,"ASANSÖR",1.8,.35,x,levels[f]+3.0,18.7,Math.PI,"#34474d","#f7f8f3",20);}
 }
 
 // First-person hands ported from the centre's existing hand model; initially bare.
@@ -700,6 +702,7 @@ function targetPrompt(target){
  if(d.action==="sample")return heldObject?"Önce elindeki örneği yerleştir":"E — "+target.userData.labId+" örneğini eline al";
  if(d.action==="device"){
   if(heldObject)return "E — Örneği cihazın yuvasına yerleştir";
+  if(d.done)return "Tamamlandı · Sonucu kayıtlarında görebilirsin";
   if(d.ready)return "E — Simülasyon ölçümünü başlat";
   return "Cihaz hazır · Önce örneği getir";
  }
