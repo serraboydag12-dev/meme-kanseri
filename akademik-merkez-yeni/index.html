@@ -50,131 +50,171 @@
 <canvas id="scene" aria-label="Dört katlı akademik araştırma merkezinin 3 boyutlu iç mekânı"></canvas>
 <div id="fallback"><div class="fallback-card"><div class="eyebrow">Mimari keşif · 01</div><h1>Akademik Araştırma Merkezi</h1><p>3D görüntü bu tarayıcıda başlatılamadı. Sayfa boş bırakılmadı; mimari yerleşim özeti aşağıda gösteriliyor.</p><div class="fallback-atrium"><div class="fallback-levels"><i></i><i></i><i></i></div><div class="fallback-void">MERKEZİ ATRİYUM</div></div><p><b>4 kat · Açık galeri boşluğu · Cam korkuluklar · Karşılama bankosu · Merdiven · Asansör</b></p></div></div>
 <div class="topbar"><div class="brand"><div class="mark">AM</div><div><strong>Akademik Araştırma Merkezi</strong><small>MEME KANSERİ ARAŞTIRMA ENSTİTÜSÜ</small></div></div><div class="status"><i class="dot"></i><span id="statusText">Mimari alan hazır</span></div></div>
-<aside class="panel"><div class="eyebrow">Mimari keşif · Zemin kat</div><h1 id="floorTitle">Karşılama ve atriyum</h1><p id="floorDesc">Dört kat boyunca yükselen merkezi boşluk, gün ışığı alan galeriler ve ferah bir üniversite enstitüsü girişi.</p><div class="rule"></div><div class="metric"><span>Yapı</span><b>4 kat</b></div><div class="metric"><span>Merkezi alan</span><b>Açık atriyum</b></div><div class="metric"><span>İç mekân</span><b>Kamusal alan</b></div></aside>
+<aside class="panel"><div class="eyebrow">Mimari keşif · Zemin kat</div><h1 id="floorTitle">Karşılama ve atriyum</h1><p id="floorDesc">Geniş dört katlı araştırma yapısı, çok katlı botanik atriyum, 24 araştırma birimi ve geniş ortak alanlar.</p><div class="rule"></div><div class="metric"><span>Yapı</span><b>4 kat</b></div><div class="metric"><span>Merkezi alan</span><b>Açık atriyum</b></div><div class="metric"><span>İç mekân</span><b>Kamusal alan</b></div></aside>
 <nav class="floor-nav" aria-label="Kat seçimi"><button class="active" data-floor="0">G<span>Zemin</span></button><button data-floor="1">01<span>Birinci</span></button><button data-floor="2">02<span>İkinci</span></button><button data-floor="3">03<span>Üçüncü</span></button></nav>
-<div class="crosshair"></div><div class="hint"><b>W A S D</b> hareket · <b>Fare</b> bakış · <b>ESC</b> imleci bırak · Sağdaki katlardan geçiş yap</div>
+<div class="crosshair"></div><div class="hint"><b>W ileri · S geri · A/D</b> hareket · <b>Fare</b> bakış · <b>ESC</b> imleci bırak · Sağdaki katlardan geçiş yap</div>
 <div id="start"><div class="start-card"><div class="eyebrow">Akademik Araştırma Merkezi</div><h2>Dört katlı bir yapıyı keşfedin.</h2><p>Geniş karşılama alanı, dört kat boyunca devam eden atriyum, cam galeriler ve doğal ışık. Bu ilk sürüm mimari dolaşıma odaklanır; deney veya laboratuvar uygulaması içermez.</p><button class="primary" id="enter">Merkeze gir</button><div class="start-foot">En iyi deneyim için masaüstü bilgisayar ve klavye-fare önerilir.</div></div></div>
 <div id="notice"></div>
 <script src="../akademik-merkez/three.min.js"></script>
 <script>
 (function(){
 'use strict';
-const canvas=document.getElementById('scene'), fallback=document.getElementById('fallback');
-const start=document.getElementById('start'), notice=document.getElementById('notice');
-const floorTitle=document.getElementById('floorTitle'),floorDesc=document.getElementById('floorDesc');
-const statusText=document.getElementById('statusText');
+const canvas=document.getElementById('scene'),fallback=document.getElementById('fallback');
+const start=document.getElementById('start'),notice=document.getElementById('notice');
+const floorTitle=document.getElementById('floorTitle'),floorDesc=document.getElementById('floorDesc'),statusText=document.getElementById('statusText');
 const descriptions=[
-['Karşılama ve atriyum','Dört kat boyunca yükselen merkezi boşluk, gün ışığı alan galeriler ve ferah bir üniversite enstitüsü girişi.'],
-['Birinci kat galerisi','Atriyumu çevreleyen cam korkuluklu dolaşım alanı ve araştırma birimlerine ayrılmış kapalı bölümler.'],
-['İkinci kat galerisi','Merkezi boşluğa bakan sakin dolaşım hattı, köprü geçişleri ve doğal ışık alan ortak alanlar.'],
-['Üçüncü kat galerisi','Üst galeri, atriyumun yüksekliğini ve dört katlı iç mimariyi bütünüyle algılamaya imkân verir.']
+['Ana giriş · Büyük atriyum','Geniş karşılama salonu, çok katlı botanik bahçesi, dinlenme adaları ve araştırma merkezinin ana dolaşım omurgası.'],
+['Hücre ve doku araştırmaları','Hücre biyolojisi, histoloji, dijital patoloji, organoid, tümör mikroçevresi ve biyobanka birimleri.'],
+['Moleküler araştırmalar','Genetik, BRCA, RNA, protein, epigenetik ve hücresel mekanizma araştırma birimleri.'],
+['İleri araştırma ve analiz','İmmünoloji, metastaz, ilaç keşfi, tedavi direnci, yapay zekâ ve biyobelirteç araştırma birimleri.']
 ];
-function say(s){notice.textContent=s;notice.style.opacity='1';clearTimeout(say.t);say.t=setTimeout(()=>notice.style.opacity='0',1800)}
+function say(s){notice.textContent=s;notice.style.opacity='1';clearTimeout(say.t);say.t=setTimeout(()=>notice.style.opacity='0',1700)}
 function setFloor(n){n=Math.max(0,Math.min(3,n));floorTitle.textContent=descriptions[n][0];floorDesc.textContent=descriptions[n][1];document.querySelectorAll('[data-floor]').forEach(b=>b.classList.toggle('active',Number(b.dataset.floor)===n));statusText.textContent=['Zemin kat','Birinci kat','İkinci kat','Üçüncü kat'][n]+' · Görünüm';if(window.__setFloor)window.__setFloor(n)}
 document.querySelectorAll('[data-floor]').forEach(b=>b.addEventListener('click',()=>setFloor(Number(b.dataset.floor))));
 if(!window.THREE){fallback.style.display='block';canvas.style.display='none';statusText.textContent='Mimari yerleşim görünümü';start.style.display='none';return}
 try{
-const THREE=window.THREE;
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
-renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
-const scene=new THREE.Scene();scene.background=new THREE.Color(0xdce5e8);scene.fog=new THREE.Fog(0xdce5e8,34,82);
-const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,150);
-camera.position.set(0,1.68,13);
-const hemi=new THREE.HemisphereLight(0xf5f8f8,0x87949a,2.05);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xfff2df,2.4);sun.position.set(-13,24,12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-28;sun.shadow.camera.right=28;sun.shadow.camera.top=30;sun.shadow.camera.bottom=-30;scene.add(sun);
-const fill=new THREE.DirectionalLight(0xdcecff,.85);fill.position.set(16,12,-15);scene.add(fill);
-const mat=(color,roughness=.75,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
-const floorMat=mat(0xc9c9c2,.32),wallMat=mat(0xe9eceb,.88),white=mat(0xf5f5f0,.7),stone=mat(0xb9bcb9,.55),wood=mat(0x9a7655,.48),dark=mat(0x34434a,.48),metal=mat(0x89979b,.3,.72),glass=new THREE.MeshPhysicalMaterial({color:0xc9e0e5,roughness:.12,metalness:.12,transparent:true,opacity:.34,transmission:.22,thickness:.15}),green=mat(0x627c6d,.9),black=mat(0x27343a,.42);
-const box=(w,h,d,m,x,y,z,shadow=true)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;scene.add(o);return o};
-const cyl=(r1,r2,h,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,20),m);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o};
-const floorY=[0,4.5,9,13.5],H=4.5;
-box(34,.35,34,floorMat,0,-.22,0);
-box(34,.25,34,white,0,18.1,0);
+const T=window.THREE;
+const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+const scene=new T.Scene();scene.background=new T.Color(0xdce5e7);scene.fog=new T.Fog(0xdce5e7,48,115);
+const camera=new T.PerspectiveCamera(72,innerWidth/innerHeight,.1,220);camera.position.set(0,1.7,25);
+scene.add(new T.HemisphereLight(0xf7fbff,0x788780,2.0));
+const sun=new T.DirectionalLight(0xfff0d9,2.7);sun.position.set(-22,34,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-42;sun.shadow.camera.right=42;sun.shadow.camera.top=42;sun.shadow.camera.bottom=-42;scene.add(sun);
+const fill=new T.DirectionalLight(0xd8eaff,1.1);fill.position.set(25,18,-28);scene.add(fill);
+const mat=(c,r=.72,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const floorMat=mat(0xc9c9c1,.32),wall=mat(0xe9ece9),white=mat(0xf7f7f1),stone=mat(0xb9bfbd,.48),oak=mat(0x987653,.48),dark=mat(0x34444a,.48),metal=mat(0x89999d,.3,.68),leafMats=[mat(0x537764),mat(0x789276),mat(0x9ba77b),mat(0x416b5a)],soil=mat(0x51483d),glass=new T.MeshPhysicalMaterial({color:0xc8e1e6,roughness:.12,metalness:.08,transparent:true,opacity:.28,transmission:.25,thickness:.12}),fabric=mat(0xb9b4a8);
+const box=(w,h,d,m,x,y,z,sh=true)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;scene.add(o);return o};
+const cyl=(rt,rb,h,m,x,y,z)=>{const o=new T.Mesh(new T.CylinderGeometry(rt,rb,h,16),m);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o};
+const levels=[0,5.2,10.4,15.6],H=5.2,W=54,D=46,voidW=18,voidD=16;
+box(W,.42,D,floorMat,0,-.25,0);
+box(W,.3,D,white,0,20.95,0);
+// four full-height corner cores, facade, and open atrium ring
 for(let i=0;i<4;i++){
- const y=floorY[i];
- if(i>0){for(const x of [-12.1,12.1]){box(9.8,.24,34,white,x,y,0);box(9.8,.08,34,stone,x,y-.17,0)}for(const z of [-12.1,12.1]){box(34,.24,9.8,white,0,y,z);box(34,.08,9.8,stone,0,y-.17,z)}}
- // perimeter walls deliberately leave the atrium open in the middle
- box(.35,H,34,wallMat,-17,y+H/2,0);box(.35,H,34,wallMat,17,y+H/2,0);
- box(34,H,.35,wallMat,0,y+H/2,-17);
- // front facade glazing and solid piers
- for(let x=-14;x<=14;x+=7){box(.42,H,.55,white,x,y+H/2,16.75);box(6.55,3.35,.12,glass,x+3.5,y+2.15,16.75)}
- // corridor balcony edges around the open void
+ const y=levels[i];
  if(i>0){
-  const yy=y+.58;
-  for(const z of [-7.2,7.2]){box(11,.12,.22,metal,0,yy,z);box(11,.08,.22,glass,0,yy+.55,z);for(let x=-5;x<=5;x+=1)box(.035,.58,.035,metal,x,yy+.3,z)}
-  for(const x of [-7.2,7.2]){box(.22,.12,11,metal,x,yy,0);box(.22,.08,11,glass,x,yy+.55,0);for(let z=-5;z<=5;z+=1)box(.035,.58,.035,metal,x,yy+.3,z)}
+  // perimeter floor plates leave a broad 18 x 16 m atrium void
+  box((W-voidW)/2,.28,D,white,-(W+voidW)/4,y,0);
+  box((W-voidW)/2,.28,D,white,(W+voidW)/4,y,0);
+  box(voidW,.28,(D-voidD)/2,white,0,y,-(D+voidD)/4);
+  box(voidW,.28,(D-voidD)/2,white,0,y,(D+voidD)/4);
  }
- // upper floor corridor ceiling coves
-
+ // exterior walls and glazed front elevation
+ box(.38,H,D,wall,-W/2,y+H/2,0);box(.38,H,D,wall,W/2,y+H/2,0);
+ box(W,H,.38,wall,0,y+H/2,-D/2);
+ box(W,H,.34,wall,0,y+H/2,D/2);
+ for(let x=-24;x<=24;x+=8){box(.5,H,.5,white,x,y+H/2,D/2-.05);box(7.4,3.9,.12,glass,x+4,y+2.7,D/2-.08)}
+ // atrium edge balustrades, continuous around the opening
+ if(i>0){
+  for(let z of [-voidD/2,voidD/2]){box(voidW,.12,.22,metal,0,y+.68,z);box(voidW,.08,.22,glass,0,y+1.24,z);for(let x=-8;x<=8;x+=1)box(.045,.58,.045,metal,x,y+.98,z,false)}
+  for(let x of [-voidW/2,voidW/2]){box(.22,.12,voidD,metal,x,y+.68,0);box(.22,.08,voidD,glass,x,y+1.24,0);for(let z=-7;z<=7;z+=1)box(.045,.58,.045,metal,x,y+.98,z,false)}
+ }
 }
-// central atrium: four sides of upper-level gallery remain open to void
-// long bridge links on alternating levels
-for(let i=1;i<4;i++){
- const z=(i%2===0)?0:0;
- box(2.15,.18,13,stone,0,floorY[i]-.04,z);
- box(2.15,.05,13,wood,0,floorY[i]+.07,z);
- for(const x of [-1.04,1.04]){box(.06,.08,13,metal,x,floorY[i]+.72,z);box(.05,1.28,13,glass,x,floorY[i]+.68,z)}
-}
-// Reception zone, ground floor
-box(6.4,1.05,1.35,dark,0,.72,-9.8);
-box(6.55,.12,1.48,wood,0,1.3,-9.8);
-box(5.7,.04,.05,metal,0,.95,-9.08);
-box(1.8,.12,.12,white,0,1.46,-9.25,false);
-for(let x of [-2.2,2.2]){box(.04,.55,.05,metal,x,.72,-9.08)}
-// welcome feature wall and understated identity
-box(13,3.6,.28,white,0,2.0,-15.9);
-box(5.8,.025,.03,wood,0,2.5,-15.72,false);
-box(3.2,.035,.035,metal,0,2.12,-15.7,false);
-// seating islands
-function chair(x,z,rot){const g=new THREE.Group();const seat=new THREE.Mesh(new THREE.BoxGeometry(1.15,.18,.95),wood);seat.position.y=.48;g.add(seat);const back=new THREE.Mesh(new THREE.BoxGeometry(1.15,.8,.14),dark);back.position.set(0,.88,-.4);g.add(back);for(let a of [-.42,.42])for(let b of [-.34,.34]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.07,.48,.07),metal);leg.position.set(a,.24,b);g.add(leg)}g.position.set(x,0,z);g.rotation.y=rot;scene.add(g)}
-chair(-8,4,Math.PI/2);chair(-8,6,Math.PI/2);chair(8,4,-Math.PI/2);chair(8,6,-Math.PI/2);
-for(const p of [[-10,2],[10,2],[-10,9],[10,9]]){cyl(.72,.82,.24,wood,p[0],.12,p[1]);cyl(.64,.64,.12,green,p[0],.3,p[1]);for(let j=0;j<5;j++){const a=j*Math.PI*2/5;const leaf=new THREE.Mesh(new THREE.SphereGeometry(.32,10,8),green);leaf.scale.set(.6,1.2,.5);leaf.position.set(p[0]+Math.cos(a)*.28,.65,p[1]+Math.sin(a)*.28);scene.add(leaf)}}
-// stairs: broad ceremonial flights at both sides, with landings
-function staircase(x,z,dir,baseY){const width=3.2,steps=18,run=5.4,rise=H/steps;for(let i=0;i<steps;i++){const h=(i+1)*rise;const depth=run/steps;const zz=z+dir*(i*depth);box(width,h,depth+.04,stone,x,baseY+h/2,zz)}box(width,.18,1.4,white,x,baseY+H+.05,z+dir*(run+.65));}
-for(let level=0;level<3;level++){staircase(-12,-4,1,floorY[level]);staircase(12,-4,1,floorY[level]);}
-// lift core with doors on all levels
-for(let i=0;i<4;i++){const y=floorY[i];box(3.2,H,3.1,stone,13.1,y+H/2,-11);box(1.35,2.55,.08,metal,12.55,y+1.28,-9.42);box(1.35,2.55,.08,metal,13.95,y+1.28,-9.42);box(.025,2.5,.05,black,13.25,y+1.28,-9.34)}
-// corridor room fronts, doors and labels: no experiment imagery or equipment
-const labels=[
-['KARŞILAMA','BİLGİ / DANIŞMA','ORTAK ALAN'],
-['HÜCRE BİYOLOJİSİ','HİSTOLOJİ','DİJİTAL PATOLOJİ'],
-['GEN İFADESİ','PROTEİN ARAŞTIRMALARI','TÜMÖR İMMÜNOLOJİSİ'],
-['MOLEKÜL KEŞFİ','BİYOBELİRTEÇLER','HESAPLAMALI PATOLOJİ']
+// Room wings: six spacious research suites per floor, 24 named units in total.
+// Room partitions form two outer wings; the central corridor remains open to the atrium.
+const roomNames=[
+['Hücre Biyolojisi','Histoloji ve Doku','Dijital Patoloji','Organoid ve 3D Modeller','Tümör Mikroçevresi','Biyobanka ve Numune'],
+['Meme Kanseri Genetiği','BRCA1–BRCA2','RNA ve Gen İfadesi','Protein ve Sinyal Yolları','Epigenetik Araştırmalar','Hücresel Mekanizmalar'],
+['Hücre Göçü ve İnvazyon','Metastaz Araştırmaları','Tümör İmmünolojisi','Anjiyogenez','Kanser Kök Hücreleri','Molekül Keşfi'],
+['Tedavi Direnci','Yapay Zekâ ve Patoloji','Kişiselleştirilmiş Tıp','Biyobelirteç Araştırmaları','İlaç Geliştirme','Klinik Veri ve Biyoistatistik']
 ];
-for(let i=1;i<4;i++){const y=floorY[i];for(let j=0;j<3;j++){const x=-12+j*8;box(2.6,2.8,.18,wallMat,x,y+1.4,-16.7);box(1.05,2.25,.08,wood,x,y+1.12,-16.55);box(1.25,.36,.08,dark,x,y+2.78,-16.42);}}
-function labelSprite(text,x,y,z){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#263943';ctx.fillRect(0,0,512,128);ctx.fillStyle='#f3f5f4';ctx.font='600 30px Arial';ctx.textAlign='center';ctx.fillText(text,256,78);const t=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true}));s.position.set(x,y,z);s.scale.set(3.1,.78,1);scene.add(s)}
-for(let i=0;i<4;i++){labelSprite(['GİRİŞ VE KARŞILAMA','ARAŞTIRMA BİRİMLERİ','ARAŞTIRMA BİRİMLERİ','ARAŞTIRMA BİRİMLERİ'][i],0,floorY[i]+3.2,-15.45)}
-// ceiling skylight with metal ribs
-box(19,.22,19,glass,0,17.95,0);
-for(let p=-8;p<=8;p+=2){box(.055,.1,19,metal,p,18.08,0,false);box(19,.1,.055,metal,0,18.08,p,false)}
-// columns at edges and interior corners
-for(let y of [0,4.5,9,13.5])for(let x of [-15,15])for(let z of [-14,14])cyl(.22,.25,H,white,x,y+H/2,z);
-// decorative vertical timber fins in lobby
-for(let x=-6;x<=6;x+=.42)box(.045,3.5,.12,wood,x,1.75,-15.45,false);
-// a restrained indoor tree
-cyl(.52,.7,.38,wood,0,.19,5);
-const trunk=cyl(.16,.28,2.5,wood,0,1.5,5);
-for(let i=0;i<12;i++){const a=i*Math.PI*2/12;const leaf=new THREE.Mesh(new THREE.SphereGeometry(.72,12,10),green);leaf.scale.set(.75,1.2,.72);leaf.position.set(Math.cos(a)*.48,2.75+Math.sin(i*3)*.25,5+Math.sin(a)*.48);scene.add(leaf)}
-// first person movement
-let yaw=0,pitch=0,locked=false,currentFloor=0;
-const keys={};const velocity=new THREE.Vector3();const direction=new THREE.Vector3();
-function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
-function pointerMove(e){if(!locked)return;yaw-=e.movementX*.0022;pitch-=e.movementY*.0018;pitch=clamp(pitch,-1.15,1.15);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch}
+function sign(text,x,y,z){
+ const c=document.createElement('canvas');c.width=512;c.height=128;const q=c.getContext('2d');q.fillStyle='#263b43';q.fillRect(0,0,512,128);q.fillStyle='#f5f6f2';q.font='600 27px Arial';q.textAlign='center';q.fillText(text.toLocaleUpperCase('tr-TR'),256,78);
+ const tex=new T.CanvasTexture(c);const s=new T.Sprite(new T.SpriteMaterial({map:tex}));s.position.set(x,y,z);s.scale.set(4.4,1.1,1);scene.add(s);
+}
+for(let f=1;f<4;f++){
+ const y=levels[f];
+ // Three suites along each outer side; partitions and doors face the main circulation.
+ for(let side of [-1,1]){
+  const z=side*19.3;
+  for(let j=0;j<3;j++){
+   const x=-17+j*17;
+   box(15.8,3.55,.22,wall,x,y+1.78,z);
+   box(.22,3.55,8.2,wall,x-7.9,y+1.78,side*15.2);
+   box(.22,3.55,8.2,wall,x+7.9,y+1.78,side*15.2);
+   box(2.0,2.65,.12,oak,x,y+1.32,side*15.1);
+   box(2.2,.42,.12,dark,x,y+3.08,side*15.0);
+   sign(roomNames[f-1][(side===-1?0:3)+j],x,y+3.35,side*14.85);
+   // interior desks and seating, visible from the open door zone
+   for(let dx of [-4.6,4.6]){box(2.3,.12,1.15,oak,x+dx,y+1.05,side*18.2);box(.12,.9,.12,metal,x+dx-1,y+.52,side*18.2);box(.12,.9,.12,metal,x+dx+1,y+.52,side*18.2)}
+   box(1.15,.5,.12,fabric,x,y+.55,side*18.1);
+  }
+ }
+}
+// Ground floor welcome lounge, reception, auditorium-style gathering and café seating
+box(8,.95,1.8,dark,0,.72,-16.7);box(8.2,.13,1.95,oak,0,1.27,-16.7);
+box(13,4.2,.28,white,0,2.25,-22.3);
+sign('Meme Kanseri Araştırma Enstitüsü',0,3.55,-22.0);
+for(let x of [-16,-11,11,16])for(let z of [-17,-11,11,17]){
+ cyl(.72,.82,.22,oak,x,.12,z);cyl(.64,.64,.1,leafMats[1],x,.29,z);
+}
+function bench(x,z,rot=0){const g=new T.Group();const seat=new T.Mesh(new T.BoxGeometry(3,.2,.85),oak);seat.position.y=.55;g.add(seat);const back=new T.Mesh(new T.BoxGeometry(3,.85,.14),fabric);back.position.set(0,1,-.35);g.add(back);g.position.set(x,0,z);g.rotation.y=rot;scene.add(g)}
+bench(-17,2,Math.PI/2);bench(17,2,-Math.PI/2);bench(-17,8,Math.PI/2);bench(17,8,-Math.PI/2);
+for(let x of [-8,8]){box(3,.72,1.2,oak,x,.38,-8);for(let dx of [-1,1])cyl(.12,.12,.8,metal,x+dx,.4,-8)}
+// multi-layer botanical atrium: clustered shrubs, varied broadleaf plants, palms and hanging greenery
+function leaf(x,y,z,scale,rotation,material){const o=new T.Mesh(new T.SphereGeometry(1,10,8),material);o.scale.set(.24*scale,.075*scale,.62*scale);o.position.set(x,y,z);o.rotation.set(.2,rotation,.45);o.castShadow=true;scene.add(o)}
+function plantCluster(x,z,scale=1){
+ cyl(1.2*scale,1.35*scale,.45,stone,x,.22,z);cyl(1.08*scale,1.08*scale,.18,soil,x,.5,z);
+ for(let k=0;k<4;k++){const a=k*Math.PI/2+.4;const h=(1.3+Math.random()*.9)*scale;const px=x+Math.cos(a)*.38*scale,pz=z+Math.sin(a)*.38*scale;cyl(.045*scale,.08*scale,h*.6,greenMat(),px,.5+h*.3,pz);for(let n=0;n<6;n++){const ang=a+n*1.047;leaf(px+Math.cos(ang)*.3*scale,.62+h*.52,pz+Math.sin(ang)*.3*scale,(.9+Math.random()*.5)*scale,ang,leafMats[(k+n)%leafMats.length])}}
+}
+function greenMat(){return leafMats[1]}
+function palm(x,z,s=1){
+ cyl(.12*s,.2*s,3.2*s,oak,x,1.6*s,z);
+ for(let i=0;i<9;i++){const a=i*Math.PI*2/9;const l=new T.Mesh(new T.ConeGeometry(.22*s,2.4*s,7),leafMats[i%4]);l.position.set(x+Math.cos(a)*.78*s,3.1*s,z+Math.sin(a)*.78*s);l.rotation.z=-Math.cos(a)*.9;l.rotation.x=Math.sin(a)*.9;scene.add(l)}
+}
+plantCluster(-5,-3,1.2);plantCluster(5,-3,1.1);plantCluster(-5,4,1.0);plantCluster(5,4,1.25);palm(-2,1,1.1);palm(2,2,.9);
+for(let i=0;i<18;i++){const x=-8+Math.random()*16,z=-6+Math.random()*12; if(Math.abs(x)>4.5||Math.abs(z)>3.5)plantCluster(x,z,.34+Math.random()*.25)}
+// hanging botanical vines from upper gallery edges
+for(let f=1;f<4;f++)for(let x=-7;x<=7;x+=2){const vine=new T.Mesh(new T.CylinderGeometry(.018,.025,1.4+(x%3)*.15,6),leafMats[1]);vine.position.set(x,levels[f]+3.8,-8.1);scene.add(vine);for(let k=0;k<4;k++)leaf(x+Math.sin(k)*.2,levels[f]+3.1-k*.25,-8.1,.42,k,leafMats[k%4])}
+// Wide sculptural stairs on both atrium sides, with landings
+function stairs(x,z,base,dir=1){const count=22,run=8.8,rise=H/count;for(let i=0;i<count;i++){const h=(i+1)*rise;box(4.2,h,run/count+.04,stone,x,base+h/2,z+dir*i*run/count)}box(4.5,.2,1.8,white,x,base+H+.08,z+dir*(run+.85))}
+for(let f=0;f<3;f++){stairs(-21,-5,levels[f],1);stairs(21,-5,levels[f],1)}
+// two glass lifts, four landings
+for(let x of [-23,23]){box(3.4,20.5,.3,glass,x,10.25,-18.7);box(3.4,20.5,.3,glass,x,10.25,-22);for(let f=0;f<4;f++){box(1.3,2.6,.12,metal,x,levels[f]+1.35,-18.45);sign('Asansör',x,levels[f]+3.2,-18.2)}}
+// Human-scale figures: reception staff and visitors, understated and non-cartoonish
+const skin=mat(0xb98569),shirts=[mat(0x536b72),mat(0x8c7561),mat(0x536452),mat(0x65758a)],pants=mat(0x303c43);
+function person(x,z,scale=1,shirt=shirts[0],rot=0){
+ const g=new T.Group();
+ const torso=new T.Mesh(new T.CapsuleGeometry(.24,.66,4,8),shirt);torso.position.y=1.22;g.add(torso);
+ const head=new T.Mesh(new T.SphereGeometry(.17,12,10),skin);head.position.y=1.9;g.add(head);
+ const hair=new T.Mesh(new T.SphereGeometry(.175,10,8),dark);hair.scale.set(1, .55,1);hair.position.y=2.0;g.add(hair);
+ for(let s of [-1,1]){const arm=new T.Mesh(new T.CapsuleGeometry(.075,.48,4,7),shirt);arm.position.set(s*.31,1.25,0);arm.rotation.z=s*.16;g.add(arm);const leg=new T.Mesh(new T.CapsuleGeometry(.09,.55,4,7),pants);leg.position.set(s*.13,.48,0);g.add(leg)}
+ g.position.set(x,0,z);g.scale.setScalar(scale);g.rotation.y=rot;scene.add(g)
+}
+person(-2,-14,1,shirts[0],Math.PI);person(3,-13,.98,shirts[2],-.4);person(-13,1,1.02,shirts[1],Math.PI/2);person(13,5,1,shirts[3],-Math.PI/2);
+for(let f=1;f<4;f++){person(-18,0,.98,shirts[f%4],Math.PI/2);person(18,4,.98,shirts[(f+1)%4],-Math.PI/2)}
+// Skylight, roof ribs, columns and architectural lighting
+box(19,.18,17,glass,0,20.72,0);for(let p=-8;p<=8;p+=2){box(.06,.12,17,metal,p,20.84,0,false);box(19,.12,.06,metal,0,20.84,p,false)}
+for(let y of levels)for(let x of [-25,25])for(let z of [-21,21])cyl(.24,.28,H,white,x,y+H/2,z);
+for(let x=-10;x<=10;x+=.5)box(.045,4.1,.12,oak,x,2.05,-22.05,false);
+// floor indicators
+for(let f=1;f<4;f++)sign('KAT '+f,0,levels[f]+3.8,0);
+// first-person navigation, corrected forward/back direction
+let yaw=0,pitch=0,locked=false,currentFloor=0;const keys={};const move=new T.Vector3();
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===canvas;statusText.textContent=locked?'Serbest dolaşım aktif':'Mimari alan hazır';if(locked)start.style.display='none'});
-document.addEventListener('mousemove',pointerMove);
+document.addEventListener('mousemove',e=>{if(!locked)return;yaw-=e.movementX*.0022;pitch=clamp(pitch-e.movementY*.0018,-1.15,1.15);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch});
 canvas.addEventListener('click',()=>{if(!locked&&start.style.display==='none')canvas.requestPointerLock?.()});
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault()});
 document.addEventListener('keyup',e=>keys[e.code]=false);
-window.__setFloor=function(n){currentFloor=n;camera.position.set(0,floorY[n]+1.68,12);yaw=0;pitch=0;camera.rotation.set(0,0,0);if(locked)document.exitPointerLock();say(['Zemin kata geçildi','Birinci kata geçildi','İkinci kata geçildi','Üçüncü kata geçildi'][n])};
-document.getElementById('enter').addEventListener('click',()=>{start.style.display='none';canvas.requestPointerLock?.();if(!renderer.capabilities.isWebGL2) say('3D alan başlatıldı')});
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(locked){direction.set(0,0,0);if(keys.KeyW||keys.ArrowUp)direction.z-=1;if(keys.KeyS||keys.ArrowDown)direction.z+=1;if(keys.KeyA||keys.ArrowLeft)direction.x-=1;if(keys.KeyD||keys.ArrowRight)direction.x+=1;if(direction.lengthSq()>0){direction.normalize();const speed=keys.ShiftLeft?7:4.1;const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));camera.position.addScaledVector(forward,direction.z*speed*dt);camera.position.addScaledVector(right,direction.x*speed*dt);camera.position.x=clamp(camera.position.x,-15.3,15.3);camera.position.z=clamp(camera.position.z,-15.2,15.2);if(currentFloor>0&&Math.abs(camera.position.x)<7.15&&Math.abs(camera.position.z)<7.15&&Math.abs(camera.position.x)>1.08){camera.position.x=Math.sign(camera.position.x||1)*7.16}}}renderer.render(scene,camera)}
-const clock=new THREE.Clock();
-window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7))});
-animate();statusText.textContent='3D mimari yüklendi';
+window.__setFloor=function(n){currentFloor=n;camera.position.set(0,levels[n]+1.7,24);yaw=0;pitch=0;camera.rotation.set(0,0,0);if(locked)document.exitPointerLock();say(['Zemin kata geçildi','Birinci kata geçildi','İkinci kata geçildi','Üçüncü kata geçildi'][n])};
+document.getElementById('enter').addEventListener('click',()=>{start.style.display='none';canvas.requestPointerLock?.()});
+const clock=new T.Clock();
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(locked){
+ const forwardAmount=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
+ const sideAmount=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+ move.set(0,0,0);
+ const forward=new T.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
+ const right=new T.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+ const speed=keys.ShiftLeft?8:5.2;
+ move.addScaledVector(forward,forwardAmount).addScaledVector(right,sideAmount);
+ if(move.lengthSq()>0){move.normalize();camera.position.addScaledVector(move,speed*dt)}
+ camera.position.x=clamp(camera.position.x,-25,25);camera.position.z=clamp(camera.position.z,-21,21);
+ camera.position.y=levels[currentFloor]+1.7;
+ }renderer.render(scene,camera)}
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6))});
+animate();statusText.textContent='Genişletilmiş 3D mimari yüklendi';
 }catch(err){console.error(err);canvas.style.display='none';fallback.style.display='block';statusText.textContent='Mimari yerleşim görünümü';start.style.display='none'}
 })();
 </script>
