@@ -586,7 +586,7 @@ person(-2,0,-14,mat(0x657d7b),Math.PI);person(3,0,-14,mat(0x8c7561),-.4);person(
 
 /* A small, distributed research team gives the six active laboratories a lived-in scale. */
 labData.forEach((lab,i)=>{
- const worker=person(lab.side*35.1,floorY,lab.z+(i%2?1.35:-1.35),M.coat,lab.side>0?-Math.PI/2:Math.PI/2);
+ const worker=person(lab.side*35.1,levels[1],lab.z+(i%2?1.35:-1.35),M.coat,lab.side>0?-Math.PI/2:Math.PI/2);
  worker.scale.setScalar(.96);
 });
 /* A few additional visitors and researchers in shared circulation areas. */
