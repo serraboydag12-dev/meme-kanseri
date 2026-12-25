@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9edf0">
+<title>Akademik Araştırma Merkezi | Mimari Keşif</title>
+<style>
+:root{--ink:#17242d;--muted:#65737c;--line:rgba(30,48,59,.13);--glass:rgba(249,251,252,.88);--accent:#9b7650}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e8edf0;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+#scene{position:fixed;inset:0;display:block;width:100%;height:100%;outline:none}
+#fallback{position:fixed;inset:0;display:none;background:linear-gradient(135deg,#e8edf0,#d8e0e4);overflow:auto}
+.topbar{position:fixed;z-index:5;left:24px;right:24px;top:20px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.brand,.status,.panel,.hint,.floor-nav{pointer-events:auto;background:var(--glass);border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 38px rgba(24,40,50,.10);backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:13px;padding:11px 16px;border-radius:15px}
+.mark{width:34px;height:34px;border:1px solid rgba(155,118,80,.45);border-radius:10px;display:grid;place-items:center;color:var(--accent);font-weight:800;font-size:13px;letter-spacing:-1px}
+.brand strong{display:block;font-size:12px;letter-spacing:.11em;text-transform:uppercase}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px;letter-spacing:.08em}
+.status{padding:10px 14px;border-radius:999px;font-size:11px;color:#53636d;display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:#4f947b;box-shadow:0 0 0 4px rgba(79,148,123,.12)}
+.panel{position:fixed;z-index:4;left:24px;top:50%;transform:translateY(-42%);width:235px;padding:18px;border-radius:18px}
+.eyebrow{font-size:9px;font-weight:750;letter-spacing:.17em;text-transform:uppercase;color:var(--accent)}
+.panel h1{font-size:21px;line-height:1.18;letter-spacing:-.04em;margin:9px 0 8px;font-weight:650}
+.panel p{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
+.rule{height:1px;background:var(--line);margin:15px 0}
+.metric{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:10px;color:var(--muted)}
+.metric b{font-size:11px;color:var(--ink);font-weight:650}
+.floor-nav{position:fixed;z-index:5;right:24px;top:50%;transform:translateY(-50%);padding:9px;border-radius:17px;display:flex;flex-direction:column;gap:5px}
+.floor-nav button{width:44px;height:42px;border:0;border-radius:11px;background:transparent;color:#5d6a73;font:600 11px inherit;cursor:pointer;transition:.2s}
+.floor-nav button:hover,.floor-nav button.active{background:#253944;color:white}
+.floor-nav button span{display:block;font-size:8px;opacity:.72;margin-top:2px}
+.hint{position:fixed;z-index:5;left:50%;bottom:22px;transform:translateX(-50%);padding:10px 16px;border-radius:999px;color:#52616b;font-size:10px;white-space:nowrap}
+.hint b{color:#253944}
+.crosshair{position:fixed;z-index:2;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(25,40,50,.28);pointer-events:none;opacity:.8}
+#start{position:fixed;z-index:8;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,rgba(231,237,240,.84),rgba(215,225,229,.78));backdrop-filter:blur(9px)}
+.start-card{width:min(480px,calc(100vw - 36px));padding:34px;border-radius:24px;background:rgba(250,252,252,.94);border:1px solid white;box-shadow:0 28px 90px rgba(27,43,52,.18)}
+.start-card .eyebrow{margin-bottom:12px}.start-card h2{font-size:30px;letter-spacing:-.05em;line-height:1.05;margin:0 0 12px;font-weight:650}
+.start-card p{font-size:13px;color:#65737c;line-height:1.7;margin:0 0 22px}
+.primary{border:0;border-radius:12px;padding:13px 18px;background:#243944;color:white;font-weight:650;font-size:12px;cursor:pointer}
+.start-foot{font-size:10px;color:#839099;margin-top:14px}
+#notice{position:fixed;z-index:9;left:50%;top:82px;transform:translateX(-50%);background:rgba(31,48,58,.88);color:white;padding:9px 14px;border-radius:10px;font-size:11px;opacity:0;transition:opacity .25s;pointer-events:none}
+.fallback-card{max-width:900px;margin:8vh auto;padding:34px;background:white;border-radius:24px;box-shadow:0 20px 60px #22334418}
+.fallback-atrium{height:360px;margin:24px 0;background:linear-gradient(90deg,#dfe6e8 0 17%,#f8faf9 17% 83%,#dfe6e8 83%);border:12px solid #d0dadd;position:relative;display:flex;align-items:center;justify-content:center}
+.fallback-void{width:48%;height:68%;border:2px solid #9aabb1;background:linear-gradient(135deg,#edf1f1,#dfe7e7);display:grid;place-items:center;color:#687981;font-size:12px;letter-spacing:.1em}
+.fallback-levels{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-around;padding:10px 0}
+.fallback-levels i{height:2px;background:#9aabb1;display:block}
+@media(max-width:700px){.topbar{left:12px;right:12px;top:12px}.brand{padding:9px 11px}.brand strong{font-size:10px}.brand small{font-size:8px}.status{font-size:9px;padding:8px 10px}.panel{left:12px;top:auto;bottom:72px;transform:none;width:min(210px,58vw);padding:13px}.panel h1{font-size:17px}.panel p{font-size:10px}.floor-nav{right:12px}.hint{bottom:14px;font-size:9px;max-width:calc(100vw - 24px);white-space:normal;text-align:center}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Dört katlı akademik araştırma merkezinin 3 boyutlu iç mekânı"></canvas>
+<div id="fallback"><div class="fallback-card"><div class="eyebrow">Mimari keşif · 01</div><h1>Akademik Araştırma Merkezi</h1><p>3D görüntü bu tarayıcıda başlatılamadı. Sayfa boş bırakılmadı; mimari yerleşim özeti aşağıda gösteriliyor.</p><div class="fallback-atrium"><div class="fallback-levels"><i></i><i></i><i></i></div><div class="fallback-void">MERKEZİ ATRİYUM</div></div><p><b>4 kat · Açık galeri boşluğu · Cam korkuluklar · Karşılama bankosu · Merdiven · Asansör</b></p></div></div>
+<div class="topbar"><div class="brand"><div class="mark">AM</div><div><strong>Akademik Araştırma Merkezi</strong><small>MEME KANSERİ ARAŞTIRMA ENSTİTÜSÜ</small></div></div><div class="status"><i class="dot"></i><span id="statusText">Mimari alan hazır</span></div></div>
+<aside class="panel"><div class="eyebrow">Mimari keşif · Zemin kat</div><h1 id="floorTitle">Karşılama ve atriyum</h1><p id="floorDesc">Dört kat boyunca yükselen merkezi boşluk, gün ışığı alan galeriler ve ferah bir üniversite enstitüsü girişi.</p><div class="rule"></div><div class="metric"><span>Yapı</span><b>4 kat</b></div><div class="metric"><span>Merkezi alan</span><b>Açık atriyum</b></div><div class="metric"><span>İç mekân</span><b>Kamusal alan</b></div></aside>
+<nav class="floor-nav" aria-label="Kat seçimi"><button class="active" data-floor="0">G<span>Zemin</span></button><button data-floor="1">01<span>Birinci</span></button><button data-floor="2">02<span>İkinci</span></button><button data-floor="3">03<span>Üçüncü</span></button></nav>
+<div class="crosshair"></div><div class="hint"><b>W A S D</b> hareket · <b>Fare</b> bakış · <b>ESC</b> imleci bırak · Sağdaki katlardan geçiş yap</div>
+<div id="start"><div class="start-card"><div class="eyebrow">Akademik Araştırma Merkezi</div><h2>Dört katlı bir yapıyı keşfedin.</h2><p>Geniş karşılama alanı, dört kat boyunca devam eden atriyum, cam galeriler ve doğal ışık. Bu ilk sürüm mimari dolaşıma odaklanır; deney veya laboratuvar uygulaması içermez.</p><button class="primary" id="enter">Merkeze gir</button><div class="start-foot">En iyi deneyim için masaüstü bilgisayar ve klavye-fare önerilir.</div></div></div>
+<div id="notice"></div>
+<script src="../akademik-merkez/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+const canvas=document.getElementById('scene'), fallback=document.getElementById('fallback');
+const start=document.getElementById('start'), notice=document.getElementById('notice');
+const floorTitle=document.getElementById('floorTitle'),floorDesc=document.getElementById('floorDesc');
+const statusText=document.getElementById('statusText');
+const descriptions=[
+['Karşılama ve atriyum','Dört kat boyunca yükselen merkezi boşluk, gün ışığı alan galeriler ve ferah bir üniversite enstitüsü girişi.'],
+['Birinci kat galerisi','Atriyumu çevreleyen cam korkuluklu dolaşım alanı ve araştırma birimlerine ayrılmış kapalı bölümler.'],
+['İkinci kat galerisi','Merkezi boşluğa bakan sakin dolaşım hattı, köprü geçişleri ve doğal ışık alan ortak alanlar.'],
+['Üçüncü kat galerisi','Üst galeri, atriyumun yüksekliğini ve dört katlı iç mimariyi bütünüyle algılamaya imkân verir.']
+];
+function say(s){notice.textContent=s;notice.style.opacity='1';clearTimeout(say.t);say.t=setTimeout(()=>notice.style.opacity='0',1800)}
+function setFloor(n){n=Math.max(0,Math.min(3,n));floorTitle.textContent=descriptions[n][0];floorDesc.textContent=descriptions[n][1];document.querySelectorAll('[data-floor]').forEach(b=>b.classList.toggle('active',Number(b.dataset.floor)===n));statusText.textContent=['Zemin kat','Birinci kat','İkinci kat','Üçüncü kat'][n]+' · Görünüm';if(window.__setFloor)window.__setFloor(n)}
+document.querySelectorAll('[data-floor]').forEach(b=>b.addEventListener('click',()=>setFloor(Number(b.dataset.floor))));
+if(!window.THREE){fallback.style.display='block';canvas.style.display='none';statusText.textContent='Mimari yerleşim görünümü';start.style.display='none';return}
+try{
+const THREE=window.THREE;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xdce5e8);scene.fog=new THREE.Fog(0xdce5e8,34,82);
+const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,150);
+camera.position.set(0,1.68,13);
+const hemi=new THREE.HemisphereLight(0xf5f8f8,0x87949a,2.05);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff2df,2.4);sun.position.set(-13,24,12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-28;sun.shadow.camera.right=28;sun.shadow.camera.top=30;sun.shadow.camera.bottom=-30;scene.add(sun);
+const fill=new THREE.DirectionalLight(0xdcecff,.85);fill.position.set(16,12,-15);scene.add(fill);
+const mat=(color,roughness=.75,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const floorMat=mat(0xc9c9c2,.32),wallMat=mat(0xe9eceb,.88),white=mat(0xf5f5f0,.7),stone=mat(0xb9bcb9,.55),wood=mat(0x9a7655,.48),dark=mat(0x34434a,.48),metal=mat(0x89979b,.3,.72),glass=new THREE.MeshPhysicalMaterial({color:0xc9e0e5,roughness:.12,metalness:.12,transparent:true,opacity:.34,transmission:.22,thickness:.15}),green=mat(0x627c6d,.9),black=mat(0x27343a,.42);
+const box=(w,h,d,m,x,y,z,shadow=true)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;scene.add(o);return o};
+const cyl=(r1,r2,h,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,20),m);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o};
+const floorY=[0,4.5,9,13.5],H=4.5;
+box(34,.35,34,floorMat,0,-.22,0);
+box(34,.25,34,white,0,18.1,0);
+for(let i=0;i<4;i++){
+ const y=floorY[i];
+ if(i>0){box(34,.24,34,white,0,y,0);box(34,.08,34,stone,0,y-.17,0)}
+ // perimeter walls deliberately leave the atrium open in the middle
+ box(.35,H,34,wallMat,-17,y+H/2,0);box(.35,H,34,wallMat,17,y+H/2,0);
+ box(34,H,.35,wallMat,0,y+H/2,-17);
+ // front facade glazing and solid piers
+ for(let x=-14;x<=14;x+=7){box(.42,H,.55,white,x,y+H/2,16.75);box(6.55,3.35,.12,glass,x+3.5,y+2.15,16.75)}
+ // corridor balcony edges around the open void
+ if(i>0){
+  const yy=y+.58;
+  for(const z of [-7.2,7.2]){box(11,.12,.22,metal,0,yy,z);box(11,.08,.22,glass,0,yy+.55,z);for(let x=-5;x<=5;x+=1)box(.035,.58,.035,metal,x,yy+.3,z)}
+  for(const x of [-7.2,7.2]){box(.22,.12,11,metal,x,yy,0);box(.22,.08,11,glass,x,yy+.55,0);for(let z=-5;z<=5;z+=1)box(.035,.58,.035,metal,x,yy+.3,z)}
+ }
+ // upper floor corridor ceiling coves
+ if(i<3){box(34,.10,34,white,0,y+H-.08,0)}
+}
+// central atrium: four sides of upper-level gallery remain open to void
+// long bridge links on alternating levels
+for(let i=1;i<4;i++){
+ const z=(i%2===0)?0:0;
+ box(2.15,.18,13,stone,0,floorY[i]-.04,z);
+ box(2.15,.05,13,wood,0,floorY[i]+.07,z);
+ for(const x of [-1.04,1.04]){box(.06,.08,13,metal,x,floorY[i]+.72,z);box(.05,1.28,13,glass,x,floorY[i]+.68,z)}
+}
+// Reception zone, ground floor
+box(6.4,1.05,1.35,dark,0,.72,-9.8);
+box(6.55,.12,1.48,wood,0,1.3,-9.8);
+box(5.7,.04,.05,metal,0,.95,-9.08);
+box(1.8,.12,.12,white,0,1.46,-9.25,false);
+for(let x of [-2.2,2.2]){box(.04,.55,.05,metal,x,.72,-9.08)}
+// welcome feature wall and understated identity
+box(13,3.6,.28,white,0,2.0,-15.9);
+box(5.8,.025,.03,wood,0,2.5,-15.72,false);
+box(3.2,.035,.035,metal,0,2.12,-15.7,false);
+// seating islands
+function chair(x,z,rot){const g=new THREE.Group();const seat=new THREE.Mesh(new THREE.BoxGeometry(1.15,.18,.95),wood);seat.position.y=.48;g.add(seat);const back=new THREE.Mesh(new THREE.BoxGeometry(1.15,.8,.14),dark);back.position.set(0,.88,-.4);g.add(back);for(let a of [-.42,.42])for(let b of [-.34,.34]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.07,.48,.07),metal);leg.position.set(a,.24,b);g.add(leg)}g.position.set(x,0,z);g.rotation.y=rot;scene.add(g)}
+chair(-8,4,Math.PI/2);chair(-8,6,Math.PI/2);chair(8,4,-Math.PI/2);chair(8,6,-Math.PI/2);
+for(const p of [[-10,2],[10,2],[-10,9],[10,9]]){cyl(.72,.82,.24,wood,p[0],.12,p[1]);cyl(.64,.64,.12,green,p[0],.3,p[1]);for(let j=0;j<5;j++){const a=j*Math.PI*2/5;const leaf=new THREE.Mesh(new THREE.SphereGeometry(.32,10,8),green);leaf.scale.set(.6,1.2,.5);leaf.position.set(p[0]+Math.cos(a)*.28,.65,p[1]+Math.sin(a)*.28);scene.add(leaf)}}
+// stairs: broad ceremonial flights at both sides, with landings
+function staircase(x,z,dir){const width=3.2,steps=18,run=5.4,rise=H/steps;for(let i=0;i<steps;i++){const h=(i+1)*rise;const depth=run/steps;const zz=z+dir*(i*depth);box(width,h,depth+.04,stone,x,h/2,zz)}box(width,.18,1.4,white,x,H+.05,z+dir*(run+.65));}
+staircase(-12,-4,1);staircase(12,-4,1);
+// lift core with doors on all levels
+for(let i=0;i<4;i++){const y=floorY[i];box(3.2,H,3.1,stone,13.1,y+H/2,-11);box(1.35,2.55,.08,metal,12.55,y+1.28,-9.42);box(1.35,2.55,.08,metal,13.95,y+1.28,-9.42);box(.025,2.5,.05,black,13.25,y+1.28,-9.34)}
+// corridor room fronts, doors and labels: no experiment imagery or equipment
+const labels=[
+['KARŞILAMA','BİLGİ / DANIŞMA','ORTAK ALAN'],
+['HÜCRE BİYOLOJİSİ','HİSTOLOJİ','DİJİTAL PATOLOJİ'],
+['GEN İFADESİ','PROTEİN ARAŞTIRMALARI','TÜMÖR İMMÜNOLOJİSİ'],
+['MOLEKÜL KEŞFİ','BİYOBELİRTEÇLER','HESAPLAMALI PATOLOJİ']
+];
+for(let i=1;i<4;i++){const y=floorY[i];for(let j=0;j<3;j++){const x=-12+j*8;box(2.6,2.8,.18,wallMat,x,y+1.4,-16.7);box(1.05,2.25,.08,wood,x,y+1.12,-16.55);box(1.25,.36,.08,dark,x,y+2.78,-16.42);}}
+function labelSprite(text,x,y,z){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#263943';ctx.fillRect(0,0,512,128);ctx.fillStyle='#f3f5f4';ctx.font='600 30px Arial';ctx.textAlign='center';ctx.fillText(text,256,78);const t=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true}));s.position.set(x,y,z);s.scale.set(3.1,.78,1);scene.add(s)}
+for(let i=0;i<4;i++){labelSprite(['GİRİŞ VE KARŞILAMA','ARAŞTIRMA BİRİMLERİ','ARAŞTIRMA BİRİMLERİ','ARAŞTIRMA BİRİMLERİ'][i],0,floorY[i]+3.2,-15.45)}
+// ceiling skylight with metal ribs
+box(19,.22,19,glass,0,17.95,0);
+for(let p=-8;p<=8;p+=2){box(.055,.1,19,metal,p,18.08,0,false);box(19,.1,.055,metal,0,18.08,p,false)}
+// columns at edges and interior corners
+for(let y of [0,4.5,9,13.5])for(let x of [-15,15])for(let z of [-14,14])cyl(.22,.25,H,white,x,y+H/2,z);
+// decorative vertical timber fins in lobby
+for(let x=-6;x<=6;x+=.42)box(.045,3.5,.12,wood,x,1.75,-15.45,false);
+// a restrained indoor tree
+cyl(.52,.7,.38,wood,0,.19,5);
+const trunk=cyl(.16,.28,2.5,wood,0,1.5,5);
+for(let i=0;i<12;i++){const a=i*Math.PI*2/12;const leaf=new THREE.Mesh(new THREE.SphereGeometry(.72,12,10),green);leaf.scale.set(.75,1.2,.72);leaf.position.set(Math.cos(a)*.48,2.75+Math.sin(i*3)*.25,5+Math.sin(a)*.48);scene.add(leaf)}
+// first person movement
+let yaw=0,pitch=0,locked=false,currentFloor=0;
+const keys={};const velocity=new THREE.Vector3();const direction=new THREE.Vector3();
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function pointerMove(e){if(!locked)return;yaw-=e.movementX*.0022;pitch-=e.movementY*.0018;pitch=clamp(pitch,-1.15,1.15);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch}
+document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===canvas;statusText.textContent=locked?'Serbest dolaşım aktif':'Mimari alan hazır';if(locked)start.style.display='none'});
+document.addEventListener('mousemove',pointerMove);
+canvas.addEventListener('click',()=>{if(!locked&&start.style.display==='none')canvas.requestPointerLock?.()});
+document.addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault()});
+document.addEventListener('keyup',e=>keys[e.code]=false);
+window.__setFloor=function(n){currentFloor=n;camera.position.set(0,floorY[n]+1.68,12);yaw=0;pitch=0;camera.rotation.set(0,0,0);if(locked)document.exitPointerLock();say(['Zemin kata geçildi','Birinci kata geçildi','İkinci kata geçildi','Üçüncü kata geçildi'][n])};
+document.getElementById('enter').addEventListener('click',()=>{start.style.display='none';canvas.requestPointerLock?.();if(!renderer.capabilities.isWebGL2) say('3D alan başlatıldı')});
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(locked){direction.set(0,0,0);if(keys.KeyW||keys.ArrowUp)direction.z-=1;if(keys.KeyS||keys.ArrowDown)direction.z+=1;if(keys.KeyA||keys.ArrowLeft)direction.x-=1;if(keys.KeyD||keys.ArrowRight)direction.x+=1;if(direction.lengthSq()>0){direction.normalize();const speed=keys.ShiftLeft?7:4.1;const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));camera.position.addScaledVector(forward,direction.z*speed*dt);camera.position.addScaledVector(right,direction.x*speed*dt);camera.position.x=clamp(camera.position.x,-15.3,15.3);camera.position.z=clamp(camera.position.z,-15.2,15.2)}}renderer.render(scene,camera)}
+const clock=new THREE.Clock();
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7))});
+animate();statusText.textContent='3D mimari yüklendi';
+}catch(err){console.error(err);canvas.style.display='none';fallback.style.display='block';statusText.textContent='Mimari yerleşim görünümü';start.style.display='none'}
+})();
+</script>
+</body></html>
