@@ -680,7 +680,7 @@ function adjustDeviceControl(target,deltaY){
  control.index=clamp(control.index+direction,0,control.options.length-1);
  if(control.knob)control.knob.rotation.z=control.index*.55;
  if(control.marker)control.marker.rotation.z=control.index*.55;
- updateDeviceScreen(control.device,control.device.ready?"loaded":"idle");
+ updateDeviceScreen(control.device,control.device.userData.ready?"loaded":"idle");
  say(control.label+" · "+controlDisplay(control));
 }
 const experimentProgress={};
@@ -923,48 +923,6 @@ function makeB201UtilityDevice(name,x,y,z,scale,kind,accent,detail){
  const device=makeMachine(scene,x,y,z,accent,scale);device.rotation.y=-Math.PI/2;
  device.userData.action="utilityDevice";device.userData.deviceOn=false;device.userData.utilityKind=kind;device.userData.deviceName=name;
  if(detail==="biosafety"){
-  box(device,1.18,.50,.045,M.glass,0,1.52,-.67,false);box(device,1.28,.08,.12,M.metal,0,1.20,-.69);box(device,1.34,.09,.10,M.white,0,.18,.40);
- }else if(detail==="incubator"){
-  box(device,1.02,.62,.045,M.glass,0,1.48,-.67,false);box(device,.07,.54,.08,M.metal,.48,1.48,-.72);box(device,1.1,.06,.06,M.metal,0,1.10,-.70);
- }else if(detail==="centrifuge"){
-  cylinder(device,.36,.38,.10,M.dark,0,1.43,.08,32);cylinder(device,.28,.28,.06,M.glass,0,1.51,.08,32);
-  for(let k=0;k<8;k++){const a=k*Math.PI/4;cylinder(device,.035,.04,.22,M.white,Math.cos(a)*.19,1.62,.08+Math.sin(a)*.19,10);}
- }
- if(kind==="microscope"){
-  addDeviceControl(device,"magnification","Büyütme",["4×","10×","20×","40×"],1,.56,.77);
-  addDeviceControl(device,"focus","Odak",["1","2","3","4","5"],2,-.56,.77);
-  addDeviceControl(device,"illumination","Işık",["1","2","3","4","5"],2,0,.68);
- }else if(kind==="biosafety"){
-  addDeviceControl(device,"airflow","Hava akışı",["Bekleme","Düşük","Dengeli","Yüksek"],2,.56,.77);
-  addDeviceControl(device,"sash","Ön cam konumu",["Kapalı","Düşük","Orta","Çalışma"],2,-.56,.77);
- }else if(kind==="incubator"){
-  addDeviceControl(device,"environment","Sanal ortam",["Düşük","Orta-düşük","Dengeli","Orta-yüksek","Yüksek"],2,.56,.77);
-  addDeviceControl(device,"stability","Kararlılık",["1","2","3","4","5"],2,-.56,.77);
- }else if(kind==="centrifuge"){
-  addDeviceControl(device,"relativeSpeed","Göreli hız",["1","2","3","4","5"],2,.56,.77);
-  addDeviceControl(device,"duration","Zaman ölçeği",["1","2","3","4","5"],2,-.56,.77);
- }
- registerB201Instrument(device,name,kind);interactables.push(device);updateDeviceScreen(device,"idle");return device;
-}
-/* Separate, compact microscope and centrifuge benches; all keep clear access around them. */
-makeDesk(scene,-22.0,floorY,-14.0,3.7,1.65);
-makeMicroscope(scene,-22.8,floorY,-14.0,.82);
-const scopeConsole=makeB201UtilityDevice("Ters mikroskop",-21.0,floorY+1.08,-14.0,.72,"microscope",0x5b8792,"none");
-box(scopeConsole,.86,.08,.64,M.white,0,1.44,.10);
-const bsc=makeB201UtilityDevice("Sınıf II biyogüvenlik kabini",-36.5,floorY,-25.6,1.32,"biosafety",0x6d9588,"biosafety");
-const incubator=makeB201UtilityDevice("CO₂ hücre kültürü inkübatörü",-36.5,floorY,-15.1,1.24,"incubator",0x81979a,"incubator");
-makeDesk(scene,-22.3,floorY,-28.2,3.2,1.55);
-const centrifuge=makeB201UtilityDevice("Masaüstü santrifüj",-22.3,floorY+1.08,-28.2,.82,"centrifuge",0x987f62,"centrifuge");
-textPlane(scene,"MİKROSKOPİ ALANI",3.0,.38,-22.0,floorY+2.55,-12.9,0,"#edf1ed","#52666a",16);
-textPlane(scene,"SANTRİFÜJ ALANI",2.8,.38,-22.3,floorY+2.55,-29.1,0,"#edf1ed","#52666a",16);
-textPlane(scene,"HÜCRE KÜLTÜRÜ",3.0,.38,-36.5,floorY+3.15,-13.0,Math.PI/2,"#edf1ed","#52666a",16);
-textPlane(scene,"ÖRNEK HAZIRLAMA",3.0,.38,-36.5,floorY+3.15,-27.5,Math.PI/2,"#edf1ed","#52666a",16);
-person(-34.0,levels[1],-20.2,M.coat,Math.PI/2);person(-23.8,levels[1],-21.0,mat(0x6e8588,.76),-Math.PI/2);
-
-function makeB201UtilityDevice(name,x,y,z,scale,kind,accent,detail){
- const device=makeMachine(scene,x,y,z,accent,scale);device.rotation.y=-Math.PI/2;
- device.userData.action="utilityDevice";device.userData.deviceOn=false;device.userData.utilityKind=kind;device.userData.deviceName=name;
- if(detail==="biosafety"){
   box(device,1.18,.50,.045,M.glass,0,1.52,-.67,false);
   box(device,1.28,.08,.12,M.metal,0,1.20,-.69);
   box(device,1.34,.09,.10,M.white,0,.18,.40);
@@ -996,9 +954,19 @@ function makeB201UtilityDevice(name,x,y,z,scale,kind,accent,detail){
 }
 /* A dedicated optical microscope and control console share one uncluttered bench. */
 makeDesk(scene,-22.0,floorY,-14.0,3.7,1.65);
-makeMicroscope(scene,-22.8,floorY,-14.0,.82);
+const opticalScope=makeMicroscope(scene,-22.8,floorY,-14.0,.82);opticalScope.rotation.y=-Math.PI/2;
+
 const scopeConsole=makeB201UtilityDevice("Ters mikroskop",-21.0,floorY+1.08,-14.0,.72,"microscope",0x5b8792,"none");
 box(scopeConsole,.86,.08,.64,M.white,0,1.44,.10);
+/* The microscope's real visible adjustment knobs carry the same interactive controls as its display console. */
+function mirrorMicroscopeControl(control,x,y,z){
+ cylinder(opticalScope,.075,.075,.085,M.metal,x,y,z,22);
+ const target=addInvisibleTarget(opticalScope,.42,.42,.34,x,y,z-.035,{action:"deviceControl",label:control.label});
+ target.userData.controlRef=control;
+}
+mirrorMicroscopeControl(scopeConsole.userData.controls.find(c=>c.key==="magnification"),.20,1.40,.28);
+mirrorMicroscopeControl(scopeConsole.userData.controls.find(c=>c.key==="focus"),-.42,1.54,-.10);
+mirrorMicroscopeControl(scopeConsole.userData.controls.find(c=>c.key==="illumination"),.39,1.18,.30);
 /* Supporting equipment sits around the room perimeter, keeping the central aisle open. */
 const bsc=makeB201UtilityDevice("Sınıf II biyogüvenlik kabini",-36.5,floorY,-25.6,1.32,"biosafety",0x6d9588,"biosafety");
 const incubator=makeB201UtilityDevice("CO₂ hücre kültürü inkübatörü",-36.5,floorY,-15.1,1.24,"incubator",0x81979a,"incubator");
