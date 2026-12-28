@@ -944,6 +944,20 @@ function makeWorkstation(lab,experiment,index){
  machine.rotation.y=side*Math.PI/2;
 
  machine.userData.action="device";machine.userData.labId=lab.id;machine.userData.experimentIndex=index;machine.userData.experiment=experiment;machine.userData.slot=machine.userData.slot;
+ if(lab.floor===2){
+  textPlane(machine,lab.short.toUpperCase(),1.34,.19,0,1.78,-.62,0,"#e9efeb","#3c555a",12);
+  if(lab.id==="B-301"){
+   box(machine,.95,.045,.35,M.dark,0,1.47,.23);for(let k=0;k<5;k++){cylinder(machine,.07,.07,.28,M.glass,-.36+k*.18,1.64,.23,16);cylinder(machine,.075,.075,.06,M.oakLight,-.36+k*.18,1.81,.23,16);}
+  }else if(lab.id==="B-302"||lab.id==="B-303"){
+   for(let k=0;k<7;k++){const z=.05+k*.09;const a=k*.72;sphere(machine,.045,.045,.045,mat(0x6a9c91,.35),Math.sin(a)*.25,1.48+Math.cos(a)*.10,z);sphere(machine,.045,.045,.045,mat(0xb68a64,.35),-Math.sin(a)*.25,1.48-Math.cos(a)*.10,z);cylinder(machine,.018,.018,.5,M.white,0,1.48,z,8);}
+  }else if(lab.id==="B-304"){
+   for(let k=0;k<8;k++){const bead=sphere(machine,.055,.055,.055,k%2?M.glass:M.oakLight,-.38+(k%4)*.25,1.49,Math.floor(k/4)*.22);bead.scale.y=.75;}
+  }else if(lab.id==="B-305"){
+   box(machine,.94,.055,.78,M.dark,0,1.48,.12);for(let row=0;row<4;row++)for(let col=0;col<6;col++)cylinder(machine,.035,.035,.035,mat((row+col)%2?0x83a89a:0x8c9fb7,.32),-.35+col*.14,1.53,.12-.21+row*.14,12);
+  }else if(lab.id==="B-306"){
+   cylinder(machine,.35,.35,.06,M.glass,0,1.49,.12,24);for(let k=0;k<10;k++){const a=k*Math.PI/5;sphere(machine,.035,.035,.035,k%2?mat(0x86bca8,.28):mat(0xb58f74,.28),Math.cos(a)*.23,1.55,.12+Math.sin(a)*.23);}
+  }
+ }
  if(lab.id==="B-201"){
   const names=["Görüntü analiz istasyonu","Dijital hücre sayım istasyonu","Koloni görüntüleme ve analiz ünitesi"];
   machine.userData.deviceName=names[index];
@@ -986,6 +1000,7 @@ registerInitialStaffColliders();
 allLabData.forEach(lab=>{
  makePreparationTable(lab);
  lab.stations=lab.experiments.map((experiment,index)=>makeWorkstation(lab,experiment,index));
+ if(lab.floor===2){const worker=person(lab.side*23.25,levels[2],lab.z,M.coat,lab.side<0?Math.PI/2:-Math.PI/2);worker.userData.activity="analysis";}
 });
 function makeB201UtilityDevice(name,x,y,z,scale,kind,accent,detail){
  const device=makeMachine(scene,x,y,z,accent,scale);device.rotation.y=-Math.PI/2;
