@@ -160,6 +160,27 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
 .report-footer{padding:12px 26px;border-top:1px solid #dfe7e2;background:#fbfcfa;font-size:9px;line-height:1.55;color:#76847f}
 #libraryPanel{position:fixed;z-index:28;inset:0;display:none;place-items:center;padding:18px;background:rgba(18,34,41,.72);backdrop-filter:blur(9px)}#libraryPanel.open{display:grid}.library-card{width:min(850px,100%);max-height:88vh;overflow:auto;background:#f8faf8;border:1px solid #fff;border-radius:20px;padding:22px;box-shadow:0 28px 90px #0005}.library-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.library-head h2{font-size:22px;margin:7px 0 5px;color:#263e45}.library-head p{font-size:11px;color:#68787d;margin:0 0 14px}.library-head button{border:0;border-radius:10px;padding:9px 12px;background:#e8eeeb;color:#344d53;font-weight:800;cursor:pointer}.library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.library-grid a{display:block;padding:13px;border:1px solid #dfe7e2;border-radius:12px;background:#fff;color:#334e54;text-decoration:none}.library-grid a:hover{border-color:#9ab5a7;background:#f7faf7}.library-grid b{display:block;font-size:12px;margin-bottom:5px}.library-grid span{display:block;font-size:10px;line-height:1.5;color:#6a7a7d}.library-note{margin-top:13px;padding:11px 12px;border-radius:10px;background:#f1f3ed;color:#69766f;font-size:10px;line-height:1.6}@media(max-width:760px){.library-card{padding:14px}.library-grid{grid-template-columns:1fr}}
 @media(max-width:760px){#researchReport{padding:8px}.report-card{height:calc(100vh - 16px);border-radius:15px}.report-top{padding:15px 15px 12px}.report-top h2{font-size:19px}.report-content{padding:13px}.report-grid{grid-template-columns:1fr}.report-device-list{grid-template-columns:1fr}.report-footer{padding:10px 14px}}
+
+/* Cinematic experiment inspection */
+#inspectionHud{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at center,rgba(9,22,27,.28),rgba(7,17,22,.78));backdrop-filter:blur(5px)}
+#inspectionHud.open{display:flex}
+#inspectionCard{width:min(980px,94vw);max-height:90vh;overflow:auto;background:rgba(244,248,246,.97);border:1px solid rgba(255,255,255,.8);border-radius:22px;box-shadow:0 28px 100px #07151c88;color:#21363d;padding:22px}
+#inspectionTop{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+#inspectionEyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#71857f;font-weight:800}
+#inspectionTitle{font-size:clamp(19px,3vw,28px);font-weight:800;margin:7px 0 5px}
+#inspectionSubtitle{font-size:12px;color:#63777b;line-height:1.6}
+#inspectionVisual{position:relative;margin:18px 0 12px;background:#0b2026;border-radius:15px;min-height:300px;display:grid;place-items:center;overflow:hidden}
+#inspectionVisual canvas{display:block;width:100%;height:auto;max-height:56vh;object-fit:contain}
+#inspectionVisual img{display:none;max-width:100%;max-height:56vh;object-fit:contain}
+#inspectionCredit{font-size:10px;color:#708187;line-height:1.5}
+#inspectionActions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:17px}
+#inspectionActions button,#inspectionReturn{border:0;border-radius:11px;padding:12px 17px;font:700 12px system-ui;cursor:pointer}
+#inspectionStart{background:#263f46;color:white}
+#inspectionCancel{background:#e4ebe7;color:#354e54}
+#inspectionReturn{position:fixed;z-index:31;right:22px;bottom:22px;display:none;background:#263f46;color:#fff;box-shadow:0 8px 28px #10252a55}
+#inspectionReturn.show{display:block}
+@media(max-width:650px){#inspectionHud{padding:9px}#inspectionCard{padding:15px;border-radius:16px}#inspectionVisual{min-height:210px}#inspectionActions button{flex:1}}
+
 </style>
 </head>
 <body>
@@ -1180,6 +1201,73 @@ function addResultPaper(machine,experiment){
  textPlane(p,"SİMÜLASYON SONUCU",.82,.18,0,.12,.1,0,"#354b51","#ffffff",13);
  textPlane(p,experiment.name.slice(0,30),.82,.25,0,-.05,.1,0,"#edf0eb","#263b43",10);
 }
+
+let cinematicTween=null,cinematicActive=false,cinematicDevice=null;
+const inspectionHud=document.getElementById("inspectionHud"),inspectionTitle=document.getElementById("inspectionTitle"),inspectionSubtitle=document.getElementById("inspectionSubtitle"),inspectionCanvas=document.getElementById("inspectionCanvas"),inspectionImage=document.getElementById("inspectionImage"),inspectionCredit=document.getElementById("inspectionCredit"),inspectionStart=document.getElementById("inspectionStart"),inspectionCancel=document.getElementById("inspectionCancel"),inspectionReturn=document.getElementById("inspectionReturn");
+const publishedInspectionImages={
+ "B-201-0":{url:"https://upload.wikimedia.org/wikipedia/commons/b/b4/MCF7s.jpg",credit:"MCF-7 floresan hücre görüntüsü · Ian P. Newton ve Paul L. Appleton · Wikimedia Commons · CC BY-SA 4.0",kind:"published"},
+ "B-201-1":{url:"https://pubs.rsc.org/image/article/2019/RA/c9ra03130h/c9ra03130h-f4_hi-res.gif",credit:"Yayımlanmış MCF-7 araştırma görseli · RSC Advances (2019) · CC BY-NC 3.0",kind:"published"},
+ "B-201-2":{url:"https://cdn.ncbi.nlm.nih.gov/pmc/blobs/ac1f/4619597/934f8cc8a22f/pone.0141370.g010.jpg",credit:"Koloni oluşumu araştırma görseli · PLOS ONE · DOI: 10.1371/journal.pone.0141370 · CC BY 4.0",kind:"published"}
+};
+function drawInspectionSchematic(device){
+ const c=inspectionCanvas,ctx=c.getContext("2d"),lab=allLabData.find(v=>v.id===device.userData.labId),key=device.userData.labId+"-"+device.userData.experimentIndex;
+ const title=(device.userData.experiment&&device.userData.experiment.name)||"Numune analizi";
+ const id=device.userData.labId||"",idx=device.userData.experimentIndex||0;
+ ctx.clearRect(0,0,c.width,c.height);const bg=ctx.createLinearGradient(0,0,c.width,c.height);bg.addColorStop(0,"#102a31");bg.addColorStop(1,"#1e4547");ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);
+ ctx.fillStyle="#b9d5c8";ctx.font="600 20px Arial";ctx.fillText("EĞİTİM AMAÇLI ŞEMATİK GÖRSEL · GERÇEK ÖLÇÜM DEĞİLDİR",42,48);
+ ctx.fillStyle="#f1f5ed";ctx.font="bold 30px Arial";ctx.fillText(title.slice(0,54),42,100);
+ const cx=600,cy=360;
+ if(id==="B-301"||/DNA|RNA|genom|BRCA|HER2|metilasyon|qPCR|gen ifadesi/i.test(title)){
+  ctx.strokeStyle="#9dc8bb";ctx.lineWidth=9;ctx.beginPath();for(let y=160;y<535;y+=4){let x=cx+Math.sin(y*.035)*115;ctx.lineTo(x,y);}ctx.stroke();ctx.strokeStyle="#d3b18a";ctx.beginPath();for(let y=160;y<535;y+=4){let x=cx-Math.sin(y*.035)*115;ctx.lineTo(x,y);}ctx.stroke();
+  for(let y=180;y<525;y+=35){let a=Math.sin(y*.035)*115;ctx.strokeStyle="#d5e5d9";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx-a,y);ctx.lineTo(cx+a,y);ctx.stroke();}
+ }else if(/patoloji|boyama|doku|ER |PR |PD-L1|CD8|CD4/i.test(title)||id==="B-204"||id==="B-206"){
+  for(let n=0;n<95;n++){let x=120+((n*83)%960),y=160+((n*47)%365),r=8+(n%7)*2;ctx.fillStyle=n%3===0?"rgba(194,143,180,.72)":n%3===1?"rgba(220,183,151,.72)":"rgba(130,170,157,.65)";ctx.beginPath();ctx.ellipse(x,y,r*1.3,r,((n%9)-4)*.13,0,Math.PI*2);ctx.fill();ctx.fillStyle="rgba(57,66,100,.78)";ctx.beginPath();ctx.arc(x+2,y-1,r*.38,0,Math.PI*2);ctx.fill();}
+ }else if(/protein|proteom|enzim|biyokimya|metabol|biyobelirteç/i.test(title)||id==="B-402"||id==="B-403"||id==="B-404"||id==="B-405"){
+  for(let n=0;n<16;n++){let x=180+(n%4)*280,y=205+Math.floor(n/4)*105;ctx.strokeStyle=n%2?"#d7b58c":"#8dc7b3";ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(x-50,y);ctx.bezierCurveTo(x-10,y-65,x+25,y+65,x+65,y);ctx.stroke();ctx.fillStyle="#e8eee5";ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);ctx.fill();}
+ }else{
+  for(let n=0;n<8;n++){let x=170+n*125;ctx.fillStyle="rgba(194,220,207,.18)";ctx.beginPath();ctx.ellipse(x,350,42,100,0,0,Math.PI*2);ctx.fill();for(let k=0;k<6;k++){ctx.fillStyle=k%2?"#d7b38b":"#9ac8b8";ctx.beginPath();ctx.arc(x-24+(k%3)*22,290+Math.floor(k/3)*95,10+(k%3)*3,0,Math.PI*2);ctx.fill();}}
+ }
+ ctx.fillStyle="#d6e6dc";ctx.font="18px Arial";ctx.fillText((lab?lab.name:"Araştırma laboratuvarı")+" · Görsel temsil",42,580);
+}
+function openInspection(device){
+ if(cinematicActive)return;cinematicDevice=device;cinematicActive=true;
+ if(document.pointerLockElement===canvas&&document.exitPointerLock)document.exitPointerLock();locked=false;Object.keys(keys).forEach(k=>keys[k]=false);syncPointerState();
+ const sample=new THREE.Vector3();device.userData.slot.getWorldPosition(sample);
+ const fromPos=camera.position.clone(),fromQuat=camera.quaternion.clone(),lookDir=sample.clone().sub(fromPos).normalize();
+ const toPos=sample.clone().addScaledVector(lookDir,-1.85);toPos.y=Math.max(levels[currentFloor]+1.2,Math.min(sample.y+.28,toPos.y+.5));
+ const temp=new THREE.PerspectiveCamera(camera.fov,camera.aspect,camera.near,camera.far);temp.position.copy(toPos);temp.lookAt(sample);
+ cinematicTween={fromPos,fromQuat,toPos,toQuat:temp.quaternion.clone(),sample,start:performance.now(),duration:1450,phase:"in"};
+ inspectionTitle.textContent=device.userData.experiment.name;
+ inspectionSubtitle.textContent="Kamera numune yuvasına yaklaşıyor. İnceleme, "+device.userData.labId+" istasyonunda açılacak.";
+ const published=publishedInspectionImages[device.userData.labId+"-"+device.userData.experimentIndex];
+ inspectionImage.style.display=published?"block":"none";inspectionCanvas.style.display=published?"none":"block";
+ if(published){inspectionImage.src=published.url;inspectionCredit.textContent=published.credit+" · Görsel yayımlanmış kaynaktan; bu oturumda yeni deney verisi değildir.";}
+ else{drawInspectionSchematic(device);inspectionCredit.textContent="Bu yakın plan, deneyin konusunu anlatan eğitim amaçlı şematik görseldir. Gerçek numune fotoğrafı veya ölçüm verisi değildir.";}
+ inspectionHud.classList.remove("open");inspectionHud.setAttribute("aria-hidden","true");inspectionReturn.classList.remove("show");
+}
+function restoreInspection(){
+ if(!cinematicActive)return;
+ const fromPos=camera.position.clone(),fromQuat=camera.quaternion.clone();
+ const temp=new THREE.PerspectiveCamera(camera.fov,camera.aspect,camera.near,camera.far);
+ const targetPos=cinematicTween&&cinematicTween.fromPos?cinematicTween.fromPos:fromPos;
+ const targetQuat=cinematicTween&&cinematicTween.fromQuat?cinematicTween.fromQuat:fromQuat;
+ cinematicTween={fromPos,fromQuat,toPos:targetPos.clone(),toQuat:targetQuat.clone(),start:performance.now(),duration:850,phase:"out"};
+ inspectionHud.classList.remove("open");inspectionHud.setAttribute("aria-hidden","true");inspectionReturn.classList.remove("show");
+}
+function updateCinematic(now){
+ if(!cinematicTween)return;
+ const t=Math.min(1,(now-cinematicTween.start)/cinematicTween.duration),e=t*t*(3-2*t);
+ camera.position.lerpVectors(cinematicTween.fromPos,cinematicTween.toPos,e);camera.quaternion.copy(cinematicTween.fromQuat).slerp(cinematicTween.toQuat,e);
+ if(t>=1){
+  const phase=cinematicTween.phase;cinematicTween=null;
+  if(phase==="in"){inspectionHud.classList.add("open");inspectionHud.setAttribute("aria-hidden","false");inspectionReturn.classList.add("show");inspectionSubtitle.textContent="Numune yakın planda. Görseli incele, ardından deney arayüzünü aç.";}
+  else{cinematicActive=false;cinematicDevice=null;}
+ }
+}
+inspectionStart.addEventListener("click",()=>{const d=cinematicDevice;inspectionHud.classList.remove("open");inspectionHud.setAttribute("aria-hidden","true");if(d)performExperiment(d);});
+inspectionCancel.addEventListener("click",restoreInspection);
+inspectionReturn.addEventListener("click",restoreInspection);
+
 function performExperiment(device){
  const lab=allLabData.find(v=>v.id===device.userData.labId);const index=device.userData.experimentIndex;const experiment=lab.experiments[index];const key=lab.id+"-"+index;
  if(lab.id==="B-201"&&window.B201ImageLab){
@@ -1254,7 +1342,7 @@ function handleInteract(target){
  if(data.action==="device"){
   if(!(worn.coat&&worn.gloves&&worn.glasses)){say("Deney istasyonlarını kullanmadan önce koruyucu ekipmanlarını giy.");return;}
   if(heldObject){placeHeld(target);return;}
-  if(target.userData.ready){performExperiment(target);return;}
+  if(target.userData.ready){openInspection(target);return;}
   say("Önce tezgâhtaki temsili örneği alıp bu cihazın yuvasına yerleştir.");return;
  }
  if(data.action==="officeExit"){exitOffice();return;}
@@ -1379,7 +1467,7 @@ function resolveLabWallCollision(previousX,previousZ,axis){
  }
 }
 function movePlayer(dt){
- if(!locked)return;
+ if(!locked||cinematicActive)return;
  const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
  const strafe=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
  const dir=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
@@ -1421,7 +1509,7 @@ let last=0;
 function animate(now){
  requestAnimationFrame(animate);const dt=Math.min((now-last)/1000||.016,.04);last=now;
  movePlayer(dt);
- const t=now/1000;animateHands(t);animateStaff(t);
+ const t=now/1000;updateCinematic(now);animateHands(t);animateStaff(t);
  currentTarget=locked?findTarget():null;
  const promptText=targetPrompt(currentTarget);
  promptEl.textContent=promptText;promptEl.style.display=promptText?"block":"none";
@@ -1433,5 +1521,16 @@ bootStage="İlk görüntü çiziliyor";
 updatePanel();updateProgress();statusText.textContent="Kişisel araştırma defteri bekleniyor";window.addEventListener("labvaultimport",e=>{completed.clear();(e.detail.completed||[]).forEach(k=>completed.add(k));Object.keys(experimentRecords).forEach(k=>delete experimentRecords[k]);Object.assign(experimentRecords,e.detail.records||{});updatePanel();updateProgress();});window.LabVault.start().then(session=>{vaultSave=session.save;(session.data.completed||[]).forEach(k=>completed.add(k));Object.assign(experimentRecords,session.data.records||{});interactables.forEach(o=>{if(o.userData&&o.userData.action==="device"&&completed.has(o.userData.labId+"-"+o.userData.experimentIndex)){o.userData.done=true;o.userData.ready=true;if(o.userData.button)o.userData.button.material=mat(0x5f9c7b,.2,.1);}});updatePanel();updateProgress();statusText.textContent="Araştırma defteri açıldı · "+session.profile;}).catch(()=>{statusText.textContent="Kişisel kayıt açılamadı";});requestAnimationFrame(animate);
 })();
 </script>
+
+<div id="inspectionHud" aria-hidden="true">
+ <section id="inspectionCard" role="dialog" aria-modal="true" aria-labelledby="inspectionTitle">
+  <div id="inspectionTop"><div><div id="inspectionEyebrow">MAMMA LAB · YAKIN PLAN İNCELEME</div><div id="inspectionTitle">Numune incelemesi</div><div id="inspectionSubtitle">Kamera numuneye yaklaşıyor.</div></div></div>
+  <div id="inspectionVisual"><canvas id="inspectionCanvas" width="1200" height="620"></canvas><img id="inspectionImage" alt="Yayımlanmış bilimsel mikroskop görüntüsü"/></div>
+  <div id="inspectionCredit"></div>
+  <div id="inspectionActions"><button id="inspectionCancel" type="button">Vazgeç</button><button id="inspectionStart" type="button">İncelemeyi başlat</button></div>
+ </section>
+</div>
+<button id="inspectionReturn" type="button">Kamerayı eski konumuna döndür</button>
+
 </body>
 </html>
