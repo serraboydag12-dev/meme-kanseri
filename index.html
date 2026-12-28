@@ -894,6 +894,12 @@ function makeSample(parent,x,y,z,index){
  g.userData={action:"sample",experimentIndex:index};interactables.push(g);return g;
 }
 const labFurnitureColliders=[];
+function registerInitialStaffColliders(){
+ staffActors.forEach(g=>{
+  if(g.position.y===levels[1]&&g.position.x>-39.5&&g.position.x<-14.2&&g.position.z>-29.5&&g.position.z<-12.5)
+   registerLabCollider("B-201",g.position.x,g.position.z,.42,.42);
+ });
+}
 function makeWorkstation(lab,experiment,index){
  const side=lab.side,zc=lab.z,stationZ=zc-5.0+index*5.0,x=side*29.8,y=floorY;
  const g=new THREE.Group();g.position.set(x,y,stationZ);scene.add(g);registerLabCollider(lab.id,x,stationZ,1.82,1.30);
@@ -908,22 +914,19 @@ function makeWorkstation(lab,experiment,index){
   const names=["Görüntü analiz istasyonu","Dijital hücre sayım istasyonu","Koloni görüntüleme ve analiz ünitesi"];
   machine.userData.deviceName=names[index];
   if(index===0){
-   box(machine,.92,.055,.72,M.white,0,1.46,.08);box(machine,.84,.028,.64,M.glass,0,1.50,.08,false);
-   const plateGrid=new THREE.Group();plateGrid.position.set(-.39,1.525,-.22);machine.add(plateGrid);
-   for(let row=0;row<8;row++)for(let col=0;col<12;col++){
-    cylinder(plateGrid,.022,.022,.012,mat(0x9bb8ad,.35),col*.071,row*.001,row*.071,10);
-   }
-   addDeviceControl(machine,"wavelength","Okuma dalga boyu",["450 nm","490 nm","520 nm","570 nm","600 nm","620 nm"],3,.57,.77);
-   addDeviceControl(machine,"gain","Sinyal kazancı",["1","2","3","4","5"],2,-.57,.77);
+   // Image-analysis station: a slide holder replaces the old decorative 96-well reader tray.
+   box(machine,.92,.055,.72,M.dark,0,1.46,.08);box(machine,.78,.025,.58,M.glass,0,1.50,.08,false);
+   box(machine,.28,.025,.22,M.white,0,1.53,.08,false);
+   textPlane(machine,"MCF-7 GÖRÜNTÜ",1.05,.18,0,1.72,-.66,0,"#e9efeb","#3c555a",13);
   }else if(index===1){
-   box(machine,.64,.10,.68,M.white,0,1.46,.08);box(machine,.52,.025,.55,M.glass,0,1.52,.08,false);
+   // Cell-counting slide with an optical lens housing; counts come from image annotations.
+   box(machine,.72,.08,.66,M.white,0,1.46,.08);box(machine,.58,.025,.52,M.glass,0,1.52,.08,false);
    cylinder(machine,.13,.13,.08,M.metal,0,1.59,.08,20);
-   addDeviceControl(machine,"threshold","Sayım eşiği",["25%","30%","35%","40%","45%","50%","55%","60%","65%","70%","75%"],5,.57,.77);
-   addDeviceControl(machine,"focus","Görüntü netliği",["1","2","3","4","5"],2,-.57,.77);
+   cylinder(machine,.075,.09,.10,M.dark,0,1.67,.08,20);
   }else{
+   // Colony scanner tray; the image-analysis session supplies the actual count.
    box(machine,.98,.055,.78,M.glass,0,1.47,.08,false);box(machine,.82,.045,.62,M.white,0,1.51,.08);
-   addDeviceControl(machine,"colonyThreshold","Koloni eşik değeri",["20%","25%","30%","35%","40%","45%","50%","55%","60%","65%","70%","75%","80%"],6,.57,.77);
-   addDeviceControl(machine,"minimumArea","En küçük alan",["1","2","3","4","5"],2,-.57,.77);
+   cylinder(machine,.24,.24,.035,M.metal,0,1.55,.08,24);
   }
   registerB201Instrument(machine,names[index],"measurement");
   updateDeviceScreen(machine,"idle");
@@ -945,6 +948,7 @@ function makeWorkstation(lab,experiment,index){
 }
 
 
+registerInitialStaffColliders();
 labData.forEach(lab=>{
  makePreparationTable(lab);
  lab.stations=lab.experiments.map((experiment,index)=>makeWorkstation(lab,experiment,index));
