@@ -271,6 +271,15 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
 <script src="akademik-merkez/three.min.js"></script>
 <script src="b201-image-lab.js"></script>
 <script src="lab-vault.js"></script>
+<div id="inspectionHud" aria-hidden="true">
+ <section id="inspectionCard" role="dialog" aria-modal="true" aria-labelledby="inspectionTitle">
+  <div id="inspectionTop"><div><div id="inspectionEyebrow">MAMMA LAB · YAKIN PLAN İNCELEME</div><div id="inspectionTitle">Numune incelemesi</div><div id="inspectionSubtitle">Kamera numuneye yaklaşıyor.</div></div></div>
+  <div id="inspectionVisual"><canvas id="inspectionCanvas" width="1200" height="620"></canvas><img id="inspectionImage" alt="Yayımlanmış bilimsel mikroskop görüntüsü"/></div>
+  <div id="inspectionCredit"></div>
+  <div id="inspectionActions"><button id="inspectionCancel" type="button">Vazgeç</button><button id="inspectionStart" type="button">İncelemeyi başlat</button></div>
+ </section>
+</div>
+<button id="inspectionReturn" type="button">Kamerayı eski konumuna döndür</button>
 <script>
 (function(){
 "use strict";
@@ -1522,15 +1531,7 @@ updatePanel();updateProgress();statusText.textContent="Kişisel araştırma deft
 })();
 </script>
 
-<div id="inspectionHud" aria-hidden="true">
- <section id="inspectionCard" role="dialog" aria-modal="true" aria-labelledby="inspectionTitle">
-  <div id="inspectionTop"><div><div id="inspectionEyebrow">MAMMA LAB · YAKIN PLAN İNCELEME</div><div id="inspectionTitle">Numune incelemesi</div><div id="inspectionSubtitle">Kamera numuneye yaklaşıyor.</div></div></div>
-  <div id="inspectionVisual"><canvas id="inspectionCanvas" width="1200" height="620"></canvas><img id="inspectionImage" alt="Yayımlanmış bilimsel mikroskop görüntüsü"/></div>
-  <div id="inspectionCredit"></div>
-  <div id="inspectionActions"><button id="inspectionCancel" type="button">Vazgeç</button><button id="inspectionStart" type="button">İncelemeyi başlat</button></div>
- </section>
-</div>
-<button id="inspectionReturn" type="button">Kamerayı eski konumuna döndür</button>
+
 
 </body>
 </html>
