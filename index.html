@@ -158,6 +158,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
 .report-sources a{display:inline-block;padding:8px 10px;border:1px solid #d8e3dd;border-radius:8px;background:#f4f8f5;color:#315a61;font-size:9px;font-weight:750;text-decoration:none}
 .report-sources a:hover{text-decoration:underline}
 .report-footer{padding:12px 26px;border-top:1px solid #dfe7e2;background:#fbfcfa;font-size:9px;line-height:1.55;color:#76847f}
+#libraryPanel{position:fixed;z-index:28;inset:0;display:none;place-items:center;padding:18px;background:rgba(18,34,41,.72);backdrop-filter:blur(9px)}#libraryPanel.open{display:grid}.library-card{width:min(850px,100%);max-height:88vh;overflow:auto;background:#f8faf8;border:1px solid #fff;border-radius:20px;padding:22px;box-shadow:0 28px 90px #0005}.library-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.library-head h2{font-size:22px;margin:7px 0 5px;color:#263e45}.library-head p{font-size:11px;color:#68787d;margin:0 0 14px}.library-head button{border:0;border-radius:10px;padding:9px 12px;background:#e8eeeb;color:#344d53;font-weight:800;cursor:pointer}.library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.library-grid a{display:block;padding:13px;border:1px solid #dfe7e2;border-radius:12px;background:#fff;color:#334e54;text-decoration:none}.library-grid a:hover{border-color:#9ab5a7;background:#f7faf7}.library-grid b{display:block;font-size:12px;margin-bottom:5px}.library-grid span{display:block;font-size:10px;line-height:1.5;color:#6a7a7d}.library-note{margin-top:13px;padding:11px 12px;border-radius:10px;background:#f1f3ed;color:#69766f;font-size:10px;line-height:1.6}@media(max-width:760px){.library-card{padding:14px}.library-grid{grid-template-columns:1fr}}
 @media(max-width:760px){#researchReport{padding:8px}.report-card{height:calc(100vh - 16px);border-radius:15px}.report-top{padding:15px 15px 12px}.report-top h2{font-size:19px}.report-content{padding:13px}.report-grid{grid-template-columns:1fr}.report-device-list{grid-template-columns:1fr}.report-footer{padding:10px 14px}}
 </style>
 </head>
@@ -217,14 +218,32 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
  <div class="guide-head"><div><div class="eyebrow" id="guideEyebrow">BİLİMSEL DENEY KARTI</div><strong id="guideTitle">Deney ayrıntıları</strong></div><button id="guideClose" type="button">Kapat ×</button></div>
  <div id="guideBody"></div>
 </div>
-<div class="progress"><b id="progressText">0 / 18</b> deney tamamlandı</div>
+
+<div id="libraryPanel" role="dialog" aria-modal="true" aria-label="Bilimsel kütüphane kataloğu">
+ <div class="library-card">
+  <div class="library-head"><div><div class="eyebrow">İKİNCİ KAT · BİLİMSEL KÜTÜPHANE</div><h2>Açık erişim araştırma kataloğu</h2><p>DNA, genomik, meme kanseri ve görüntü analizi kaynakları.</p></div><button id="libraryClose" type="button">Kapat ×</button></div>
+  <div class="library-grid">
+   <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener"><b>PubMed</b><span>Biyomedikal makale ve özet arama.</span></a>
+   <a href="https://pmc.ncbi.nlm.nih.gov/" target="_blank" rel="noopener"><b>PubMed Central</b><span>Açık erişimli tam metin makaleler.</span></a>
+   <a href="https://www.ncbi.nlm.nih.gov/gene/" target="_blank" rel="noopener"><b>NCBI Gene</b><span>Genler, referans diziler ve anotasyon.</span></a>
+   <a href="https://www.ncbi.nlm.nih.gov/geo/" target="_blank" rel="noopener"><b>NCBI GEO</b><span>Gen ifadesi ve genomik veri setleri.</span></a>
+   <a href="https://blast.ncbi.nlm.nih.gov/Blast.cgi" target="_blank" rel="noopener"><b>NCBI BLAST</b><span>Dizi benzerliği ve hizalama aracı.</span></a>
+   <a href="https://www.encodeproject.org/" target="_blank" rel="noopener"><b>ENCODE</b><span>Genomik işlev ve düzenleyici bölge verileri.</span></a>
+   <a href="https://www.cancerimagingarchive.net/" target="_blank" rel="noopener"><b>The Cancer Imaging Archive</b><span>Araştırma amaçlı kanser görüntüleme koleksiyonları.</span></a>
+   <a href="https://www.cancer.gov/types/breast" target="_blank" rel="noopener"><b>National Cancer Institute</b><span>Meme kanseri hakkında bilimsel bilgi.</span></a>
+  </div>
+  <div class="library-note">Kaynakların bir kısmı yalnızca özet, bir kısmı açık erişimli tam metin veya veri sunar. Makaleleri kullanırken yazar, yıl, dergi, DOI ve lisans bilgisini not et.</div>
+ </div>
+</div>
+
+<div class="progress"><b id="progressText">0 / 36</b> deney tamamlandı</div>
 <div class="hint"><b>W/A/S/D</b> hareket · <b>Fare</b> bakış · <b>Sol tık / E</b> tut, yerleştir, cihazı aç · <b>Fare tekerleği</b> bakılan cihazın ayarını değiştir · <b>ESC</b> imleci bırak</div>
-<div id="records"><div class="records-card"><div class="records-head"><div><div class="eyebrow">ARAŞTIRMA KAYDI</div><h2>Birinci kat deney günlüğü</h2></div><button id="recordClose" type="button">Kapat ✕</button></div><p style="font-size:10px;color:#63747a;line-height:1.6">Deney kayıtların bu tarayıcıda şifreli kişisel defterinde saklanır. Yedek indirerek başka cihaza aktarabilirsin. Gerçek ve eğitim verileri raporda ayrı etiketlenir.</p><div class="records-list" id="recordsList"></div></div></div>
+<div id="records"><div class="records-card"><div class="records-head"><div><div class="eyebrow">ARAŞTIRMA KAYDI</div><h2>Araştırma katları deney günlüğü</h2></div><button id="recordClose" type="button">Kapat ✕</button></div><p style="font-size:10px;color:#63747a;line-height:1.6">Deney kayıtların bu tarayıcıda şifreli kişisel defterinde saklanır. Yedek indirerek başka cihaza aktarabilirsin. Gerçek ve eğitim verileri raporda ayrı etiketlenir.</p><div class="records-list" id="recordsList"></div></div></div>
 <div id="start"><div class="start-card">
  <div class="eyebrow">DÖRT KATLI ARAŞTIRMA MERKEZİ</div>
- <h2>Birinci kata geç ve laboratuvarları keşfet.</h2>
- <p>Ortada dört kat boyunca yükselen cam botanik bahçe, çevresinde araştırma galerileri. Birinci katta altı meme kanseri laboratuvarına girebilir, hazırlık masasından koruyucu ekipmanlarını giyebilir ve üç boyutlu nesnelerle güvenli deney simülasyonlarını tamamlayabilirsin.</p>
- <div class="start-facts"><span>6 laboratuvar</span><span>18 deney istasyonu</span><span>Yönetim ve toplantı odaları</span><span>Birinci şahıs el modeli</span></div>
+ <h2>Araştırma katlarını keşfet.</h2>
+ <p>Ortada dört kat boyunca yükselen cam botanik bahçe bulunuyor. Birinci katta hücre, patoloji ve görüntüleme; ikinci katta DNA, genomik ve moleküler biyoloji laboratuvarlarına girebilir, bilimsel kütüphanedeki açık erişim kaynaklarını kullanabilirsin.</p>
+ <div class="start-facts"><span>12 aktif laboratuvar</span><span>36 deney istasyonu</span><span>Yönetim ve toplantı odaları</span><span>Birinci şahıs el modeli</span></div>
  <button class="primary" id="enter" type="button">Merkeze gir</button>
  <div class="start-foot">Masaüstü klavye ve fare önerilir. Simülasyonlarda gerçek biyolojik örnek veya klinik veri kullanılmaz.</div>
 </div></div>
@@ -531,6 +550,17 @@ const simulatedOutputs = {
  "B-206-1": {summary:"CD4 ve FOXP3 eğitim görüntülerinde iki ayrı işaretleyici etiketlendi. Değerler temsili sayımdır.",metrics:[["CD4 işaretli","58"],["FOXP3 işaretli","17"],["Görüntü","Eğitim lamı"]],bars:[100,29,60]},
  "B-206-2": {summary:"PD-L1 eğitim görüntüsünde işaretli alan oranı hesaplandı. Klinik skor veya tedavi yönlendirmesi değildir.",metrics:[["Model pozitif alan","12%"],["İşaretli bölgeler","3"],["Görüntü","Eğitim lamı"]],bars:[12,60,68]}
 };
+const molecularMetrics=[[[["DNA miktarı","42,6 ng/µL"],["A260/A280","1,82"],["A260/A230","2,05"]],[["Bant bütünlüğü","Yüksek"],["Parçalanma göstergesi","Düşük"],["Profil","Sanal"]],[["Örnek A","42,6 ng/µL"],["Örnek B","31,2 ng/µL"],["Örnek C","54,1 ng/µL"]]],[[["Hizalama uzunluğu","850 bp"],["Eşleşme oranı","98,7%"],["Farklılık alanı","2"]],[["Ortalama kapsama","48×"],["Kapsanan bölge","96%"],["Düşük kapsama","4%"]],[["Aday farklılık","3"],["Kodlayan alan","1"],["Kodlamayan alan","2"]]],[[["Gen","BRCA1"],["Model kayıt","1"],["Klinik yorum","Yok"]],[["Gen","BRCA2"],["Kanıt başlığı","3"],["Belirsizlik","Var"]],[["Kanıt kategorisi","5"],["Model kayıt","2"],["Klinik sınıf","Atanmadı"]]],[[["İşaretli CpG","14"],["İncelenen CpG","20"],["Oran","70%"]],[["Koşul A","35%"],["Koşul B","68%"],["Fark","33 yüzde puan"]],[["Veri noktası","12"],["İlişki yönü","Negatif"],["Nedensellik","Yok"]]],[[["ESR1","1,0×"],["PGR","0,8×"],["Normalizasyon","Model"]],[["ERBB2","1,4×"],["MKI67","2,2×"],["Veri türü","Sanal"]],[["Referans A","1,00×"],["Referans B","0,86×"],["Fark","14%"]]],[[["Model oranı","1,4×"],["Referans","1,0×"],["Klinik yorum","Yok"]],[["HER2 sinyali","28"],["Kontrol sinyali","20"],["Model oranı","1,4×"]],[["ESR1","1,0×"],["PGR","0,8×"],["ERBB2/MKI67","1,4× / 2,2×"]]]];
+const molecularOutputs={};
+secondFloorLabData.forEach((lab,i)=>lab.experiments.forEach((e,j)=>{
+ molecularOutputs[lab.id+"-"+j]={
+  summary:e.result,
+  metrics:molecularMetrics[i][j],
+  bars:molecularMetrics[i][j].map((m,k)=>[82,65,94,72][k])
+ };
+}));
+Object.assign(simulatedOutputs,molecularOutputs);
+
 
 function getB201Control(device,key,fallback){
  const c=(device.userData.controls||[]).find(v=>v.key===key);return c?controlDisplay(c):fallback;
@@ -742,6 +772,7 @@ function showScienceGuide(lab,index){
  const img=guideBody.querySelector("img");img.addEventListener("error",()=>{img.style.display="none";});
 }
 function hideScienceGuide(){scienceGuide.style.display="none";}
+function openLibrary(){const p=document.getElementById("libraryPanel");if(p)p.classList.add("open");if(document.pointerLockElement===canvas&&document.exitPointerLock)document.exitPointerLock();}
 
 function updatePanel(){
  if(currentLab){
@@ -1039,8 +1070,20 @@ function makeCommonRoom(x,z,y,w,name,type){
  box(scene,(w-1.5)/2,3.9,.18,M.wall,x-(w+1.5)/4,y+2,z+5.4);box(scene,(w-1.5)/2,3.9,.18,M.wall,x+(w+1.5)/4,y+2,z+5.4);
  textPlane(scene,name,Math.min(w-0.6,4.8),.7,x,y+3.65,z+5.5,0,"#293f47","#f7f8f3",20);
  if(type==="library"){
-  for(let s of [-1,1]){box(scene,.45,2.25,7.5,M.oak,x+s*(w/2-.5),y+1.15,z);for(let k=0;k<6;k++)box(scene,.42,.05,7.2,M.oakLight,x+s*(w/2-.5),y+.35+k*.34,z);}
+  const bookMats=[mat(0x587c79,.8),mat(0x8b6e54,.8),mat(0x71849b,.8),mat(0x9b776c,.8),mat(0x71866d,.8)];
+  for(let si of [-1,1]){
+   box(scene,.45,2.25,7.5,M.oak,x+si*(w/2-.5),y+1.15,z);
+   for(let k=0;k<6;k++){
+    box(scene,.42,.05,7.2,M.oakLight,x+si*(w/2-.5),y+.35+k*.34,z);
+    for(let j=0;j<10;j++){const bm=box(scene,.23,.25,.17,bookMats[(j+k+(si>0?2:0))%bookMats.length],x+si*(w/2-.5),y+.51+k*.34,z-3.05+j*.65,false);bm.rotation.z=(j%3-1)*.035;}
+   }
+  }
   makeDesk(scene,x,y,z,2.3,1.1);makeChair(scene,x,y,z+1.3,Math.PI);
+  box(scene,1.0,.72,.09,M.dark,x,y+1.65,z-.18,false);box(scene,.84,.53,.025,M.glass,x,y+1.66,z-.24,false);
+  textPlane(scene,"AÇIK ERİŞİM KATALOĞU",1.65,.22,x,y+2.08,z-.18,0,"#eaf1ed","#354b51",13);
+  const librarian=person(x+1.9,y,z-1.0,M.coat,Math.PI);librarian.userData.activity="analysis";
+  const catalog=new THREE.Mesh(new THREE.BoxGeometry(1.8,2.5,.8),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+  catalog.position.set(x,y+1.25,z+.65);catalog.userData={action:"library"};scene.add(catalog);interactables.push(catalog);
  }else if(type==="meeting"){
   box(scene,w*.56,.16,2.0,M.oak,x,y+1.05,z);for(let i=0;i<4;i++){makeChair(scene,x-w*.28+i*w*.19,y,z-1.6);makeChair(scene,x-w*.28+i*w*.19,y,z+1.6,Math.PI);}
  }else{makeDesk(scene,x,y,z-1,2.5,1.1);makeChair(scene,x,y,z-2.5);}
@@ -1239,6 +1282,7 @@ document.getElementById("recordClose").addEventListener("click",()=>records.clas
 document.getElementById("resultClose").addEventListener("click",()=>resultToast.style.display="none");
 document.getElementById("guideClose").addEventListener("click",hideScienceGuide);
 document.getElementById("reportClose").addEventListener("click",()=>researchReport.classList.remove("open"));
+document.getElementById("libraryClose").addEventListener("click",()=>document.getElementById("libraryPanel").classList.remove("open"));
 const pointerToggle=document.getElementById("pointerToggle");
 function syncPointerState(){
  locked=document.pointerLockElement===canvas;
