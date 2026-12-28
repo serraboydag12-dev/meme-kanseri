@@ -585,6 +585,7 @@ function calculateB201Output(key,device){
 }
 function openB201Report(title,experiment,device,report){
  const research=report.research||{},metrics=report.output.metrics||[];
+ const hypothesisRows=(research.hypotheses||[]).map(v=>"<li>"+htmlSafe(v)+"</li>").join("");
  reportTitle.textContent=title+" · Araştırma raporu";
  reportSubtitle.textContent=experiment.name+" | Yayımlanmış görselin bu oturumdaki manuel görüntü analizi";
  const metricRows=metrics.map(m=>"<tr><td>"+htmlSafe(m[0])+"</td><td><b>"+htmlSafe(m[1])+"</b></td></tr>").join("");
@@ -597,14 +598,15 @@ function openB201Report(title,experiment,device,report){
   "<div class=\"report-warning\"><b>Veri kaynağı:</b> Yayımlanmış araştırma görseli üzerinde bu oturumda kullanıcı tarafından yapılan manuel işaretlemeler. Bu, yeni bir hücre kültürü deneyi veya klinik ölçüm değildir.</div>"+
   "<div class=\"report-grid\"><div>"+
    "<section class=\"report-section\"><h3>Araştırma amacı ve sorusu</h3><p>"+htmlSafe(research.aim||"")+"<br><br><b>"+htmlSafe(research.question||"")+"</b></p></section>"+
-   "<section class=\"report-section\"><h3>Örnek ve veri kökeni</h3><p>Görsel kaynağı: yayımlanmış MCF-7 araştırma figürü · Veri türü: kullanıcı tarafından yapılan manuel görüntü işaretlemesi · Kaynak ve lisans bilgisi aşağıdaki kaynakçada yer alır.</p></section>"+
+   "<section class=\"report-section\"><h3>Hipotezler ve karşılaştırma</h3><ul>"+hypothesisRows+"</ul></section>"+
+   "<section class=\"report-section\"><h3>Örnek ve veri kökeni</h3><p>"+htmlSafe(research.imageTitle||"Yayımlanmış MCF-7 araştırma görseli")+" · Kullanıcı tarafından yapılan manuel görüntü işaretlemesi · Kaynak ve lisans bilgisi aşağıdaki kaynakçada yer alır.</p></section>"+
    "<section class=\"report-section\"><h3>Ham veri ve hesaplanan sonuçlar</h3><table class=\"report-table\"><thead><tr><th>Örnek / alan</th><th>Tekrar / alan bilgisi</th><th>Ortalama / sayı</th><th>SD</th><th>Göreceli dağılım</th></tr></thead><tbody>"+dataRows+"</tbody></table><div class=\"report-bars\">"+bars+"</div></section>"+
    "<section class=\"report-section\"><h3>Ölçüm özeti</h3><table class=\"report-table\"><tbody>"+metricRows+"</tbody></table></section>"+
   "</div><div>"+
    "<section class=\"report-section\"><h3>Kullanılan cihazlar ve kullanıcı ayarları</h3><div class=\"report-device-list\">"+equipment+"</div></section>"+
-   "<section class=\"report-section\"><h3>Kontroller ve kalite güvencesi</h3><p>"+htmlSafe(research.controls||"")+"<br><br>Kontrol grupları ve tekrar yapısı eğitim veri kümesinde tanımlanmıştır; gerçek deney kalite kontrolünün yerine geçmez.</p></section>"+
+   "<section class=\"report-section\"><h3>Kontroller ve kalite güvencesi</h3><p>"+htmlSafe(research.controls||"")+"<br><br>İşaretleme sayısı görüntüden gözlenen nesnelerin sayısıdır; bağımsız deney tekrarı veya istatistiksel anlamlılık yerine geçmez.</p></section>"+
    "<section class=\"report-section\"><h3>Bilimsel yorum</h3><p>"+htmlSafe(report.analysis)+"<br><br>"+htmlSafe(research.interpretation||"")+"</p></section>"+
-   "<section class=\"report-section\"><h3>Sınırlılıklar ve belirsizlik</h3><p>"+htmlSafe(research.limitation||"")+"<br><br>Simülasyon modelindeki eşik, odak ve cihaz ayarları sonuçları etkileyebilir. Gerçek örneklere genellenemez.</p></section>"+
+   "<section class=\"report-section\"><h3>Sınırlılıklar ve belirsizlik</h3><p>"+htmlSafe(research.limitation||"")+"<br><br>Manuel işaretleme, görüntü çözünürlüğü ve seçilen alan sınırları sayımı etkileyebilir.</p></section>"+
    "<section class=\"report-section\"><h3>Bilimsel kaynaklar</h3><div class=\"report-sources\">"+sources+"</div></section>"+
   "</div></div>";
  researchReport.classList.add("open");resultToast.style.display="none";
@@ -1121,8 +1123,15 @@ function performExperiment(device){
    const values=result.counts.map(v=>v.count),max=Math.max(1,...values),mean=values.reduce((a,b)=>a+b,0)/values.length;
    const rows=result.counts.map(v=>({sample:v.label,replicates:"Yayımlanmış görsel · kullanıcı işaretlemesi",mean:String(v.count),sd:"—",relative:(v.count/Math.max(1,result.total)*100).toFixed(1)+"%"}));
    const metrics=[["Toplam işaretleme",String(result.total)],["Karşılaştırılan alan / koşul",String(result.counts.length)],["Alan başına ortalama",mean.toFixed(1)],["En yüksek işaretleme",result.counts.reduce((a,b)=>a.count>=b.count?a:b).label]];
-   const output={summary:"Bu oturumdaki sonuçlar, yayımlanmış gerçek araştırma görüntüsü üzerinde kullanıcının yaptığı işaretlemelerden hesaplandı. Yeni hücre kültürü deneyi değildir.",metrics:metrics,chartMetrics:result.counts.map(v=>[v.label,String(v.count)]),bars:result.counts.map(v=>v.count/max)};
-   const research=Object.assign({},researchGuides[key],{aim:"Yayımlanmış gerçek MCF-7 araştırma görüntüsünü inceleyerek hücre / koloni dağılımını karşılaştırmak.",question:"İşaretlenen hücre veya koloni sayısı seçilen görüntü alanları ya da deney koşulları arasında farklı mı?",principle:"Görüntü tabanlı manuel analizde gözlemci, aynı ölçütü kullanarak hücre çekirdeklerini veya kolonileri işaretler. Sayısal çıktı işaretlemelerin sayılmasıyla elde edilir.",readout:"Alan / koşul başına kullanıcı işaretlemesi, toplam işaret sayısı ve gruplar arası dağılım.",interpretation:"Farklı sayılar görüntü alanlarında veya yayımlanmış koşullarda gözlenen dağılım farkını gösterir. Tek başına canlılık, hücre ölümü veya nedensellik kanıtı değildir.",limitation:"Bu rapor, tek bir yayımlanmış görselin bu oturumda manuel olarak yeniden işaretlenmesine dayanır. Bağımsız biyolojik tekrarlar, ölçek kalibrasyonu ve körlenmiş analiz olmadan istatistiksel anlamlılık ya da yeni bir tedavi etkisi iddiası kurulamaz.",sources:[{label:result.credit,url:result.source}]});
+   const hypotheses=index===2?[
+    "H1 — MCF-7 + Quercetin koşulunda işaretlenen koloni sayısı MCF-7 kontrolünden düşüktür: "+(values[1]<values[0]?"bu görüntüde destekleyen yönde":"bu görüntüde desteklenmedi"),
+    "H2 — Twist/MCF-7 + Quercetin koşulunda işaretlenen koloni sayısı Twist/MCF-7 kontrolünden düşüktür: "+(values[3]<values[2]?"bu görüntüde destekleyen yönde":"bu görüntüde desteklenmedi")
+   ]:[
+    "H1 — Görüntü alanları arasında işaretlenen hücre / çekirdek sayısı farklıdır: "+(Math.max(...values)>Math.min(...values)?"bu görüntüde desteklendi":"bu görüntüde desteklenmedi"),
+    "H2 — İşaretlemeler seçilen alanlara eşit dağılmıştır: "+(new Set(values).size===1?"eşit sayım gözlendi":"eşit dağılım gözlenmedi")
+   ];
+   const output={summary:"Bu oturumdaki sonuçlar, yayımlanmış gerçek araştırma görüntüsü üzerinde kullanıcının yaptığı işaretlemelerden hesaplandı. Yeni hücre kültürü deneyi değildir.",metrics:metrics,chartMetrics:result.counts.map(v=>[v.label,String(v.count)]),bars:result.counts.map(v=>v.count/max*100)};
+   const research=Object.assign({},researchGuides[key],{hypotheses:hypotheses,imageTitle:result.title,controls:"Aynı görüntüde tüm alanlara aynı manuel işaretleme kuralı uygulandı. Bu oturumda bağımsız biyolojik tekrar veya ikinci gözlemci ölçümü yoktur.",aim:"Yayımlanmış gerçek MCF-7 araştırma görüntüsünü inceleyerek hücre / koloni dağılımını karşılaştırmak.",question:"İşaretlenen hücre veya koloni sayısı seçilen görüntü alanları ya da deney koşulları arasında farklı mı?",principle:"Görüntü tabanlı manuel analizde gözlemci, aynı ölçütü kullanarak hücre çekirdeklerini veya kolonileri işaretler. Sayısal çıktı işaretlemelerin sayılmasıyla elde edilir.",readout:"Alan / koşul başına kullanıcı işaretlemesi, toplam işaret sayısı ve gruplar arası dağılım.",interpretation:"Farklı sayılar görüntü alanlarında veya yayımlanmış koşullarda gözlenen dağılım farkını gösterir. Tek başına canlılık, hücre ölümü veya nedensellik kanıtı değildir.",limitation:"Bu rapor, tek bir yayımlanmış görselin bu oturumda manuel olarak yeniden işaretlenmesine dayanır. Bağımsız biyolojik tekrarlar, ölçek kalibrasyonu ve körlenmiş analiz olmadan istatistiksel anlamlılık ya da yeni bir tedavi etkisi iddiası kurulamaz.",sources:[{label:result.credit,url:result.source},{label:"Görsel lisansı",url:result.license}]});
    const report={output:output,rows:rows,analysis:"Bu oturumda "+result.total+" nesne işaretlendi. Karşılaştırma, yalnızca ekranda görülen yayımlanmış görsel ve seçilen alanlarla sınırlıdır. Görselden ölçülemeyen canlılık veya tedavi etkisi çıkarımı yapılmamıştır.",research:research,equipment:captureB201Equipment(key,device)};
    completed.add(key);device.userData.done=true;device.userData.ready=true;device.userData.button.material=mat(0x5f9c7b,.2,.1);
    if(!device.userData.printout.visible)addResultPaper(device,experiment);
@@ -1258,7 +1267,7 @@ function clampPlayer(){
  }else if(currentOffice){
   camera.position.x=clamp(camera.position.x,currentOffice.x-2.6,currentOffice.x+2.6);camera.position.z=clamp(camera.position.z,-27.5,-16.0);
  }else{
-  const nearLabDoor=labData.some(l=>Math.abs(camera.position.z-l.z)<4.1);
+  const nearLabDoor=labData.some(l=>Math.abs(camera.position.z-l.z)<.85);
   camera.position.x=clamp(camera.position.x,nearLabDoor?-15.25:-13.45,nearLabDoor?15.25:13.45);camera.position.z=clamp(camera.position.z,-33.0,33.0);
   // The central conservatory is a glass-enclosed garden; walk around its perimeter.
   if(Math.abs(camera.position.x)<9.0&&Math.abs(camera.position.z)<8.0){
@@ -1285,7 +1294,7 @@ function autoLabDoorTransition(){
   if((lab.side<0&&camera.position.x>-13.55)||(lab.side>0&&camera.position.x<13.55))exitLab();
   return;
  }
- const lab=labData.find(v=>Math.abs(camera.position.z-v.z)<4.1&&((v.side<0&&camera.position.x<-14.35)||(v.side>0&&camera.position.x>14.35)));
+ const lab=labData.find(v=>Math.abs(camera.position.z-v.z)<.85&&((v.side<0&&camera.position.x<-14.35)||(v.side>0&&camera.position.x>14.35)));
  if(lab)enterLab(lab);
 }
 function movePlayer(dt){
