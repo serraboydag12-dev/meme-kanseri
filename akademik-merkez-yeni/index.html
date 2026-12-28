@@ -689,9 +689,9 @@ function adjustDeviceControl(target,deltaY){
  const control=target&&target.userData.controlRef;if(!control)return;
  if(currentLab!=="B-201"){say("Bu kontrol yalnızca B-201 laboratuvarında kullanılabilir.");return;}
  if(!(worn.coat&&worn.gloves&&worn.glasses)){say("Cihaz ayarlarından önce koruyucu ekipmanlarını tamamla.");return;}
+ if(control.device.userData.action==="utilityDevice"&&!control.device.userData.deviceOn){say("Önce cihazın açma düğmesine bas. Ardından ayar düğmesini tekerlekle çevir.");return;}
  const direction=deltaY<0?1:-1;
  control.index=clamp(control.index+direction,0,control.options.length-1);
- if(control.device.userData.action==="utilityDevice"&&!control.device.userData.deviceOn){say("Önce cihazın açma düğmesine bas. Ardından ayar düğmesini tekerlekle çevir.");return;}
  if(control.knob)control.knob.rotation.z=control.index*.55;
  if(control.marker)control.marker.rotation.z=control.index*.55;
  updateDeviceScreen(control.device,control.device.userData.ready?"loaded":"idle");
@@ -766,20 +766,26 @@ function setFloor(n){
  updatePanel();statusText.textContent=["Zemin kat","Birinci kat · Koridor","İkinci kat","Üçüncü kat"][currentFloor];
  say(["Zemin kata geçildi","Birinci kata geçildi","İkinci kata geçildi","Üçüncü kata geçildi"][currentFloor]);
 }
+const staffActors=[];
 function person(x,y,z,shirt,rot=0){
  const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rot;scene.add(g);
  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.24,.66,4,8),shirt);torso.position.y=1.22;g.add(torso);
  const head=new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),M.skin);head.position.y=1.9;g.add(head);
  const hair=new THREE.Mesh(new THREE.SphereGeometry(.175,10,8),M.hair);hair.scale.set(1,.55,1);hair.position.y=2.0;g.add(hair);
- for(const s of [-1,1]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.48,4,7),shirt);arm.position.set(s*.31,1.25,0);arm.rotation.z=s*.16;g.add(arm);const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.55,4,7),M.dark);leg.position.set(s*.13,.48,0);g.add(leg);}
- return g;
+ const arms=[];
+ for(const sign of [-1,1]){
+  const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.48,4,7),shirt);arm.position.set(sign*.31,1.25,0);arm.rotation.z=sign*.16;g.add(arm);arms.push(arm);
+  const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.55,4,7),M.dark);leg.position.set(sign*.13,.48,0);g.add(leg);
+ }
+ g.userData.staffArms=arms;g.userData.staffHead=head;g.userData.staffPhase=(x*.17+z*.11);g.userData.staffBaseY=y;g.userData.activity="idle";
+ staffActors.push(g);return g;
 }
 person(-2,0,-14,mat(0x657d7b),Math.PI);person(3,0,-14,mat(0x8c7561),-.4);person(-16,levels[1],4,mat(0x667d86),Math.PI/2);person(16,levels[1],-4,mat(0x78856e),-Math.PI/2);
 
 /* A small, distributed research team gives the six active laboratories a lived-in scale. */
 labData.forEach((lab,i)=>{
  const worker=person(lab.side*35.1,levels[1],lab.z+(i%2?1.35:-1.35),M.coat,lab.side>0?-Math.PI/2:Math.PI/2);
- worker.scale.setScalar(.96);
+ worker.scale.setScalar(.96);worker.userData.activity=lab.id==="B-201"?"culture":lab.id==="B-205"?"imaging":"research";
 });
 /* A few additional visitors and researchers in shared circulation areas. */
 person(-10,0,13,mat(0x71818a,.78),.5);
@@ -994,8 +1000,8 @@ textPlane(scene,"MİKROSKOPİ ALANI",3.0,.38,-22.0,floorY+2.55,-12.9,0,"#edf1ed"
 textPlane(scene,"SANTRİFÜJ ALANI",2.8,.38,-22.3,floorY+2.55,-29.1,0,"#edf1ed","#52666a",16);
 textPlane(scene,"HÜCRE KÜLTÜRÜ",3.0,.38,-36.5,floorY+3.15,-13.0,Math.PI/2,"#edf1ed","#52666a",16);
 textPlane(scene,"ÖRNEK HAZIRLAMA",3.0,.38,-36.5,floorY+3.15,-27.5,Math.PI/2,"#edf1ed","#52666a",16);
-person(-34.0,levels[1],-20.2,M.coat,Math.PI/2);
-person(-23.8,levels[1],-21.0,mat(0x6e8588,.76),-Math.PI/2);
+const microscopeStaff=person(-23.8,levels[1],-14.0,M.coat,Math.PI/2);microscopeStaff.userData.activity="microscopy";
+const dataStaff=person(-23.8,levels[1],-21.0,mat(0x6e8588,.76),-Math.PI/2);dataStaff.userData.activity="analysis";
 
 
 // Basic shell and signboard for floors whose experimental details will be designed later.
@@ -1104,8 +1110,9 @@ function addResultPaper(machine,experiment){
 }
 function performExperiment(device){
  const lab=labData.find(v=>v.id===device.userData.labId);const index=device.userData.experimentIndex;const experiment=lab.experiments[index];const key=lab.id+"-"+index;
- if(completed.has(key)){say("Bu deneyin simülasyon kaydı zaten tamamlandı.");return;}
- completed.add(key);device.userData.done=true;device.userData.button.material=mat(0x5f9c7b,.2,.1);addResultPaper(device,experiment);
+ const firstRun=!device.userData.done;
+ completed.add(key);device.userData.done=true;device.userData.button.material=mat(0x5f9c7b,.2,.1);
+ if(firstRun)addResultPaper(device,experiment);
  showResult(lab.id+" · "+experiment.name,experiment,device);
  updatePanel();say("Simülasyon tamamlandı. Temsili sonuç ve deney kaydı güncellendi.");
 }
@@ -1147,7 +1154,6 @@ function handleInteract(target){
  if(data.action==="deviceControl"){say("Ayarı fare tekerleğini çevirerek değiştir.");return;}
  if(data.action==="utilityDevice"){
   if(!(worn.coat&&worn.gloves&&worn.glasses)){say("Cihazları kullanmadan önce koruyucu ekipmanlarını giy.");return;}
-  if(heldObject){placeHeld(target);return;}
   data.deviceOn=!data.deviceOn;updateDeviceScreen(target,data.deviceOn?"active":"idle");say(data.deviceName+(data.deviceOn?" etkinleştirildi.":" bekleme durumuna alındı."));return;
  }
  if(data.action==="device"){
@@ -1184,8 +1190,8 @@ function targetPrompt(target){
  if(d.action==="sample")return heldObject?"Önce elindeki örneği yerleştir":"E — "+target.userData.labId+" örneğini eline al";
  if(d.action==="device"){
   if(heldObject)return "E — Örneği cihazın yuvasına yerleştir";
+  if(d.ready)return d.done?"E — Ayarlarla yeniden ölçüm yap":"E — Simülasyon ölçümünü başlat";
   if(d.done)return "Tamamlandı · Sonucu kayıtlarında görebilirsin";
-  if(d.ready)return "E — Simülasyon ölçümünü başlat";
   return "Cihaz hazır · Önce örneği getir";
  }
  return "";
@@ -1253,6 +1259,18 @@ function movePlayer(dt){
  if(move.lengthSq()>0){move.normalize();camera.position.addScaledVector(move,(keys.ShiftLeft?7.2:4.7)*dt);}
  clampPlayer();
 }
+function animateStaff(t){
+ staffActors.forEach(g=>{
+  const phase=t*.82+g.userData.staffPhase,wave=Math.sin(phase),counter=Math.cos(phase*.8),arms=g.userData.staffArms,activity=g.userData.activity;
+  if(activity==="culture"){arms[0].rotation.x=-.20+wave*.08;arms[1].rotation.x=-.34+counter*.07;}
+  else if(activity==="microscopy"){arms[0].rotation.x=-.30+counter*.06;arms[1].rotation.x=-.12+wave*.05;}
+  else if(activity==="analysis"){arms[0].rotation.x=-.10+wave*.04;arms[1].rotation.x=-.28+counter*.04;}
+  else if(activity==="imaging"){arms[0].rotation.x=-.24+wave*.06;arms[1].rotation.x=-.20+counter*.05;}
+  else{arms[0].rotation.x=wave*.035;arms[1].rotation.x=counter*.035;}
+  g.userData.staffHead.rotation.x=Math.sin(phase*.55)*.025;
+  g.position.y=g.userData.staffBaseY+Math.sin(phase*.65)*.006;
+ });
+}
 function animateHands(t){
  const bob=locked?Math.sin(t*7)*.008:0;
  hands.forEach((h,i)=>{
@@ -1268,7 +1286,7 @@ let last=0;
 function animate(now){
  requestAnimationFrame(animate);const dt=Math.min((now-last)/1000||.016,.04);last=now;
  movePlayer(dt);
- const t=now/1000;animateHands(t);
+ const t=now/1000;animateHands(t);animateStaff(t);
  currentTarget=locked?findTarget():null;
  const promptText=targetPrompt(currentTarget);
  promptEl.textContent=promptText;promptEl.style.display=promptText?"block":"none";
