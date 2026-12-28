@@ -219,7 +219,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
 </div>
 <div class="progress"><b id="progressText">0 / 18</b> deney tamamlandı</div>
 <div class="hint"><b>W/A/S/D</b> hareket · <b>Fare</b> bakış · <b>Sol tık / E</b> tut, yerleştir, cihazı aç · <b>Fare tekerleği</b> bakılan cihazın ayarını değiştir · <b>ESC</b> imleci bırak</div>
-<div id="records"><div class="records-card"><div class="records-head"><div><div class="eyebrow">ARAŞTIRMA KAYDI</div><h2>Birinci kat deney günlüğü</h2></div><button id="recordClose" type="button">Kapat ✕</button></div><p style="font-size:10px;color:#63747a;line-height:1.6">Tamamlanan aşamalar bu oturumda kaydedilir. Sonuçlar eğitim simülasyonuna ait temsili verilerdir; gerçek hasta veya laboratuvar sonucu değildir.</p><div class="records-list" id="recordsList"></div></div></div>
+<div id="records"><div class="records-card"><div class="records-head"><div><div class="eyebrow">ARAŞTIRMA KAYDI</div><h2>Birinci kat deney günlüğü</h2></div><button id="recordClose" type="button">Kapat ✕</button></div><p style="font-size:10px;color:#63747a;line-height:1.6">Deney kayıtların bu tarayıcıda şifreli kişisel defterinde saklanır. Yedek indirerek başka cihaza aktarabilirsin. Gerçek ve eğitim verileri raporda ayrı etiketlenir.</p><div class="records-list" id="recordsList"></div></div></div>
 <div id="start"><div class="start-card">
  <div class="eyebrow">DÖRT KATLI ARAŞTIRMA MERKEZİ</div>
  <h2>Birinci kata geç ve laboratuvarları keşfet.</h2>
@@ -230,6 +230,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
 </div></div>
 <script src="akademik-merkez/three.min.js"></script>
 <script src="b201-image-lab.js"></script>
+<script src="lab-vault.js"></script>
 <script>
 (function(){
 "use strict";
@@ -704,6 +705,7 @@ function adjustDeviceControl(target,deltaY){
 }
 const experimentProgress={};
 const completed=new Set();
+const experimentRecords={};let vaultSave=null;function persistResearch(){if(vaultSave)vaultSave({completed:[...completed],records:experimentRecords}).catch(()=>{statusText.textContent="Kayıt yedeklenemedi";});}
 let currentFloor=1,currentLab=null,currentOffice=null,locked=false,yaw=0,pitch=0,heldObject=null,currentTarget=null;
 const worn={coat:false,gloves:false,glasses:false};
 let handReach=0,handHolding=0;
@@ -713,7 +715,7 @@ function updateProgress(){
   const done=lab.experiments.filter((e,i)=>completed.has(lab.id+"-"+i)).map(e=>e.name);
   const d=document.createElement("div");d.className="records-lab";
   const p=document.createElement("p");p.textContent=done.length?("Tamamlandı ("+done.length+"/3): "+done.join(" · ")):"Henüz deney tamamlanmadı.";
-  const strong=document.createElement("strong");strong.textContent=lab.id+" · "+lab.name;d.append(strong,p);recordsList.appendChild(d);
+  const strong=document.createElement("strong");strong.textContent=lab.id+" · "+lab.name;d.append(strong,p);lab.experiments.forEach((e,i)=>{const r=experimentRecords[lab.id+"-"+i];if(r){const detail=document.createElement("p");detail.style.cssText="margin:6px 0 0;padding:8px 10px;background:#f4f7f4;border-radius:8px;font-size:10px";detail.textContent=e.name+" · "+new Date(r.savedAt).toLocaleString("tr-TR")+" · "+(r.summary||"Deney kaydı saklandı");d.appendChild(detail);}});recordsList.appendChild(d);
  });
 }
 
@@ -1137,14 +1139,14 @@ function performExperiment(device){
    const output={summary:"Bu oturumdaki sonuçlar, yayımlanmış gerçek araştırma görüntüsü üzerinde kullanıcının yaptığı işaretlemelerden hesaplandı. Yeni hücre kültürü deneyi değildir.",metrics:metrics,chartMetrics:result.counts.map(v=>[v.label,String(v.count)]),bars:result.counts.map(v=>v.count/max*100)};
    const research=Object.assign({},researchGuides[key],{hypotheses:hypotheses,imageTitle:result.title,controls:"Aynı görüntüde tüm alanlara aynı manuel işaretleme kuralı uygulandı. Bu oturumda bağımsız biyolojik tekrar veya ikinci gözlemci ölçümü yoktur.",aim:"Yayımlanmış gerçek MCF-7 araştırma görüntüsünü inceleyerek hücre / koloni dağılımını karşılaştırmak.",question:"İşaretlenen hücre veya koloni sayısı seçilen görüntü alanları ya da deney koşulları arasında farklı mı?",principle:"Görüntü tabanlı manuel analizde gözlemci, aynı ölçütü kullanarak hücre çekirdeklerini veya kolonileri işaretler. Sayısal çıktı işaretlemelerin sayılmasıyla elde edilir.",readout:"Alan / koşul başına kullanıcı işaretlemesi, toplam işaret sayısı ve gruplar arası dağılım.",interpretation:"Farklı sayılar görüntü alanlarında veya yayımlanmış koşullarda gözlenen dağılım farkını gösterir. Tek başına canlılık, hücre ölümü veya nedensellik kanıtı değildir.",limitation:"Bu rapor, tek bir yayımlanmış görselin bu oturumda manuel olarak yeniden işaretlenmesine dayanır. Bağımsız biyolojik tekrarlar, ölçek kalibrasyonu ve körlenmiş analiz olmadan istatistiksel anlamlılık ya da yeni bir tedavi etkisi iddiası kurulamaz.",sources:[{label:result.credit,url:result.source},{label:"Görsel lisansı",url:result.license}]});
    const report={output:output,rows:rows,analysis:"Bu oturumda "+result.total+" nesne işaretlendi. Karşılaştırma, yalnızca ekranda görülen yayımlanmış görsel ve seçilen alanlarla sınırlıdır. Görselden ölçülemeyen canlılık veya tedavi etkisi çıkarımı yapılmamıştır.",research:research,equipment:captureB201Equipment(key,device)};
-   completed.add(key);device.userData.done=true;device.userData.ready=true;device.userData.button.material=mat(0x5f9c7b,.2,.1);
+   completed.add(key);experimentRecords[key]={savedAt:Date.now(),summary:output.summary,output:output,report:report,experiment:experiment.name,source:"published-image-manual-annotation"};persistResearch();device.userData.done=true;device.userData.ready=true;device.userData.button.material=mat(0x5f9c7b,.2,.1);
    if(!device.userData.printout.visible)addResultPaper(device,experiment);
    updatePanel();updateProgress();openB201Report(lab.id+" · "+experiment.name,experiment,device,report);
    say("Görüntü işaretlemelerin rapora aktarıldı.");
   }});
   return;
  }
- completed.add(key);device.userData.done=true;device.userData.button.material=mat(0x5f9c7b,.2,.1);
+ completed.add(key);const genericOutput=simulatedOutputs[key]||null;experimentRecords[key]={savedAt:Date.now(),summary:genericOutput?genericOutput.summary:experiment.result,output:genericOutput,experiment:experiment.name,source:"synthetic-educational-data"};persistResearch();device.userData.done=true;device.userData.button.material=mat(0x5f9c7b,.2,.1);
  if(!device.userData.printout.visible)addResultPaper(device,experiment);
  showResult(lab.id+" · "+experiment.name,experiment,device);
  updatePanel();say("Deney kaydı güncellendi.");
@@ -1353,7 +1355,7 @@ function animate(now){
  renderer.render(scene,camera);
 }
 bootStage="İlk görüntü çiziliyor";
-updatePanel();updateProgress();statusText.textContent="Birinci kat hazır";requestAnimationFrame(animate);
+updatePanel();updateProgress();statusText.textContent="Kişisel araştırma defteri bekleniyor";window.LabVault.start().then(session=>{vaultSave=session.save;(session.data.completed||[]).forEach(k=>completed.add(k));Object.assign(experimentRecords,session.data.records||{});interactables.forEach(o=>{if(o.userData&&o.userData.action==="device"&&completed.has(o.userData.labId+"-"+o.userData.experimentIndex)){o.userData.done=true;o.userData.ready=true;if(o.userData.button)o.userData.button.material=mat(0x5f9c7b,.2,.1);}});updatePanel();updateProgress();statusText.textContent="Araştırma defteri açıldı · "+session.profile;}).catch(()=>{statusText.textContent="Kişisel kayıt açılamadı";});requestAnimationFrame(animate);
 })();
 </script>
 </body>
