@@ -184,6 +184,22 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
 #inspectionReturn{position:fixed;z-index:31;right:22px;bottom:22px;display:none;background:#dcebe3;color:#203b40;box-shadow:0 8px 28px #10252a55}
 #inspectionReturn.show{display:block}
 @media(max-width:650px){#inspectionCard{padding:12px}#inspectionVisual{width:min(72vw,52vh);height:min(72vw,52vh);min-height:220px;margin:13px auto}#microscopeControls{gap:12px}.scope-slider{min-width:112px}#inspectionActions button{flex:1}}
+/* Non-microscope close-ups keep their own rectangular specimen inspection layout. */
+#inspectionHud:not(.microscope-mode){padding:24px;background:radial-gradient(ellipse at center,rgba(9,22,27,.28),rgba(7,17,22,.78))}
+#inspectionHud:not(.microscope-mode) #inspectionCard{width:min(980px,94vw);height:auto;max-height:90vh;overflow:auto;background:rgba(244,248,246,.97);border:1px solid rgba(255,255,255,.8);border-radius:22px;box-shadow:0 28px 100px #07151c88;color:#21363d;padding:22px;display:block}
+#inspectionHud:not(.microscope-mode) #inspectionTop{width:auto;margin:0}
+#inspectionHud:not(.microscope-mode) #inspectionEyebrow{color:#71857f}
+#inspectionHud:not(.microscope-mode) #inspectionTitle{color:#21363d}
+#inspectionHud:not(.microscope-mode) #inspectionSubtitle{color:#63777b}
+#inspectionHud:not(.microscope-mode) #inspectionVisual{width:auto;height:auto;min-height:300px;margin:18px 0 12px;border:0;border-radius:15px;box-shadow:none;clip-path:none;transition:none}
+#inspectionHud:not(.microscope-mode) #inspectionVisual canvas{width:100%;height:auto;max-height:56vh;object-fit:contain}
+#inspectionHud:not(.microscope-mode) #inspectionVisual img{width:auto;height:auto;max-width:100%;max-height:56vh;object-fit:contain;transform:none;filter:none}
+#inspectionHud:not(.microscope-mode) #microscopeControls{display:none}
+#inspectionHud:not(.microscope-mode) #inspectionCredit{width:auto;margin:0;text-align:left;color:#708187}
+#inspectionHud:not(.microscope-mode) #inspectionActions{justify-content:flex-end}
+#inspectionHud:not(.microscope-mode) #inspectionStart{background:#263f46;color:white}
+#inspectionHud:not(.microscope-mode) #inspectionCancel{background:#e4ebe7;color:#354e54;border:0}
+@media(max-width:650px){#inspectionHud:not(.microscope-mode){padding:9px}#inspectionHud:not(.microscope-mode) #inspectionCard{padding:15px;border-radius:16px}#inspectionHud:not(.microscope-mode) #inspectionVisual{min-height:210px}#inspectionHud:not(.microscope-mode) #inspectionActions button{flex:1}}
 
 </style>
 </head>
@@ -1252,7 +1268,7 @@ function drawInspectionSchematic(device){
  ctx.fillStyle="#d6e6dc";ctx.font="18px Arial";ctx.fillText((lab?lab.name:"Araştırma laboratuvarı")+" · Görsel temsil",42,580);
 }
 function openInspection(device){
- if(cinematicActive)return;cinematicDevice=device;cinematicActive=true;
+ if(cinematicActive)return;cinematicDevice=device;cinematicActive=true;inspectionHud.classList.toggle("microscope-mode",!!device.userData.isOpticalScope);
  if(document.pointerLockElement===canvas&&document.exitPointerLock)document.exitPointerLock();locked=false;Object.keys(keys).forEach(k=>keys[k]=false);syncPointerState();
  const sample=new THREE.Vector3();device.userData.slot.getWorldPosition(sample);
  const fromPos=camera.position.clone(),fromQuat=camera.quaternion.clone(),lookDir=sample.clone().sub(fromPos).normalize();
