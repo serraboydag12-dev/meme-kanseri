@@ -126,6 +126,39 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
 .chart-row b{font-size:8px;text-align:right;color:#334e55}
 #resultFoot{display:block;margin-top:10px;color:#79878a;font-size:8px;line-height:1.45}
 
+
+#researchReport{position:fixed;z-index:26;inset:0;display:none;place-items:center;padding:22px;background:rgba(18,34,41,.72);backdrop-filter:blur(9px)}
+#researchReport.open{display:grid}
+.report-card{width:min(1160px,100%);height:min(900px,calc(100vh - 44px));display:flex;flex-direction:column;background:#f8faf8;border:1px solid #fff;border-radius:22px;box-shadow:0 28px 100px #0005;overflow:hidden}
+.report-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:22px 26px 17px;border-bottom:1px solid #dfe7e2;background:#fbfcfa}
+.report-kicker{font-size:9px;letter-spacing:.16em;font-weight:850;color:#8a765e}
+.report-top h2{font-size:25px;line-height:1.15;letter-spacing:-.035em;color:#243b42;margin:7px 0 5px}
+.report-subtitle{font-size:11px;line-height:1.55;color:#68787d}
+.report-close{flex:0 0 auto;border:0;border-radius:11px;padding:10px 14px;background:#e8eeeb;color:#344d53;font-size:10px;font-weight:850;cursor:pointer}
+.report-content{overflow:auto;padding:20px 26px 26px}
+.report-warning{padding:12px 15px;border:1px solid #e6dfce;border-radius:11px;background:#f5f2e9;color:#6a5b41;font-size:10px;line-height:1.55;margin-bottom:16px}
+.report-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+.report-section{border:1px solid #dfe7e2;border-radius:13px;background:#fff;padding:15px 16px;margin-bottom:13px;min-width:0}
+.report-section h3{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8a765e;margin:0 0 9px}
+.report-section p{font-size:11px;line-height:1.65;color:#4c6066;margin:0}
+.report-table{width:100%;border-collapse:collapse;font-size:10px}
+.report-table th,.report-table td{padding:9px 8px;text-align:left;border-bottom:1px solid #e8ede9;color:#465b61;vertical-align:top}
+.report-table th{font-size:9px;color:#74837f;background:#f5f8f5;font-weight:800}
+.report-table td b{color:#2d464d}
+.report-bars{display:grid;gap:9px;margin-top:12px}
+.report-bar-row{display:grid;grid-template-columns:minmax(80px,1fr) minmax(80px,2fr) 58px;gap:9px;align-items:center;font-size:10px;color:#53676d}
+.report-bar-track{height:9px;background:#e7eeea;border-radius:10px;overflow:hidden}
+.report-bar-fill{height:100%;background:#789b8a;border-radius:10px}
+.report-bar-row strong{text-align:right;color:#334e54;font-size:10px}
+.report-device-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.report-device{padding:10px;border-radius:9px;background:#f5f8f5;border:1px solid #e5ebe6}
+.report-device strong{display:block;font-size:10px;color:#344d53;margin-bottom:5px}
+.report-device span{display:block;font-size:9px;line-height:1.55;color:#66777b}
+.report-sources{display:flex;flex-wrap:wrap;gap:7px}
+.report-sources a{display:inline-block;padding:8px 10px;border:1px solid #d8e3dd;border-radius:8px;background:#f4f8f5;color:#315a61;font-size:9px;font-weight:750;text-decoration:none}
+.report-sources a:hover{text-decoration:underline}
+.report-footer{padding:12px 26px;border-top:1px solid #dfe7e2;background:#fbfcfa;font-size:9px;line-height:1.55;color:#76847f}
+@media(max-width:760px){#researchReport{padding:8px}.report-card{height:calc(100vh - 16px);border-radius:15px}.report-top{padding:15px 15px 12px}.report-top h2{font-size:19px}.report-content{padding:13px}.report-grid{grid-template-columns:1fr}.report-device-list{grid-template-columns:1fr}.report-footer{padding:10px 14px}}
 </style>
 </head>
 <body>
@@ -172,12 +205,20 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
 <div id="prompt"></div>
 <div id="notice"></div>
 <div id="resultToast"><div class="result-head"><strong id="resultTitle">Simülasyon sonucu</strong><button type="button" id="resultClose">Kapat ×</button></div><p id="resultText"></p><div id="resultMetrics"></div><div id="resultChart"></div><div id="resultDetails"></div><small id="resultFoot">Temsili eğitim verisi · Gerçek laboratuvar sonucu değildir.</small></div>
+
+<div id="researchReport" role="dialog" aria-modal="true" aria-label="B-201 araştırma raporu">
+ <div class="report-card">
+  <div class="report-top"><div><div class="report-kicker">B-201 · ARAŞTIRMA VE VERİ ANALİZİ</div><h2 id="reportTitle">Araştırma raporu</h2><div class="report-subtitle" id="reportSubtitle">Deney simülasyonu tamamlandı.</div></div><button class="report-close" id="reportClose" type="button">Raporu kapat ×</button></div>
+  <div class="report-content" id="reportBody"></div>
+  <div class="report-footer">Eğitim simülasyonu raporu · Gerçek hücre, hasta veya klinik veri içermez. Sonuçlar tanı, tedavi veya gerçek laboratuvar çalışması için kullanılamaz.</div>
+ </div>
+</div>
 <div id="scienceGuide" role="dialog" aria-modal="true" aria-label="Bilimsel deney ayrıntıları">
  <div class="guide-head"><div><div class="eyebrow" id="guideEyebrow">BİLİMSEL DENEY KARTI</div><strong id="guideTitle">Deney ayrıntıları</strong></div><button id="guideClose" type="button">Kapat ×</button></div>
  <div id="guideBody"></div>
 </div>
 <div class="progress"><b id="progressText">0 / 18</b> deney tamamlandı</div>
-<div class="hint"><b>W ileri · S geri · A/D</b> hareket · <b>Fare</b> bakış · <b>Sol tık / E</b> tut, yerleştir, çalıştır · <b>ESC</b> imleci bırak · <b>1–4</b> kat seçimi</div>
+<div class="hint"><b>W/A/S/D</b> hareket · <b>Fare</b> bakış · <b>Sol tık / E</b> tut, yerleştir, cihazı aç · <b>Fare tekerleği</b> bakılan cihazın ayarını değiştir · <b>ESC</b> imleci bırak</div>
 <div id="records"><div class="records-card"><div class="records-head"><div><div class="eyebrow">ARAŞTIRMA KAYDI</div><h2>Birinci kat deney günlüğü</h2></div><button id="recordClose" type="button">Kapat ✕</button></div><p style="font-size:10px;color:#63747a;line-height:1.6">Tamamlanan aşamalar bu oturumda kaydedilir. Sonuçlar eğitim simülasyonuna ait temsili verilerdir; gerçek hasta veya laboratuvar sonucu değildir.</p><div class="records-list" id="recordsList"></div></div></div>
 <div id="start"><div class="start-card">
  <div class="eyebrow">DÖRT KATLI ARAŞTIRMA MERKEZİ</div>
@@ -195,6 +236,7 @@ const canvas=document.getElementById("scene"),fallback=document.getElementById("
 const promptEl=document.getElementById("prompt"),notice=document.getElementById("notice"),statusText=document.getElementById("statusText");
 const panelEyebrow=document.getElementById("panelEyebrow"),panelTitle=document.getElementById("panelTitle"),panelDesc=document.getElementById("panelDesc");
 const panelMetricLabs=document.getElementById("panelMetricLabs"),panelMetricExperiments=document.getElementById("panelMetricExperiments"),panelMetricDone=document.getElementById("panelMetricDone");
+const researchReport=document.getElementById("researchReport"),reportTitle=document.getElementById("reportTitle"),reportSubtitle=document.getElementById("reportSubtitle"),reportBody=document.getElementById("reportBody");
 const resultToast=document.getElementById("resultToast"),resultTitle=document.getElementById("resultTitle"),resultText=document.getElementById("resultText"),resultMetrics=document.getElementById("resultMetrics"),resultChart=document.getElementById("resultChart"),resultDetails=document.getElementById("resultDetails");
 const scienceGuide=document.getElementById("scienceGuide"),guideTitle=document.getElementById("guideTitle"),guideEyebrow=document.getElementById("guideEyebrow"),guideBody=document.getElementById("guideBody");
 const progressText=document.getElementById("progressText"),records=document.getElementById("records"),recordsList=document.getElementById("recordsList");
@@ -220,7 +262,7 @@ window.addEventListener("unhandledrejection",function(event){
 });
 if(!THREE){showBootFailure("Three.js kütüphanesi yüklenemedi; window.THREE bulunamadı. Script yolu: ../akademik-merkez/three.min.js");return;}
 function say(message){notice.textContent=message;notice.style.opacity="1";clearTimeout(say.timer);say.timer=setTimeout(()=>notice.style.opacity="0",2600);}
-function showResult(title,experiment,device){const key=device.userData.labId+"-"+device.userData.experimentIndex,output=simulatedOutputs[key];resultTitle.textContent=title;resultText.textContent=output?output.summary:experiment.result;resultMetrics.innerHTML="";resultChart.innerHTML="";if(output){output.metrics.forEach(m=>{const tile=document.createElement("div");tile.className="metric-tile";const label=document.createElement("span"),value=document.createElement("b");label.textContent=m[0];value.textContent=m[1];tile.append(label,value);resultMetrics.appendChild(tile);});output.metrics.forEach((m,i)=>{if(!output.bars[i])return;const row=document.createElement("div");row.className="chart-row";const label=document.createElement("span");label.textContent=m[0];const track=document.createElement("div");track.className="chart-track";const bar=document.createElement("div");bar.className="chart-bar";bar.style.width=Math.max(2,Math.min(100,output.bars[i]))+"%";track.appendChild(bar);const value=document.createElement("b");value.textContent=m[1];row.append(label,track,value);resultChart.appendChild(row);});updateDeviceScreen(device,"done",output);}const research=researchGuides[key];
+function showResult(title,experiment,device){if(device.userData.labId==="B-201"){const key=device.userData.labId+"-"+device.userData.experimentIndex;const report=calculateB201Output(key,device);updateDeviceScreen(device,"done",report.output);openB201Report(title,experiment,device,report);return;}const key=device.userData.labId+"-"+device.userData.experimentIndex,output=simulatedOutputs[key];resultTitle.textContent=title;resultText.textContent=output?output.summary:experiment.result;resultMetrics.innerHTML="";resultChart.innerHTML="";if(output){output.metrics.forEach(m=>{const tile=document.createElement("div");tile.className="metric-tile";const label=document.createElement("span"),value=document.createElement("b");label.textContent=m[0];value.textContent=m[1];tile.append(label,value);resultMetrics.appendChild(tile);});output.metrics.forEach((m,i)=>{if(!output.bars[i])return;const row=document.createElement("div");row.className="chart-row";const label=document.createElement("span");label.textContent=m[0];const track=document.createElement("div");track.className="chart-track";const bar=document.createElement("div");bar.className="chart-bar";bar.style.width=Math.max(2,Math.min(100,output.bars[i]))+"%";track.appendChild(bar);const value=document.createElement("b");value.textContent=m[1];row.append(label,track,value);resultChart.appendChild(row);});updateDeviceScreen(device,"done",output);}const research=researchGuides[key];
  resultDetails.innerHTML="";
  if(research){
   const blocks=[["Bilimsel amaç",research.aim],["Kontrol ve kalite",research.controls],["Bilimsel yorum",research.interpretation],["Sınırlılıklar",research.limitation]];
@@ -486,6 +528,73 @@ const simulatedOutputs = {
  "B-206-1": {summary:"CD4 ve FOXP3 eğitim görüntülerinde iki ayrı işaretleyici etiketlendi. Değerler temsili sayımdır.",metrics:[["CD4 işaretli","58"],["FOXP3 işaretli","17"],["Görüntü","Eğitim lamı"]],bars:[100,29,60]},
  "B-206-2": {summary:"PD-L1 eğitim görüntüsünde işaretli alan oranı hesaplandı. Klinik skor veya tedavi yönlendirmesi değildir.",metrics:[["Model pozitif alan","12%"],["İşaretli bölgeler","3"],["Görüntü","Eğitim lamı"]],bars:[12,60,68]}
 };
+
+function getB201Control(device,key,fallback){
+ const c=(device.userData.controls||[]).find(v=>v.key===key);return c?controlDisplay(c):fallback;
+}
+function numberFromControl(device,key,fallback){
+ const raw=getB201Control(device,key,String(fallback)),n=Number(String(raw).replace(/[^0-9.]/g,""));return Number.isFinite(n)?n:fallback;
+}
+function captureB201Equipment(){
+ return b201InstrumentRegistry.map(device=>({
+  name:device.userData.deviceName||"Cihaz",
+  state:device.userData.deviceOn?"Açık":"Hazır / beklemede",
+  controls:(device.userData.controls||[]).map(c=>c.label+": "+controlDisplay(c))
+ }));
+}
+function calculateB201Output(key,device){
+ const threshold=numberFromControl(device,"threshold",50),focus=numberFromControl(device,"focus",3);
+ let output,rows=[],analysis="";
+ if(key==="B-201-0"){
+  const wavelength=numberFromControl(device,"wavelength",570),gain=numberFromControl(device,"gain",3);
+  const source=[["Kontrol",[0.94,0.97,0.96]],["Model A",[0.70,0.74,0.72]],["Model B",[0.58,0.61,0.59]]];
+  const factor=({450:.83,490:.90,520:.96,570:1,600:.92,620:.84})[wavelength]||.9,gainFactor=.8+gain*.1;
+  const means=source.map(v=>v[1].reduce((a,b)=>a+b,0)/v[1].length*factor*gainFactor),control=means[0];
+  rows=source.map((v,i)=>({sample:v[0],replicates:v[1].map(n=>(n*factor*gainFactor).toFixed(3)).join(" · "),mean:means[i].toFixed(3),relative:(means[i]/control*100).toFixed(1)+"%"}));
+  output={summary:"Sentetik eğitim veri kümesindeki üç karşılaştırma grubunun optik sinyali, seçilen okuma dalga boyu ve kazanç ayarıyla yeniden hesaplandı.",metrics:[["Okuma dalga boyu",wavelength+" nm"],["Sinyal kazancı",String(gain)],["Kontrol ortalaması",control.toFixed(3)],["Model A göreceli sinyal",(means[1]/control*100).toFixed(1)+"%"],["Model B göreceli sinyal",(means[2]/control*100).toFixed(1)+"%"]],bars:[100,means[1]/control*100,means[2]/control*100]};
+  analysis="Kontrol grubuna normalize edilmiş optik sinyal Model A ve Model B gruplarında farklıdır. Bu, yalnızca sentetik veri kümesindeki metabolik aktiviteyle ilişkili sinyal değişimini gösterir; tek başına doğrudan canlı hücre sayısı veya hücre ölümü kanıtı değildir.";
+ }else if(key==="B-201-1"){
+  const base=[38,42,46],focusFactor=1-Math.abs(focus-3)*.025,thresholdFactor=1+(50-threshold)*.003;
+  const counts=base.map(v=>Math.max(0,Math.round(v*focusFactor*thresholdFactor))),total=counts.reduce((a,b)=>a+b,0);
+  rows=counts.map((v,i)=>({sample:"Görüntü alanı "+(i+1),replicates:"—",mean:String(v),relative:(v/total*100).toFixed(1)+"%"}));
+  output={summary:"Üç sentetik görüntü alanındaki model hücre nesneleri, seçilen sayım eşiği ve görüntü netliği ayarına göre yeniden sınıflandırıldı.",metrics:[["Toplam işaretli hücre",String(total)],["Alan başına ortalama",(total/3).toFixed(1)],["Sayım eşiği",threshold+"%"],["Görüntü netliği",String(focus)+"/5"]],bars:counts.map(v=>v/Math.max(...counts)*100)};
+  analysis="Üç görüntü alanında sayım farklılıkları vardır. Eşik ve odak ayarları otomatik sınıflandırmayı etkileyebilir; kümelenmiş hücreler, odak dışı nesneler ve örnek alanının temsil gücü nedeniyle otomatik sayım kesin hücre sayısı olarak değerlendirilmemelidir.";
+ }else{
+  const colonyThreshold=numberFromControl(device,"colonyThreshold",50),minimumArea=numberFromControl(device,"minimumArea",3);
+  const base=[["Kontrol",42],["Model A",27],["Model B",19]],factor=1+(50-colonyThreshold)*.004,areaFactor=1+(3-minimumArea)*.035;
+  const values=base.map(v=>Math.max(0,Math.round(v[1]*factor*areaFactor)));
+  rows=base.map((v,i)=>({sample:v[0],replicates:"—",mean:String(values[i]),relative:(values[i]/values[0]*100).toFixed(1)+"%"}));
+  output={summary:"Sentetik koloni görüntüsündeki nesneler, seçilen görüntü eşiği ve minimum alan ayarlarına göre yeniden sayıldı.",metrics:[["Kontrol kolonisi",String(values[0])],["Model A kolonisi",String(values[1])],["Model B kolonisi",String(values[2])],["Koloni eşiği",colonyThreshold+"%"],["Minimum alan",String(minimumArea)]],bars:values.map(v=>v/Math.max(...values)*100)};
+  analysis="Kontrol ve model gruplarındaki koloni sayıları farklıdır. Eşik ve minimum alan ayarları küçük veya düşük kontrastlı nesnelerin dahil edilmesini etkiler. Koloni sayısı uzun dönem koloni oluşturma kapasitesine ilişkin bir göstergedir; kısa süreli metabolik canlılık ölçümüyle aynı biyolojik çıktıyı ölçmez.";
+ }
+ return {output:output,rows:rows,analysis:analysis,research:researchGuides[key],equipment:captureB201Equipment()};
+}
+function openB201Report(title,experiment,device,report){
+ const research=report.research||{},metrics=report.output.metrics||[];
+ reportTitle.textContent=title+" · Araştırma raporu";
+ reportSubtitle.textContent=experiment.name+" | B-201 eğitim simülasyonu | Ayarlara göre hesaplanmış sentetik veri";
+ const metricRows=metrics.map(m=>"<tr><td>"+htmlSafe(m[0])+"</td><td><b>"+htmlSafe(m[1])+"</b></td></tr>").join("");
+ const dataRows=report.rows.map(r=>"<tr><td>"+htmlSafe(r.sample)+"</td><td>"+htmlSafe(r.replicates)+"</td><td><b>"+htmlSafe(r.mean)+"</b></td><td>"+htmlSafe(r.relative)+"</td></tr>").join("");
+ const bars=metrics.map((m,i)=>{const v=report.output.bars[i]||0;return "<div class=\"report-bar-row\"><span>"+htmlSafe(m[0])+"</span><div class=\"report-bar-track\"><div class=\"report-bar-fill\" style=\"width:"+Math.max(2,Math.min(100,v))+"%\"></div></div><strong>"+htmlSafe(m[1])+"</strong></div>";}).join("");
+ const equipment=report.equipment.map(e=>"<div class=\"report-device\"><strong>"+htmlSafe(e.name)+"</strong><span>"+htmlSafe(e.state)+"</span><span>"+htmlSafe(e.controls.length?e.controls.join(" · "):"Kullanıcı ayarı yok")+"</span></div>").join("");
+ const sources=(research.sources||[]).map(v=>"<a href=\""+htmlSafe(v.url)+"\" target=\"_blank\" rel=\"noopener noreferrer\">"+htmlSafe(v.label)+"</a>").join("");
+ reportBody.innerHTML=
+  "<div class=\"report-warning\"><b>Veri kaynağı:</b> Bu oturumda kullanılan sayılar sentetik eğitim verisidir. Gerçek MCF-7 kültürü, insan örneği veya klinik ölçüm değildir. Cihaz ayarları yalnızca eğitim simülasyonunda etkilidir.</div>"+
+  "<div class=\"report-grid\"><div>"+
+   "<section class=\"report-section\"><h3>Araştırma amacı ve sorusu</h3><p>"+htmlSafe(research.aim||"")+"<br><br><b>"+htmlSafe(research.question||"")+"</b></p></section>"+
+   "<section class=\"report-section\"><h3>Örnek ve veri kökeni</h3><p>Örnek kimliği: B201-SIM-"+(device.userData.experimentIndex+1)+" · Veri türü: sentetik eğitim veri kümesi · Örnek kaynağı: özgün simülasyon verisi; gerçek biyolojik materyal kullanılmadı.</p></section>"+
+   "<section class=\"report-section\"><h3>Ham veri ve hesaplanan sonuçlar</h3><table class=\"report-table\"><thead><tr><th>Örnek / alan</th><th>Tekrar / alan bilgisi</th><th>Hesaplanan değer</th><th>Göreceli dağılım</th></tr></thead><tbody>"+dataRows+"</tbody></table><div class=\"report-bars\">"+bars+"</div></section>"+
+   "<section class=\"report-section\"><h3>Ölçüm özeti</h3><table class=\"report-table\"><tbody>"+metricRows+"</tbody></table></section>"+
+  "</div><div>"+
+   "<section class=\"report-section\"><h3>Kullanılan cihazlar ve kullanıcı ayarları</h3><div class=\"report-device-list\">"+equipment+"</div></section>"+
+   "<section class=\"report-section\"><h3>Kontroller ve kalite güvencesi</h3><p>"+htmlSafe(research.controls||"")+"<br><br>Kontrol grupları ve tekrar yapısı eğitim veri kümesinde tanımlanmıştır; gerçek deney kalite kontrolünün yerine geçmez.</p></section>"+
+   "<section class=\"report-section\"><h3>Bilimsel yorum</h3><p>"+htmlSafe(report.analysis)+"<br><br>"+htmlSafe(research.interpretation||"")+"</p></section>"+
+   "<section class=\"report-section\"><h3>Sınırlılıklar ve belirsizlik</h3><p>"+htmlSafe(research.limitation||"")+"<br><br>Simülasyon modelindeki eşik, odak ve cihaz ayarları sonuçları etkileyebilir. Gerçek örneklere genellenemez.</p></section>"+
+   "<section class=\"report-section\"><h3>Bilimsel kaynaklar</h3><div class=\"report-sources\">"+sources+"</div></section>"+
+  "</div></div>";
+ researchReport.classList.add("open");resultToast.style.display="none";
+ if(document.pointerLockElement===canvas&&document.exitPointerLock)document.exitPointerLock();
+}
 function updateDeviceScreen(device,state,output){
  const ctx=device.userData.screenContext,texture=device.userData.screenTexture,canvas=device.userData.screenCanvas;
  if(!ctx||!texture||!canvas)return;
@@ -503,6 +612,22 @@ function updateDeviceScreen(device,state,output){
   ctx.fillStyle="#f5f6ef";ctx.font="bold 27px Arial";ctx.fillText("CİHAZ HAZIR",20,112);
   ctx.font="20px Arial";ctx.fillStyle="#bbd0c8";ctx.fillText("ÖRNEĞİ YUVAYA YERLEŞTİR",20,160);
   ctx.fillStyle="#49676a";ctx.fillRect(20,188,450,10);
+
+ }
+ if(state==="active"){
+  ctx.fillStyle="#d9eee2";ctx.font="bold 25px Arial";ctx.fillText("CİHAZ ETKİN",20,82);
+ }
+ if(device.userData.utilityKind==="microscope"&&state!=="done"){
+  const controls=device.userData.controls||[],byKey=k=>controls.find(c=>c.key===k);
+  const magnification=byKey("magnification")?controlDisplay(byKey("magnification")):"10×";
+  const focus=byKey("focus")?byKey("focus").index:2,light=byKey("illumination")?byKey("illumination").index:2;
+  ctx.fillStyle="#172f35";ctx.fillRect(16,58,480,176);ctx.fillStyle="rgba(120,170,145,"+(.18+light*.14)+")";ctx.fillRect(16,58,480,176);
+  ctx.save();ctx.beginPath();ctx.rect(16,58,480,176);ctx.clip();ctx.filter="blur("+Math.abs(2-focus)*1.25+"px)";
+  const scale=.65+(byKey("magnification")?byKey("magnification").index:1)*.34;
+  for(let i=0;i<23;i++){const xx=42+(i*83)%430,yy=77+(i*47)%135,rr=(7+(i%4)*3)*scale;ctx.beginPath();ctx.fillStyle=i%3===0?"rgba(194,219,199,.76)":"rgba(126,176,151,.58)";ctx.arc(xx,yy,rr,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.fillStyle="rgba(42,76,73,.8)";ctx.arc(xx+rr*.12,yy-rr*.1,Math.max(2,rr*.35),0,Math.PI*2);ctx.fill();}
+  ctx.restore();ctx.filter="none";ctx.fillStyle="#eef4ef";ctx.font="bold 16px Arial";ctx.fillText("EĞİTİM GÖRÜNTÜSÜ · "+magnification,24,82);ctx.fillStyle="#c2d5cc";ctx.font="13px Arial";ctx.fillText("Odak "+(focus+1)+"/5 · Işık "+(light+1)+"/5",24,222);
+ }else if(device.userData.controls&&device.userData.controls.length&&state!=="done"){
+  ctx.fillStyle="#c3d4cc";ctx.font="15px Arial";device.userData.controls.slice(0,3).forEach((c,i)=>ctx.fillText(c.label+": "+controlDisplay(c),20,210+i*18));
  }
  texture.needsUpdate=true;
 }
@@ -526,7 +651,38 @@ function addInvisibleTarget(parent,w,h,d,x,y,z,data){
  const invisible=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
  invisible.position.set(x,y,z);invisible.userData=data;parent.add(invisible);interactables.push(invisible);return invisible;
 }
+
 const interactables=[];
+const b201InstrumentRegistry=[];
+function controlDisplay(control){return String(control.options[control.index]);}
+function addDeviceControl(device,key,label,options,initialIndex,x,y){
+ const control={device:device,key:key,label:label,options:options,index:initialIndex,knob:null,marker:null};
+ device.userData.controls=device.userData.controls||[];device.userData.controls.push(control);
+ const z=-.685;
+ const knob=cylinder(device,.095,.095,.075,M.metal,x,y,z,24);knob.rotation.x=Math.PI/2;
+ const cap=cylinder(device,.064,.064,.045,mat(0x5b8790,.28,.22),x,y,z-.045,20);cap.rotation.x=Math.PI/2;
+ const marker=box(device,.018,.075,.018,M.white,x,y+.065,z-.075,false);
+ control.knob=cap;control.marker=marker;
+ const target=addInvisibleTarget(device,.42,.42,.34,x,y,z-.035,{action:"deviceControl",label:label});
+ target.userData.controlRef=control;
+ textPlane(device,label,.56,.14,x,y+.25,z-.02,0,"#e8eeeb","#42585d",12);
+ return control;
+}
+function registerB201Instrument(device,name,kind){
+ device.userData.labId="B-201";device.userData.deviceName=name;device.userData.utilityKind=kind||"measurement";
+ b201InstrumentRegistry.push(device);
+}
+function adjustDeviceControl(target,deltaY){
+ const control=target&&target.userData.controlRef;if(!control)return;
+ if(currentLab!=="B-201"){say("Bu kontrol yalnızca B-201 laboratuvarında kullanılabilir.");return;}
+ if(!(worn.coat&&worn.gloves&&worn.glasses)){say("Cihaz ayarlarından önce koruyucu ekipmanlarını tamamla.");return;}
+ const direction=deltaY<0?1:-1;
+ control.index=clamp(control.index+direction,0,control.options.length-1);
+ if(control.knob)control.knob.rotation.z=control.index*.55;
+ if(control.marker)control.marker.rotation.z=control.index*.55;
+ updateDeviceScreen(control.device,control.device.ready?"loaded":"idle");
+ say(control.label+" · "+controlDisplay(control));
+}
 const experimentProgress={};
 const completed=new Set();
 let currentFloor=1,currentLab=null,currentOffice=null,locked=false,yaw=0,pitch=0,heldObject=null,currentTarget=null;
@@ -567,7 +723,7 @@ function hideScienceGuide(){scienceGuide.style.display="none";}
 
 function updatePanel(){
  if(currentLab){
-  const lab=labData.find(v=>v.id===currentLab);panelEyebrow.textContent="BİRİNCİ KAT · "+lab.id;panelTitle.textContent=lab.name;panelDesc.textContent="Hazırlık masasından önlük, eldiven ve koruyucu gözlüğünü giy. Ardından üç ayrı fiziksel deney istasyonuna geç.";
+  const lab=labData.find(v=>v.id===currentLab);panelEyebrow.textContent="BİRİNCİ KAT · "+lab.id;panelTitle.textContent=lab.name;panelDesc.textContent="Önce koruyucu ekipmanını tamamla. Cihaz ayarlarını ilgili düğmeye bakıp fare tekerleğini çevirerek yap. Deney sonuçları büyük araştırma raporunda açılır.";
   panelMetricLabs.textContent="1 aktif oda";panelMetricExperiments.textContent="3 deney";
   const ul=document.getElementById("panelExperiments");ul.innerHTML="";
   lab.experiments.forEach((e,i)=>{
@@ -720,7 +876,28 @@ function makeWorkstation(lab,experiment,index){
  box(g,3.0,.72,2.0,M.cabinet,0,.47,0);for(let s of [-1,1]){box(g,.035,.52,.04,M.metal,s*1.0,.47,-.88);box(g,.035,.52,.04,M.metal,s*1.0,.47,.88);}
  const machine=makeMachine(g,.18,0,-.12,index===0?0x5b8792:index===1?0x71936f:0x987b59,1.0);
  machine.rotation.y=side*Math.PI/2;
+
  machine.userData.action="device";machine.userData.labId=lab.id;machine.userData.experimentIndex=index;machine.userData.experiment=experiment;machine.userData.slot=machine.userData.slot;
+ if(lab.id==="B-201"){
+  const names=["Mikroplaka okuyucu","Otomatik hücre sayacı","Koloni görüntüleme ve analiz ünitesi"];
+  machine.userData.deviceName=names[index];
+  if(index===0){
+   box(machine,.92,.055,.72,M.white,0,1.46,.08);box(machine,.84,.028,.64,M.glass,0,1.50,.08,false);
+   addDeviceControl(machine,"wavelength","Okuma dalga boyu",["450 nm","490 nm","520 nm","570 nm","600 nm","620 nm"],3,.57,.77);
+   addDeviceControl(machine,"gain","Sinyal kazancı",["1","2","3","4","5"],2,-.57,.77);
+  }else if(index===1){
+   box(machine,.64,.10,.68,M.white,0,1.46,.08);box(machine,.52,.025,.55,M.glass,0,1.52,.08,false);
+   cylinder(machine,.13,.13,.08,M.metal,0,1.59,.08,20);
+   addDeviceControl(machine,"threshold","Sayım eşiği",["25%","30%","35%","40%","45%","50%","55%","60%","65%","70%","75%"],5,.57,.77);
+   addDeviceControl(machine,"focus","Görüntü netliği",["1","2","3","4","5"],2,-.57,.77);
+  }else{
+   box(machine,.98,.055,.78,M.glass,0,1.47,.08,false);box(machine,.82,.045,.62,M.white,0,1.51,.08);
+   addDeviceControl(machine,"colonyThreshold","Koloni eşik değeri",["20%","25%","30%","35%","40%","45%","50%","55%","60%","65%","70%","75%","80%"],6,.57,.77);
+   addDeviceControl(machine,"minimumArea","En küçük alan",["1","2","3","4","5"],2,-.57,.77);
+  }
+  registerB201Instrument(machine,names[index],"measurement");
+  updateDeviceScreen(machine,"idle");
+ }
  interactables.push(machine);
  const sample=makeSample(g,-side*1.1,1.2,.62,index+lab.id.charCodeAt(4));
  sample.userData.labId=lab.id;sample.userData.experimentIndex=index;sample.position.set(-side*1.1,1.2,.62);
@@ -731,15 +908,109 @@ function makeWorkstation(lab,experiment,index){
  box(print,.68,.035,.9,M.white,0,0,0,false);
  machine.userData.stationRoot=g;machine.userData.sample=sample;machine.userData.localLab=lab.id;
  // Microscope-like details where they fit the experiment.
- if(lab.id==="B-201"||lab.id==="B-204"||lab.id==="B-205"||lab.id==="B-206")makeMicroscope(g,.93,0,.18,.58);
+ if(lab.id==="B-204"||lab.id==="B-205"||lab.id==="B-206")makeMicroscope(g,.93,0,.18,.58);
  // Visible control button at the front of the device, target resolves to machine group.
  const button=machine.userData.button;button.userData.parentDevice=machine;
  return {group:g,machine,sample};
 }
+
+
 labData.forEach(lab=>{
  makePreparationTable(lab);
  lab.stations=lab.experiments.map((experiment,index)=>makeWorkstation(lab,experiment,index));
 });
+function makeB201UtilityDevice(name,x,y,z,scale,kind,accent,detail){
+ const device=makeMachine(scene,x,y,z,accent,scale);device.rotation.y=-Math.PI/2;
+ device.userData.action="utilityDevice";device.userData.deviceOn=false;device.userData.utilityKind=kind;device.userData.deviceName=name;
+ if(detail==="biosafety"){
+  box(device,1.18,.50,.045,M.glass,0,1.52,-.67,false);box(device,1.28,.08,.12,M.metal,0,1.20,-.69);box(device,1.34,.09,.10,M.white,0,.18,.40);
+ }else if(detail==="incubator"){
+  box(device,1.02,.62,.045,M.glass,0,1.48,-.67,false);box(device,.07,.54,.08,M.metal,.48,1.48,-.72);box(device,1.1,.06,.06,M.metal,0,1.10,-.70);
+ }else if(detail==="centrifuge"){
+  cylinder(device,.36,.38,.10,M.dark,0,1.43,.08,32);cylinder(device,.28,.28,.06,M.glass,0,1.51,.08,32);
+  for(let k=0;k<8;k++){const a=k*Math.PI/4;cylinder(device,.035,.04,.22,M.white,Math.cos(a)*.19,1.62,.08+Math.sin(a)*.19,10);}
+ }
+ if(kind==="microscope"){
+  addDeviceControl(device,"magnification","Büyütme",["4×","10×","20×","40×"],1,.56,.77);
+  addDeviceControl(device,"focus","Odak",["1","2","3","4","5"],2,-.56,.77);
+  addDeviceControl(device,"illumination","Işık",["1","2","3","4","5"],2,0,.68);
+ }else if(kind==="biosafety"){
+  addDeviceControl(device,"airflow","Hava akışı",["Bekleme","Düşük","Dengeli","Yüksek"],2,.56,.77);
+  addDeviceControl(device,"sash","Ön cam konumu",["Kapalı","Düşük","Orta","Çalışma"],2,-.56,.77);
+ }else if(kind==="incubator"){
+  addDeviceControl(device,"environment","Sanal ortam",["Düşük","Orta-düşük","Dengeli","Orta-yüksek","Yüksek"],2,.56,.77);
+  addDeviceControl(device,"stability","Kararlılık",["1","2","3","4","5"],2,-.56,.77);
+ }else if(kind==="centrifuge"){
+  addDeviceControl(device,"relativeSpeed","Göreli hız",["1","2","3","4","5"],2,.56,.77);
+  addDeviceControl(device,"duration","Zaman ölçeği",["1","2","3","4","5"],2,-.56,.77);
+ }
+ registerB201Instrument(device,name,kind);interactables.push(device);updateDeviceScreen(device,"idle");return device;
+}
+/* Separate, compact microscope and centrifuge benches; all keep clear access around them. */
+makeDesk(scene,-22.0,floorY,-14.0,3.7,1.65);
+makeMicroscope(scene,-22.8,floorY,-14.0,.82);
+const scopeConsole=makeB201UtilityDevice("Ters mikroskop",-21.0,floorY+1.08,-14.0,.72,"microscope",0x5b8792,"none");
+box(scopeConsole,.86,.08,.64,M.white,0,1.44,.10);
+const bsc=makeB201UtilityDevice("Sınıf II biyogüvenlik kabini",-36.5,floorY,-25.6,1.32,"biosafety",0x6d9588,"biosafety");
+const incubator=makeB201UtilityDevice("CO₂ hücre kültürü inkübatörü",-36.5,floorY,-15.1,1.24,"incubator",0x81979a,"incubator");
+makeDesk(scene,-22.3,floorY,-28.2,3.2,1.55);
+const centrifuge=makeB201UtilityDevice("Masaüstü santrifüj",-22.3,floorY+1.08,-28.2,.82,"centrifuge",0x987f62,"centrifuge");
+textPlane(scene,"MİKROSKOPİ ALANI",3.0,.38,-22.0,floorY+2.55,-12.9,0,"#edf1ed","#52666a",16);
+textPlane(scene,"SANTRİFÜJ ALANI",2.8,.38,-22.3,floorY+2.55,-29.1,0,"#edf1ed","#52666a",16);
+textPlane(scene,"HÜCRE KÜLTÜRÜ",3.0,.38,-36.5,floorY+3.15,-13.0,Math.PI/2,"#edf1ed","#52666a",16);
+textPlane(scene,"ÖRNEK HAZIRLAMA",3.0,.38,-36.5,floorY+3.15,-27.5,Math.PI/2,"#edf1ed","#52666a",16);
+person(-34.0,levels[1],-20.2,M.coat,Math.PI/2);person(-23.8,levels[1],-21.0,mat(0x6e8588,.76),-Math.PI/2);
+
+function makeB201UtilityDevice(name,x,y,z,scale,kind,accent,detail){
+ const device=makeMachine(scene,x,y,z,accent,scale);device.rotation.y=-Math.PI/2;
+ device.userData.action="utilityDevice";device.userData.deviceOn=false;device.userData.utilityKind=kind;device.userData.deviceName=name;
+ if(detail==="biosafety"){
+  box(device,1.18,.50,.045,M.glass,0,1.52,-.67,false);
+  box(device,1.28,.08,.12,M.metal,0,1.20,-.69);
+  box(device,1.34,.09,.10,M.white,0,.18,.40);
+ }else if(detail==="incubator"){
+  box(device,1.02,.62,.045,M.glass,0,1.48,-.67,false);
+  box(device,.07,.54,.08,M.metal,.48,1.48,-.72);
+  box(device,1.1,.06,.06,M.metal,0,1.10,-.70);
+ }else if(detail==="centrifuge"){
+  cylinder(device,.36,.38,.10,M.dark,0,1.43,.08,32);
+  cylinder(device,.28,.28,.06,M.glass,0,1.51,.08,32);
+  for(let k=0;k<8;k++){const a=k*Math.PI/4;cylinder(device,.035,.04,.22,M.white,Math.cos(a)*.19,1.62,.08+Math.sin(a)*.19,10);}
+ }
+ if(kind==="microscope"){
+  addDeviceControl(device,"magnification","Büyütme",["4×","10×","20×","40×"],1,.56,.77);
+  addDeviceControl(device,"focus","Odak",["1","2","3","4","5"],2,-.56,.77);
+  addDeviceControl(device,"illumination","Işık",["1","2","3","4","5"],2,0,.68);
+ }else if(kind==="biosafety"){
+  addDeviceControl(device,"airflow","Hava akışı",["Bekleme","Düşük","Dengeli","Yüksek"],2,.56,.77);
+  addDeviceControl(device,"sash","Ön cam konumu",["Kapalı","Düşük","Orta","Çalışma"],2,-.56,.77);
+ }else if(kind==="incubator"){
+  addDeviceControl(device,"environment","Sanal ortam",["Düşük","Orta-düşük","Dengeli","Orta-yüksek","Yüksek"],2,.56,.77);
+  addDeviceControl(device,"stability","Kararlılık",["1","2","3","4","5"],2,-.56,.77);
+ }else if(kind==="centrifuge"){
+  addDeviceControl(device,"relativeSpeed","Göreli hız",["1","2","3","4","5"],2,.56,.77);
+  addDeviceControl(device,"duration","Zaman ölçeği",["1","2","3","4","5"],2,-.56,.77);
+ }
+ registerB201Instrument(device,name,kind);interactables.push(device);updateDeviceScreen(device,"idle");
+ return device;
+}
+/* A dedicated optical microscope and control console share one uncluttered bench. */
+makeDesk(scene,-22.0,floorY,-14.0,3.7,1.65);
+makeMicroscope(scene,-22.8,floorY,-14.0,.82);
+const scopeConsole=makeB201UtilityDevice("Ters mikroskop",-21.0,floorY+1.08,-14.0,.72,"microscope",0x5b8792,"none");
+box(scopeConsole,.86,.08,.64,M.white,0,1.44,.10);
+/* Supporting equipment sits around the room perimeter, keeping the central aisle open. */
+const bsc=makeB201UtilityDevice("Sınıf II biyogüvenlik kabini",-36.5,floorY,-25.6,1.32,"biosafety",0x6d9588,"biosafety");
+const incubator=makeB201UtilityDevice("CO₂ hücre kültürü inkübatörü",-36.5,floorY,-15.1,1.24,"incubator",0x81979a,"incubator");
+makeDesk(scene,-22.3,floorY,-28.2,3.2,1.55);
+const centrifuge=makeB201UtilityDevice("Masaüstü santrifüj",-22.3,floorY+1.08,-28.2,.82,"centrifuge",0x987f62,"centrifuge");
+textPlane(scene,"MİKROSKOPİ ALANI",3.0,.38,-22.0,floorY+2.55,-12.9,0,"#edf1ed","#52666a",16);
+textPlane(scene,"SANTRİFÜJ ALANI",2.8,.38,-22.3,floorY+2.55,-29.1,0,"#edf1ed","#52666a",16);
+textPlane(scene,"HÜCRE KÜLTÜRÜ",3.0,.38,-36.5,floorY+3.15,-13.0,Math.PI/2,"#edf1ed","#52666a",16);
+textPlane(scene,"ÖRNEK HAZIRLAMA",3.0,.38,-36.5,floorY+3.15,-27.5,Math.PI/2,"#edf1ed","#52666a",16);
+person(-34.0,levels[1],-20.2,M.coat,Math.PI/2);
+person(-23.8,levels[1],-21.0,mat(0x6e8588,.76),-Math.PI/2);
+
 
 // Basic shell and signboard for floors whose experimental details will be designed later.
 function makeFutureLab(floor,index,pair){
@@ -887,6 +1158,11 @@ function handleInteract(target){
   if(completed.has(data.labId+"-"+data.experimentIndex)){say("Bu istasyonun eğitim simülasyonu tamamlandı.");return;}
   const sample=target;attachHeld(sample);say("Örneği eline aldın. Şimdi ilgili cihazın üzerindeki yuvasına yerleştir.");return;
  }
+ if(data.action==="deviceControl"){say("Ayarı fare tekerleğini çevirerek değiştir.");return;}
+ if(data.action==="utilityDevice"){
+  if(!(worn.coat&&worn.gloves&&worn.glasses)){say("Cihazları kullanmadan önce koruyucu ekipmanlarını giy.");return;}
+  data.deviceOn=!data.deviceOn;updateDeviceScreen(target,data.deviceOn?"active":"idle");say(data.deviceName+(data.deviceOn?" etkinleştirildi.":" bekleme durumuna alındı."));return;
+ }
  if(data.action==="device"){
   if(!(worn.coat&&worn.gloves&&worn.glasses)){say("Deney istasyonlarını kullanmadan önce koruyucu ekipmanlarını giy.");return;}
   if(heldObject){placeHeld(target);return;}
@@ -916,6 +1192,8 @@ function targetPrompt(target){
  if(d.action==="labExit")return "E — Laboratuvardan koridora çık";
  if(d.action==="officeExit")return "E — Koridora çık";
  if(d.action==="gear")return "E — "+d.label+" al ve giy";
+ if(d.action==="deviceControl"){const c=d.controlRef;return c?"Fare tekerleği — "+c.label+": "+controlDisplay(c):"Fare tekerleği ile ayarla";}
+ if(d.action==="utilityDevice")return "E / Sol tık — "+d.deviceName+" aç / kapat";
  if(d.action==="sample")return heldObject?"Önce elindeki örneği yerleştir":"E — "+target.userData.labId+" örneğini eline al";
  if(d.action==="device"){
   if(heldObject)return "E — Örneği cihazın yuvasına yerleştir";
@@ -932,6 +1210,7 @@ document.getElementById("recordOpen").addEventListener("click",()=>{records.clas
 document.getElementById("recordClose").addEventListener("click",()=>records.classList.remove("open"));
 document.getElementById("resultClose").addEventListener("click",()=>resultToast.style.display="none");
 document.getElementById("guideClose").addEventListener("click",hideScienceGuide);
+document.getElementById("reportClose").addEventListener("click",()=>researchReport.classList.remove("open"));
 const pointerToggle=document.getElementById("pointerToggle");
 function syncPointerState(){
  locked=document.pointerLockElement===canvas;
@@ -943,6 +1222,7 @@ document.addEventListener("pointerlockchange",syncPointerState);
 document.addEventListener("pointerlockerror",()=>{statusText.textContent="Fare kilidi kullanılamadı";pointerToggle.style.display="inline-flex";});
 pointerToggle.addEventListener("click",()=>{if(document.pointerLockElement===canvas){document.exitPointerLock();}else{setPointer();}});
 document.addEventListener("mousemove",e=>{if(!locked)return;yaw-=e.movementX*.00215;pitch=clamp(pitch-e.movementY*.00175,-1.12,1.12);camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;});
+document.addEventListener("wheel",e=>{if(!locked||currentLab!=="B-201")return;const target=findTarget();if(target&&target.userData.action==="deviceControl"){e.preventDefault();adjustDeviceControl(target,e.deltaY);}},{passive:false});
 // Pointer lock is re-entered only with the explicit on-screen control; this prevents an unlock click from immediately relocking.
 canvas.addEventListener("mousedown",e=>{if(e.button===0&&locked){currentTarget=findTarget();if(currentTarget){handReach=1;handleInteract(currentTarget);setTimeout(()=>handReach=0,320);}}});
 document.addEventListener("keydown",e=>{
