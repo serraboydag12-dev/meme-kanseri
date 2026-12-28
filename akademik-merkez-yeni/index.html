@@ -934,6 +934,14 @@ document.addEventListener("mousemove",e=>{if(!locked)return;yaw-=e.movementX*.00
 canvas.addEventListener("click",()=>{if(!locked&&start.style.display==="none"&&!records.classList.contains("open"))setPointer();});
 canvas.addEventListener("mousedown",e=>{if(e.button===0&&locked){currentTarget=findTarget();if(currentTarget){handReach=1;handleInteract(currentTarget);setTimeout(()=>handReach=0,320);}}});
 document.addEventListener("keydown",e=>{
+ if(e.code==="Escape"||e.key==="Escape"){
+  // Explicitly release pointer lock; do not immediately request it again.
+  if(document.pointerLockElement&&document.exitPointerLock)document.exitPointerLock();
+  locked=false;
+  Object.keys(keys).forEach(k=>{keys[k]=false;});
+  statusText.textContent="İmleç serbest";
+  return;
+ }
  if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();
  if(e.code==="KeyE"&&!e.repeat&&locked){handleInteract(currentTarget||findTarget());}
  if(e.code==="Digit1")setFloor(0);if(e.code==="Digit2")setFloor(1);if(e.code==="Digit3")setFloor(2);if(e.code==="Digit4")setFloor(3);
