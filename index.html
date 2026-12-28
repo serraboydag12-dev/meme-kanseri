@@ -1,370 +1,1304 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Meme kanseri hakkında güvenilir bilgi, bilimsel araştırma özetleri ve eğitsel hücre göçü simülasyonları.">
-  <meta name="theme-color" content="#fbf5f4">
-  <title>Meme Kanseri | Bilimsel Bilgi ve Araştırma</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9edf0">
+<title>Meme Kanseri Araştırma Enstitüsü | 3B Araştırma Merkezi</title>
+<style>
+:root{--ink:#1b2c34;--muted:#657780;--line:rgba(30,48,59,.14);--glass:rgba(249,251,250,.91);--accent:#9a7957;--deep:#263b43}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+#scene{position:fixed;inset:0;display:block;width:100%;height:100%;outline:none}
+#fallback{position:fixed;inset:0;display:none;overflow:auto;background:linear-gradient(135deg,#e9eeef,#d8e1e2);padding:28px}
+.fallback-wrap{max-width:1100px;margin:20px auto;background:#fbfcfa;border:1px solid white;border-radius:24px;padding:28px;box-shadow:0 20px 70px #21374020}
+.fallback-atrium{height:260px;margin:22px 0;border:10px solid #83999a;background:linear-gradient(90deg,#dbe9e2,#f4f7f1,#cbded5);display:grid;place-items:center;color:#3d6253;font-weight:800;letter-spacing:.14em;text-align:center}
+.fallback-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.fallback-lab{border:1px solid #dbe3e2;border-radius:14px;padding:14px;background:white}
+.fallback-lab b{display:block;margin-bottom:6px}.fallback-lab small{color:#63757b;line-height:1.6}
+.topbar{position:fixed;z-index:8;left:20px;right:20px;top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+.brand,.status,.panel,.floor-nav,.hint,.progress,.record-button{pointer-events:auto;background:var(--glass);border:1px solid rgba(255,255,255,.83);box-shadow:0 12px 36px rgba(24,40,50,.11);backdrop-filter:blur(17px)}
+.brand{display:flex;align-items:center;gap:12px;padding:10px 15px;border-radius:15px}
+.mark{width:35px;height:35px;border:1px solid rgba(154,121,87,.48);border-radius:10px;display:grid;place-items:center;color:var(--accent);font-weight:850;font-size:13px}
+.brand strong{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.brand small{display:block;color:var(--muted);font-size:9px;margin-top:3px;letter-spacing:.075em}
+.status{padding:10px 13px;border-radius:999px;font-size:10px;color:#53656d;display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:#5c9b80;box-shadow:0 0 0 4px rgba(92,155,128,.12)}
+.panel{position:fixed;z-index:6;left:20px;top:50%;transform:translateY(-42%);width:254px;padding:17px;border-radius:18px}
+.eyebrow{font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.panel h1{font-size:20px;line-height:1.17;letter-spacing:-.04em;margin:8px 0;font-weight:700}
+.panel p{font-size:10px;line-height:1.65;color:var(--muted);margin:0}
+.panel .rule{height:1px;background:var(--line);margin:12px 0}
+.panel .metric{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:9px;color:var(--muted)}
+.panel .metric b{font-size:10px;color:var(--ink);font-weight:700;text-align:right}
+.panel .experiment-list{margin:9px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.panel .experiment-list li{font-size:9px;line-height:1.4;color:#455a61;padding-left:17px;position:relative}
+.panel .experiment-list li:before{content:"";position:absolute;left:1px;top:4px;width:7px;height:7px;border:1px solid #9a7957;border-radius:50%}
+.floor-nav{position:fixed;z-index:8;right:20px;top:50%;transform:translateY(-50%);padding:8px;border-radius:16px;display:flex;flex-direction:column;gap:4px}
+.floor-nav button{width:44px;height:42px;border:0;border-radius:10px;background:transparent;color:#5d6b72;font:700 10px system-ui;cursor:pointer;transition:.18s}
+.floor-nav button:hover,.floor-nav button.active{background:#263b43;color:white}
+.floor-nav button span{display:block;font-size:8px;opacity:.72;margin-top:2px}
+.hint{position:fixed;z-index:7;left:50%;bottom:16px;transform:translateX(-50%);padding:9px 14px;border-radius:999px;color:#52616b;font-size:9px;white-space:nowrap}
+.hint b{color:#263b43}
+.crosshair{position:fixed;z-index:4;left:50%;top:50%;width:7px;height:7px;border-radius:50%;border:1px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px #31434a66;pointer-events:none;opacity:.9}
+#prompt{position:fixed;z-index:9;left:50%;bottom:62px;transform:translateX(-50%);padding:11px 17px;border-radius:999px;background:rgba(34,55,65,.92);color:white;font-size:11px;font-weight:750;box-shadow:0 8px 25px #0003;display:none;white-space:nowrap;pointer-events:none}
+#notice{position:fixed;z-index:12;left:50%;top:75px;transform:translateX(-50%);max-width:min(560px,calc(100vw - 28px));background:rgba(31,48,58,.92);color:white;padding:10px 15px;border-radius:11px;font-size:10px;line-height:1.5;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}
+.progress{position:fixed;z-index:7;right:20px;bottom:18px;padding:9px 12px;border-radius:12px;font-size:9px;color:#52636b}
+.progress b{color:#263b43}
+.record-button{position:fixed;z-index:8;right:20px;top:78px;border:1px solid white;border-radius:12px;padding:9px 12px;color:#40555f;font-size:9px;font-weight:800;cursor:pointer}
+.pointer-toggle{position:fixed;z-index:20;left:20px;top:78px;border:1px solid white;border-radius:12px;padding:10px 13px;background:rgba(249,251,250,.96);box-shadow:0 12px 36px rgba(24,40,50,.14);backdrop-filter:blur(17px);color:#28454c;font-size:10px;font-weight:800;cursor:pointer}
+#records{position:fixed;z-index:20;inset:0;background:rgba(15,32,40,.57);backdrop-filter:blur(8px);display:none;place-items:center;padding:18px}
+#records.open{display:grid}
+.records-card{width:min(640px,100%);max-height:84vh;overflow:auto;background:#f8faf8;border:1px solid white;border-radius:20px;padding:22px;box-shadow:0 28px 90px #0005}
+.records-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.records-head h2{font-size:21px;margin:4px 0 12px}
+.records-head button{border:0;background:#293f48;color:white;border-radius:20px;padding:9px 13px;font-weight:750;cursor:pointer}
+.records-list{display:grid;gap:10px;margin-top:12px}
+.records-lab{border:1px solid #d9e1df;border-radius:12px;background:#fff;padding:11px 13px}
+.records-lab strong{font-size:11px}.records-lab p{font-size:10px;line-height:1.6;color:#63747a;margin:5px 0 0}
+#start{position:fixed;z-index:30;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,rgba(231,237,240,.81),rgba(213,224,226,.77));backdrop-filter:blur(9px)}
+.start-card{width:min(510px,calc(100vw - 34px));padding:32px;border-radius:23px;background:rgba(250,252,251,.96);border:1px solid white;box-shadow:0 28px 90px rgba(27,43,52,.2)}
+.start-card .eyebrow{margin-bottom:11px}.start-card h2{font-size:29px;letter-spacing:-.05em;line-height:1.07;margin:0 0 11px;font-weight:720}
+.start-card p{font-size:12px;color:#65737c;line-height:1.7;margin:0 0 17px}
+.start-facts{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.start-facts span{border:1px solid #dde5e3;border-radius:30px;padding:7px 10px;color:#53666d;font-size:9px}
+.primary{border:0;border-radius:12px;padding:13px 18px;background:#263b43;color:white;font-weight:750;font-size:11px;cursor:pointer}
+.start-foot{font-size:9px;color:#87949a;margin-top:13px;line-height:1.6}
+#resultToast{position:fixed;z-index:18;right:20px;top:122px;width:min(375px,calc(100vw - 40px));max-height:calc(100vh - 165px);overflow:auto;padding:14px 15px;border-radius:15px;background:rgba(249,251,249,.97);border:1px solid white;box-shadow:0 15px 40px #1d30351c;display:none}
+.result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}.result-head strong{font-size:10px;color:#263b43}.result-head button{border:0;border-radius:16px;background:#e8eeeb;color:#40575d;padding:6px 9px;font-size:9px;font-weight:800;cursor:pointer}
+#resultToast p{font-size:9px;line-height:1.55;color:#5e7076;margin:0 0 10px}
+#resultMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.metric-tile{background:#edf2ef;border:1px solid #e0e8e3;border-radius:9px;padding:8px}.metric-tile span{display:block;font-size:8px;color:#64747a}.metric-tile b{display:block;font-size:12px;color:#253d43;margin-top:3px;overflow-wrap:anywhere}
+#resultChart{display:grid;gap:7px;margin-top:10px}.chart-row{display:grid;grid-template-columns:86px 1fr 44px;gap:6px;align-items:center;font-size:8px;color:#596e72}.chart-track{height:7px;border-radius:8px;background:#dce5e1;overflow:hidden}.chart-bar{height:100%;border-radius:8px;background:#739d8b}.chart-row b{font-size:8px;text-align:right;color:#334e55}#resultFoot{display:block;margin-top:10px;color:#79878a;font-size:8px;line-height:1.45}
+
+/* Scientific experiment guide and evidence cards */
+.guide-svg{width:100%;max-height:225px;display:block;border:1px solid #e2e8e4;border-radius:10px;background:#f7faf7}
+#scienceGuide{position:fixed;z-index:22;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,calc(100vw - 34px));max-height:calc(100vh - 92px);overflow:auto;padding:18px 20px;border-radius:18px;background:rgba(250,252,250,.985);border:1px solid #fff;box-shadow:0 22px 70px #182c3440;display:none}
+.guide-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;border-bottom:1px solid #e2e9e4;padding-bottom:12px;margin-bottom:13px}
+.guide-head strong{display:block;font-size:17px;line-height:1.25;color:#243c43;margin-top:5px}
+.guide-head button{border:0;border-radius:18px;padding:7px 10px;background:#e8eeeb;color:#40575d;font-size:10px;font-weight:800;cursor:pointer}
+.guide-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(190px,.82fr);gap:15px;align-items:start}
+.guide-image{width:100%;max-height:225px;object-fit:contain;border:1px solid #e2e8e4;border-radius:10px;background:#edf1ef}
+.guide-caption{font-size:8px;line-height:1.45;color:#718087;margin-top:5px}
+.guide-section{margin:11px 0 0;padding-top:9px;border-top:1px solid #e8ede9}
+.guide-section h3{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#8a6e50;margin:0 0 4px}
+.guide-section p{font-size:10px;line-height:1.6;color:#455b62;margin:0}
+.guide-stages{margin:5px 0 0;padding-left:19px;display:grid;gap:4px}
+.guide-stages li{font-size:9px;line-height:1.5;color:#4f656b}
+.guide-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.guide-links a{font-size:9px;font-weight:700;color:#315e6a;text-decoration:none;border:1px solid #d5e1dc;border-radius:8px;background:#f1f6f2;padding:7px 9px}
+.guide-links a:hover{text-decoration:underline}
+.panel .experiment-list{max-height:38vh;overflow:auto;padding-right:2px}
+.panel .experiment-list li{padding:7px 8px;border:1px solid #e1e8e3;border-radius:9px;background:rgba(250,252,250,.72);display:grid;gap:4px}
+.panel .experiment-list li:before{display:none}
+.experiment-title{font-size:9px;line-height:1.4;color:#314b52;font-weight:800}
+.experiment-question{font-size:8px;line-height:1.45;color:#68797e}
+.experiment-guide-button{justify-self:start;border:0;border-radius:7px;background:#e5ede8;color:#365c60;padding:5px 7px;font-size:8px;font-weight:800;cursor:pointer}
+#resultDetails{border-top:1px solid #e3eae5;margin-top:10px;padding-top:9px}
+#resultDetails h3{font-size:9px;color:#8a6e50;text-transform:uppercase;letter-spacing:.07em;margin:8px 0 4px}
+#resultDetails p{font-size:9px;line-height:1.55;color:#4f6268;margin:0 0 6px}
+#resultDetails a{display:inline-block;font-size:8px;color:#315e6a;margin:3px 8px 2px 0;text-decoration:underline}
+@media(max-width:760px){
+ #scienceGuide{top:50%;width:calc(100vw - 20px);max-height:calc(100vh - 80px);padding:13px}
+ .guide-grid{grid-template-columns:1fr}
+ .guide-image{max-height:170px}
+ .panel .experiment-list{max-height:26vh}
+}
+
+@media(max-width:760px){
+ .topbar{left:10px;right:10px;top:10px}.brand{padding:8px 10px}.brand strong{font-size:9px}.brand small{font-size:7px}.status{font-size:8px;padding:8px 9px}
+ .panel{left:10px;top:auto;bottom:76px;transform:none;width:min(235px,61vw);padding:12px}.panel h1{font-size:16px}.panel p{font-size:9px}
+ .floor-nav{right:9px;top:48%;padding:6px}.floor-nav button{width:38px;height:38px}
+ .hint{bottom:10px;font-size:8px;max-width:calc(100vw - 20px);white-space:normal;text-align:center}
+ .progress{right:10px;bottom:53px}.record-button{right:10px;top:62px;padding:8px 9px}
+ .pointer-toggle{left:10px;top:62px;padding:8px 10px;font-size:9px}
+ #prompt{bottom:92px;font-size:9px;max-width:calc(100vw - 24px);white-space:normal;text-align:center}
+ #resultToast{right:10px;top:108px}
+}
+
+#resultMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.metric-tile{background:#edf2ef;border:1px solid #e0e8e3;border-radius:9px;padding:8px}
+.metric-tile span{display:block;font-size:8px;color:#64747a}
+.metric-tile b{display:block;font-size:12px;color:#253d43;margin-top:3px;overflow-wrap:anywhere}
+#resultChart{display:grid;gap:7px;margin-top:10px}
+.chart-row{display:grid;grid-template-columns:86px 1fr 52px;gap:6px;align-items:center;font-size:8px;color:#596e72}
+.chart-track{height:7px;border-radius:8px;background:#dce5e1;overflow:hidden}
+.chart-bar{height:100%;border-radius:8px;background:#739d8b}
+.chart-row b{font-size:8px;text-align:right;color:#334e55}
+#resultFoot{display:block;margin-top:10px;color:#79878a;font-size:8px;line-height:1.45}
+
+
+#researchReport{position:fixed;z-index:26;inset:0;display:none;place-items:center;padding:22px;background:rgba(18,34,41,.72);backdrop-filter:blur(9px)}
+#researchReport.open{display:grid}
+.report-card{width:min(1160px,100%);height:min(900px,calc(100vh - 44px));display:flex;flex-direction:column;background:#f8faf8;border:1px solid #fff;border-radius:22px;box-shadow:0 28px 100px #0005;overflow:hidden}
+.report-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:22px 26px 17px;border-bottom:1px solid #dfe7e2;background:#fbfcfa}
+.report-kicker{font-size:9px;letter-spacing:.16em;font-weight:850;color:#8a765e}
+.report-top h2{font-size:25px;line-height:1.15;letter-spacing:-.035em;color:#243b42;margin:7px 0 5px}
+.report-subtitle{font-size:11px;line-height:1.55;color:#68787d}
+.report-close{flex:0 0 auto;border:0;border-radius:11px;padding:10px 14px;background:#e8eeeb;color:#344d53;font-size:10px;font-weight:850;cursor:pointer}
+.report-content{overflow:auto;padding:20px 26px 26px}
+.report-warning{padding:12px 15px;border:1px solid #e6dfce;border-radius:11px;background:#f5f2e9;color:#6a5b41;font-size:10px;line-height:1.55;margin-bottom:16px}
+.report-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+.report-section{border:1px solid #dfe7e2;border-radius:13px;background:#fff;padding:15px 16px;margin-bottom:13px;min-width:0}
+.report-section h3{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8a765e;margin:0 0 9px}
+.report-section p{font-size:11px;line-height:1.65;color:#4c6066;margin:0}
+.report-table{width:100%;border-collapse:collapse;font-size:10px}
+.report-table th,.report-table td{padding:9px 8px;text-align:left;border-bottom:1px solid #e8ede9;color:#465b61;vertical-align:top}
+.report-table th{font-size:9px;color:#74837f;background:#f5f8f5;font-weight:800}
+.report-table td b{color:#2d464d}
+.report-bars{display:grid;gap:9px;margin-top:12px}
+.report-bar-row{display:grid;grid-template-columns:minmax(80px,1fr) minmax(80px,2fr) 58px;gap:9px;align-items:center;font-size:10px;color:#53676d}
+.report-bar-track{height:9px;background:#e7eeea;border-radius:10px;overflow:hidden}
+.report-bar-fill{height:100%;background:#789b8a;border-radius:10px}
+.report-bar-row strong{text-align:right;color:#334e54;font-size:10px}
+.report-device-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.report-device{padding:10px;border-radius:9px;background:#f5f8f5;border:1px solid #e5ebe6}
+.report-device strong{display:block;font-size:10px;color:#344d53;margin-bottom:5px}
+.report-device span{display:block;font-size:9px;line-height:1.55;color:#66777b}
+.report-sources{display:flex;flex-wrap:wrap;gap:7px}
+.report-sources a{display:inline-block;padding:8px 10px;border:1px solid #d8e3dd;border-radius:8px;background:#f4f8f5;color:#315a61;font-size:9px;font-weight:750;text-decoration:none}
+.report-sources a:hover{text-decoration:underline}
+.report-footer{padding:12px 26px;border-top:1px solid #dfe7e2;background:#fbfcfa;font-size:9px;line-height:1.55;color:#76847f}
+@media(max-width:760px){#researchReport{padding:8px}.report-card{height:calc(100vh - 16px);border-radius:15px}.report-top{padding:15px 15px 12px}.report-top h2{font-size:19px}.report-content{padding:13px}.report-grid{grid-template-columns:1fr}.report-device-list{grid-template-columns:1fr}.report-footer{padding:10px 14px}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#ana-icerik">Ana içeriğe geç</a>
-  <header class="site-header">
-    <a class="brand" href="#anasayfa" aria-label="Ana sayfa"><img class="brand-logo" src="logo.svg" alt=""><span class="brand-copy">Meme Kanseri<span>Bilim • Araştırma • Farkındalık</span></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menü</button>
-    <nav id="mainNav" class="main-nav" aria-label="Ana menü">
-      <a href="#temeller">Temel bilgiler</a>
-      <a href="#belirtiler">Belirtiler</a>
-      <a href="#saglik-rehberi">Ne yapmalıyım?</a>
-      <a href="#tani">Tarama ve tanı</a>
-      <a href="#tedavi">Tedavi</a>
-      <a href="#arastirma">Araştırmalar</a>
-      <a href="laboratuvar.html">Araştırma Merkezi</a>
-      <a href="yeni-arastirma-merkezi-plani.html">Yeni merkez planı</a>
-      <a href="dna-laboratuvari.html">DNA ve Genetik Laboratuvarı</a>
-      <a href="laboratuvar.html">Sanal laboratuvar</a><a href="#deneyler">Eğitim deneyleri</a><a href="#dogal-bilesikler">Doğal bileşik laboratuvarı</a>
-      <a href="#atolye">Öğrenme atölyesi</a>
-      <a href="#kaynaklar">Kaynaklar</a>
-    </nav>
-  </header>
+<canvas id="scene" aria-label="Meme kanseri araştırma merkezinin birinci şahıs üç boyutlu iç mekânı"></canvas>
+<div id="fallback">
+ <div class="fallback-wrap">
+  <div class="eyebrow">Mimari keşif · 01</div>
+  <h1>Meme Kanseri Araştırma Enstitüsü</h1>
+  <p>3B sahne bu tarayıcıda başlatılamadı. Sayfa boş bırakılmadı; birinci kat laboratuvar programı aşağıda görüntüleniyor.</p>
+  <div class="fallback-atrium">DÖRT KAT YÜKSEKLİĞİNDE CAM BOTANİK ATRİYUM</div>
+  <div class="fallback-grid">
+   <div class="fallback-lab"><b>B-201 · Hücre Laboratuvarı</b><small>MCF-7 hücre canlılığı · Hücre sayımı · Koloni oluşumu</small></div>
+   <div class="fallback-lab"><b>B-202 · Moleküler Biyoloji</b><small>DNA kalite kontrolü · RNA kalite kontrolü · RT-qPCR gen ifadesi</small></div>
+   <div class="fallback-lab"><b>B-203 · Genetik</b><small>BRCA1 varyant analizi · BRCA2 varyant analizi · HER2/ERBB2 kopya sayısı</small></div>
+   <div class="fallback-lab"><b>B-204 · Tümör Patolojisi</b><small>H&E · ER/PR immünohistokimya · HER2 immünohistokimya</small></div>
+   <div class="fallback-lab"><b>B-205 · Görüntüleme</b><small>MCF-7 mikroskopisi · Floresan görüntüleme · Dijital tümör görüntüsü analizi</small></div>
+   <div class="fallback-lab"><b>B-206 · İmmünoloji</b><small>CD8 boyama · CD4/FOXP3 boyama · PD-L1 boyama</small></div>
+  </div>
+ </div>
+</div>
+<div class="topbar">
+ <div class="brand"><div class="mark">AM</div><div><strong>Meme Kanseri Araştırma Enstitüsü</strong><small>AKADEMİK ARAŞTIRMA MERKEZİ</small></div></div>
+ <div class="status"><i class="dot"></i><span id="statusText">Birinci kat hazırlanıyor</span></div>
+</div>
+<aside class="panel">
+ <div class="eyebrow" id="panelEyebrow">BİRİNCİ KAT · ARAŞTIRMA ALANI</div>
+ <h1 id="panelTitle">Hücre ve moleküler araştırmalar</h1>
+ <p id="panelDesc">Altı meme kanseri laboratuvarı, üç yönetim alanı ve dört kat boyunca uzanan botanik atriyum.</p>
+ <div class="rule"></div>
+ <div class="metric"><span>Laboratuvar</span><b id="panelMetricLabs">6 aktif oda</b></div>
+ <div class="metric"><span>Deney programı</span><b id="panelMetricExperiments">18 başlık</b></div>
+ <div class="metric"><span>Tamamlanan</span><b id="panelMetricDone">0 / 18</b></div>
+ <ul class="experiment-list" id="panelExperiments"></ul>
+</aside>
+<nav class="floor-nav" aria-label="Kat seçimi">
+ <button data-floor="0">G<span>Zemin</span></button>
+ <button data-floor="1" class="active">01<span>Birinci</span></button>
+ <button data-floor="2">02<span>İkinci</span></button>
+ <button data-floor="3">03<span>Üçüncü</span></button>
+</nav>
+<button class="record-button" id="recordOpen" type="button">Deney kayıtları</button>
+<button class="pointer-toggle" id="pointerToggle" type="button" style="display:none">Fareyi yeniden kilitle</button>
+<div class="crosshair"></div>
+<div id="prompt"></div>
+<div id="notice"></div>
+<div id="resultToast"><div class="result-head"><strong id="resultTitle">Simülasyon sonucu</strong><button type="button" id="resultClose">Kapat ×</button></div><p id="resultText"></p><div id="resultMetrics"></div><div id="resultChart"></div><div id="resultDetails"></div><small id="resultFoot">Temsili eğitim verisi · Gerçek laboratuvar sonucu değildir.</small></div>
 
-  <main id="ana-icerik">
-    <section class="hero" id="anasayfa">
-      <div class="hero-copy">
-        <p class="eyebrow">GÜVENİLİR BİLGİYE, BİLİMSEL MERAKA</p>
-        <h1>Meme kanserini <em>anlamak</em>, araştırmayı keşfetmek.</h1>
-        <p class="hero-lead">Meme dokusunun yapısından erken tanı ve tedavi yaklaşımlarına, hücre göçü araştırmalarından bilimsel yayınlara uzanan kapsamlı bir bilgi alanı.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#temeller">Keşfetmeye başla</a>
-          <a class="button button-secondary" href="#arastirma">Araştırma alanı</a>
-        </div>
-        <p class="notice-inline">Bu platform eğitim ve bilimsel bilgilendirme amacı taşır; tanı veya tedavi önerisi sunmaz.</p>
-      </div>
-      <div class="hero-art floral-hero" aria-hidden="true">
-        <div class="floral-halo"></div>
-        <div class="flower-sprig sprig-left"><i></i><i></i><i></i></div>
-        <div class="flower-sprig sprig-right"><i></i><i></i><i></i></div>
-        <div class="hero-flower lotus-mark">
-          <div class="lotus-bloom" aria-hidden="true">
-            <span class="lotus-petal lp1"></span><span class="lotus-petal lp2"></span>
-            <span class="lotus-petal lp3"></span><span class="lotus-petal lp4"></span>
-            <span class="lotus-petal lp5"></span><span class="lotus-petal lp6"></span>
-            <span class="lotus-petal lp7"></span><span class="lotus-petal lp8"></span>
-            <span class="lotus-petal lp9"></span><span class="lotus-center"></span>
-          </div>
-          <div class="awareness-ribbon" aria-hidden="true"><span></span><i></i></div>
-        </div>
-        <div class="flower-leaf leaf-one"></div><div class="flower-leaf leaf-two"></div>
-        <div class="art-label">BİLGİYLE GÜÇLENEN<br>FARKINDALIK</div>
-      </div>
-    </section>
+<div id="researchReport" role="dialog" aria-modal="true" aria-label="B-201 araştırma raporu">
+ <div class="report-card">
+  <div class="report-top"><div><div class="report-kicker">B-201 · ARAŞTIRMA VE VERİ ANALİZİ</div><h2 id="reportTitle">Araştırma raporu</h2><div class="report-subtitle" id="reportSubtitle">Deney simülasyonu tamamlandı.</div></div><button class="report-close" id="reportClose" type="button">Raporu kapat ×</button></div>
+  <div class="report-content" id="reportBody"></div>
+  <div class="report-footer">Eğitim simülasyonu raporu · Gerçek hücre, hasta veya klinik veri içermez. Sonuçlar tanı, tedavi veya gerçek laboratuvar çalışması için kullanılamaz.</div>
+ </div>
+</div>
+<div id="scienceGuide" role="dialog" aria-modal="true" aria-label="Bilimsel deney ayrıntıları">
+ <div class="guide-head"><div><div class="eyebrow" id="guideEyebrow">BİLİMSEL DENEY KARTI</div><strong id="guideTitle">Deney ayrıntıları</strong></div><button id="guideClose" type="button">Kapat ×</button></div>
+ <div id="guideBody"></div>
+</div>
+<div class="progress"><b id="progressText">0 / 18</b> deney tamamlandı</div>
+<div class="hint"><b>W/A/S/D</b> hareket · <b>Fare</b> bakış · <b>Sol tık / E</b> tut, yerleştir, cihazı aç · <b>Fare tekerleği</b> bakılan cihazın ayarını değiştir · <b>ESC</b> imleci bırak</div>
+<div id="records"><div class="records-card"><div class="records-head"><div><div class="eyebrow">ARAŞTIRMA KAYDI</div><h2>Birinci kat deney günlüğü</h2></div><button id="recordClose" type="button">Kapat ✕</button></div><p style="font-size:10px;color:#63747a;line-height:1.6">Tamamlanan aşamalar bu oturumda kaydedilir. Sonuçlar eğitim simülasyonuna ait temsili verilerdir; gerçek hasta veya laboratuvar sonucu değildir.</p><div class="records-list" id="recordsList"></div></div></div>
+<div id="start"><div class="start-card">
+ <div class="eyebrow">DÖRT KATLI ARAŞTIRMA MERKEZİ</div>
+ <h2>Birinci kata geç ve laboratuvarları keşfet.</h2>
+ <p>Ortada dört kat boyunca yükselen cam botanik bahçe, çevresinde araştırma galerileri. Birinci katta altı meme kanseri laboratuvarına girebilir, hazırlık masasından koruyucu ekipmanlarını giyebilir ve üç boyutlu nesnelerle güvenli deney simülasyonlarını tamamlayabilirsin.</p>
+ <div class="start-facts"><span>6 laboratuvar</span><span>18 deney istasyonu</span><span>Yönetim ve toplantı odaları</span><span>Birinci şahıs el modeli</span></div>
+ <button class="primary" id="enter" type="button">Merkeze gir</button>
+ <div class="start-foot">Masaüstü klavye ve fare önerilir. Simülasyonlarda gerçek biyolojik örnek veya klinik veri kullanılmaz.</div>
+</div></div>
+<script src="akademik-merkez/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+const canvas=document.getElementById("scene"),fallback=document.getElementById("fallback"),start=document.getElementById("start");
+const promptEl=document.getElementById("prompt"),notice=document.getElementById("notice"),statusText=document.getElementById("statusText");
+const panelEyebrow=document.getElementById("panelEyebrow"),panelTitle=document.getElementById("panelTitle"),panelDesc=document.getElementById("panelDesc");
+const panelMetricLabs=document.getElementById("panelMetricLabs"),panelMetricExperiments=document.getElementById("panelMetricExperiments"),panelMetricDone=document.getElementById("panelMetricDone");
+const researchReport=document.getElementById("researchReport"),reportTitle=document.getElementById("reportTitle"),reportSubtitle=document.getElementById("reportSubtitle"),reportBody=document.getElementById("reportBody");
+const resultToast=document.getElementById("resultToast"),resultTitle=document.getElementById("resultTitle"),resultText=document.getElementById("resultText"),resultMetrics=document.getElementById("resultMetrics"),resultChart=document.getElementById("resultChart"),resultDetails=document.getElementById("resultDetails");
+const scienceGuide=document.getElementById("scienceGuide"),guideTitle=document.getElementById("guideTitle"),guideEyebrow=document.getElementById("guideEyebrow"),guideBody=document.getElementById("guideBody");
+const progressText=document.getElementById("progressText"),records=document.getElementById("records"),recordsList=document.getElementById("recordsList");
+const THREE=window.THREE;
+let bootStage="İlk JavaScript başlatılıyor";
+function showBootFailure(details){
+ fallback.style.display="block";canvas.style.display="none";start.style.display="none";statusText.textContent="3B başlangıç hatası";
+ const p=fallback.querySelector(".fallback-wrap > p");
+ if(p)p.textContent="3B sahne başlatılamadı. Tanılama: "+details;
+ let box=document.getElementById("bootErrorDetail");
+ if(!box){box=document.createElement("pre");box.id="bootErrorDetail";box.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;background:#fff5ef;border:1px solid #e6c8b7;border-radius:10px;padding:12px;color:#754431;font:11px/1.55 ui-monospace,monospace;margin:12px 0 0";fallback.querySelector(".fallback-wrap").appendChild(box);}
+ box.textContent="Aşama: "+bootStage+"\n"+details;
+}
+window.addEventListener("error",function(event){
+ let details=event.message||"Bilinmeyen JavaScript/kaynak hatası";
+ if(event.filename)details+="\nDosya: "+event.filename;
+ if(event.lineno)details+="\nSatır: "+event.lineno+(event.colno?":"+event.colno:"");
+ if(!event.message&&event.target){details="Yüklenemeyen kaynak: "+(event.target.src||event.target.href||event.target.tagName||"bilinmeyen kaynak");}
+ showBootFailure(details);
+},true);
+window.addEventListener("unhandledrejection",function(event){
+ const reason=event.reason;showBootFailure("İşlenmemiş Promise hatası: "+(reason&&reason.stack?reason.stack:String(reason)));
+});
+if(!THREE){showBootFailure("Three.js kütüphanesi yüklenemedi; window.THREE bulunamadı. Script yolu: akademik-merkez/three.min.js");return;}
+function say(message){notice.textContent=message;notice.style.opacity="1";clearTimeout(say.timer);say.timer=setTimeout(()=>notice.style.opacity="0",2600);}
+function showResult(title,experiment,device){if(device.userData.labId==="B-201"){const key=device.userData.labId+"-"+device.userData.experimentIndex;const report=calculateB201Output(key,device);updateDeviceScreen(device,"done",report.output);openB201Report(title,experiment,device,report);return;}const key=device.userData.labId+"-"+device.userData.experimentIndex,output=simulatedOutputs[key];resultTitle.textContent=title;resultText.textContent=output?output.summary:experiment.result;resultMetrics.innerHTML="";resultChart.innerHTML="";if(output){output.metrics.forEach(m=>{const tile=document.createElement("div");tile.className="metric-tile";const label=document.createElement("span"),value=document.createElement("b");label.textContent=m[0];value.textContent=m[1];tile.append(label,value);resultMetrics.appendChild(tile);});output.metrics.forEach((m,i)=>{if(!output.bars[i])return;const row=document.createElement("div");row.className="chart-row";const label=document.createElement("span");label.textContent=m[0];const track=document.createElement("div");track.className="chart-track";const bar=document.createElement("div");bar.className="chart-bar";bar.style.width=Math.max(2,Math.min(100,output.bars[i]))+"%";track.appendChild(bar);const value=document.createElement("b");value.textContent=m[1];row.append(label,track,value);resultChart.appendChild(row);});updateDeviceScreen(device,"done",output);}const research=researchGuides[key];
+ resultDetails.innerHTML="";
+ if(research){
+  const blocks=[["Bilimsel amaç",research.aim],["Kontrol ve kalite",research.controls],["Bilimsel yorum",research.interpretation],["Sınırlılıklar",research.limitation]];
+  blocks.forEach(v=>{const h=document.createElement("h3"),p=document.createElement("p");h.textContent=v[0];p.textContent=v[1];resultDetails.append(h,p);});
+  const h=document.createElement("h3");h.textContent="Araştırma kaynakları";resultDetails.appendChild(h);
+  research.sources.forEach(v=>{const a=document.createElement("a");a.href=v.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=v.label;resultDetails.appendChild(a);});
+ }
+ resultToast.style.display="block";}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const levels=[0,5.2,10.4,15.6],FLOOR_H=5.2,BUILD_W=86,BUILD_D=74;
+const labData=[
+ {id:"B-201",name:"Meme Kanseri Hücre Laboratuvarı",short:"Hücre biyolojisi",side:-1,z:-21,experiments:[
+  {name:"MCF-7 hücre canlılığı ölçümü",item:"Temsili hücre plakası",device:"Mikroplaka okuyucu",result:"Temsili eğitim verisi: karşılaştırma gruplarının hücre canlılığı değerleri aynı ölçekte görüntülendi. Bu değerler gerçek MCF-7 ölçümü değildir."},
+  {name:"Meme kanseri hücre sayımı",item:"Hücre sayım kartı",device:"Dijital sayım istasyonu",result:"Temsili eğitim verisi: görüntü alanında 126 model hücre işaretlendi. Gerçek örnek sayımı veya biyolojik sonuç değildir."},
+  {name:"Koloni oluşumu deneyi",item:"Koloni modeli plakası",device:"Koloni görüntüleme ünitesi",result:"Temsili eğitim verisi: görüntüde 18 model koloni sayıldı. Koloni görüntüsü ve sayısı örnek amaçlı üretilmiştir."}
+ ]},
+ {id:"B-202",name:"Meme Kanseri Moleküler Biyoloji Laboratuvarı",short:"Moleküler biyoloji",side:1,z:-21,experiments:[
+  {name:"DNA izolasyonu ve kalite kontrolü",item:"Temsili DNA tüpü",device:"Nükleik asit kalite analizörü",result:"Temsili eğitim verisi: DNA örneği için miktar ve saflık göstergeleri raporlandı. Gerçek numune ölçümü değildir."},
+  {name:"RNA izolasyonu ve kalite kontrolü",item:"Temsili RNA tüpü",device:"RNA bütünlük analizörü",result:"Temsili eğitim verisi: RNA bütünlüğü göstergesi ve örnek kalite sınıfı görüntülendi. Gerçek biyolojik ölçüm değildir."},
+  {name:"RT-qPCR ile gen ifadesi ölçümü",item:"Gen ifade paneli kartı",device:"Gerçek zamanlı PCR simülatörü",result:"Temsili eğitim verisi: ESR1, PGR, ERBB2 ve MKI67 için göreceli ifade grafiği oluşturuldu. Klinik test veya gerçek gen ifadesi sonucu değildir."}
+ ]},
+ {id:"B-203",name:"Meme Kanseri Genetik Laboratuvarı",short:"Genetik",side:-1,z:0,experiments:[
+  {name:"BRCA1 varyant analizi",item:"BRCA1 sanal varyant kartı",device:"Dizi analizi görüntüleyicisi",result:"Temsili eğitim verisi: BRCA1 sanal dizisindeki farklılık işaretlendi. Varyantın klinik sınıflandırması veya kişisel genetik sonucu değildir."},
+  {name:"BRCA2 varyant analizi",item:"BRCA2 sanal varyant kartı",device:"Genetik veri analiz ünitesi",result:"Temsili eğitim verisi: BRCA2 örnek dizisinde bir varyant kaydı bulundu. Klinik anlamı bu simülasyondan çıkarılamaz."},
+  {name:"HER2 / ERBB2 gen kopya sayısı analizi",item:"ERBB2 sinyal kartı",device:"Gen kopya sayısı analizörü",result:"Temsili eğitim verisi: ERBB2 sinyal yoğunluğu için örnek bir kopya sayısı profili oluşturuldu. Hasta sonucu veya tanı değildir."}
+ ]},
+ {id:"B-204",name:"Meme Tümörü Patoloji Laboratuvarı",short:"Tümör patolojisi",side:1,z:0,experiments:[
+  {name:"Meme dokusu H&E boyama incelemesi",item:"Hazır H&E doku lamı",device:"Patoloji mikroskobu",result:"Hazır eğitim preparatında doku mimarisi işaretlendi. Bu inceleme tanı koymaz ve gerçek hasta örneği içermez."},
+  {name:"ER / PR immünohistokimyasal boyama",item:"ER / PR eğitim lamı",device:"İmmünohistokimya görüntüleyicisi",result:"Temsili boyanma görüntüsünde ER ve PR işaretleri ayrı ayrı değerlendirildi. Klinik reseptör sonucu değildir."},
+  {name:"HER2 immünohistokimyasal boyama",item:"HER2 eğitim lamı",device:"Doku boyama görüntüleyicisi",result:"Hazır eğitim görüntüsünde HER2 boyanma örüntüsü sınıflandırıldı. Gerçek klinik skor veya tedavi kararı değildir."}
+ ]},
+ {id:"B-205",name:"Meme Kanseri Görüntüleme Laboratuvarı",short:"Hücresel görüntüleme",side:-1,z:21,experiments:[
+  {name:"MCF-7 hücre mikroskopisi",item:"MCF-7 eğitim lamı",device:"Ters mikroskop",result:"Temsili görüntüde hücre sınırları ve çekirdekler işaretlendi. Görüntü gerçek hücre kültüründen alınmamıştır."},
+  {name:"Floresan görüntüleme deneyi",item:"Floresan işaretli lam",device:"Floresan mikroskop",result:"Temsili görüntüde floresan sinyallerin konumu ve dağılımı gösterildi. Gerçek örnek ölçümü değildir."},
+  {name:"Dijital tümör görüntüsü analizi",item:"Dijital doku görüntüsü kartı",device:"Dijital patoloji tarayıcısı",result:"Örnek görüntüde tümör alanı maskesi ve hücre çekirdeği işaretleri üretildi. Otomatik çıktı tanı yerine geçmez."}
+ ]},
+ {id:"B-206",name:"Meme Kanseri İmmünoloji Laboratuvarı",short:"Kanser immünolojisi",side:1,z:21,experiments:[
+  {name:"CD8 immün boyama incelemesi",item:"CD8 eğitim doku lamı",device:"İmmün boyama mikroskobu",result:"Temsili görüntüde CD8 pozitif hücre işaretleri sayıldı ve dağılımı gösterildi. Gerçek hasta dokusu sonucu değildir."},
+  {name:"CD4 / FOXP3 boyama incelemesi",item:"CD4–FOXP3 eğitim lamı",device:"Çoklu belirteç görüntüleyicisi",result:"Hazır eğitim görüntüsünde CD4 ve FOXP3 etiketleri ayrı ayrı işaretlendi. Klinik bağışıklık profili değildir."},
+  {name:"PD-L1 immünohistokimyasal boyama",item:"PD-L1 eğitim doku lamı",device:"PD-L1 görüntüleme ünitesi",result:"Temsili görüntüde PD-L1 boyanma dağılımı sınıflandırıldı. Gerçek klinik skor veya tedavi yönlendirmesi değildir."}
+ ]}
+];
+const researchGuides = {"B-201-0":{"aim":"MCF-7 meme kanseri hücre modelinde metabolik aktiviteye dayalı canlılık sinyalinin koşullar arasında nasıl değiştiğini incelemek.","question":"Karşılaştırılan koşullar, hücrelerle ilişkili ölçüm sinyalini kontrol grubuna göre değiştiriyor mu?","principle":"MTT/benzeri kolorimetrik canlılık testleri hücrelerin metabolik aktivitesiyle ilişkili renk sinyalini ölçer. Sinyal, canlı hücre miktarıyla ilişkili olabilir; ancak tek başına doğrudan hücre sayısı değildir.","stages":["Kontrol ve karşılaştırma gruplarının neyi temsil ettiğini tanı.","Mikroplaka okuyucunun optik sinyal çıktısını incele.","Tekrar ölçümlerindeki dağılımı karşılaştır.","Göreceli sinyalin neyi gösterdiğini ve neyi göstermediğini yorumla."],"controls":"Kör/arka plan kuyuları, işlem görmemiş veya taşıyıcı kontrolü ve bağımsız tekrarlar değerlendirilir.","readout":"Optik yoğunluk veya floresans sinyali; kontrol grubuna göre normalize edilmiş göreceli canlılık göstergesi; tekrarlar arası değişkenlik.","interpretation":"Kontrole göre daha düşük sinyal, bu koşulda metabolik aktivite sinyalinin daha düşük olduğunu gösterir. Bunun hücre ölümü mü, hücre sayısındaki azalma mı, yoksa metabolik hız değişimi mi olduğunu tek başına ayırt etmez.","limitation":"Bu sanal oturumdaki sayılar sentetik eğitim verisidir. Gerçek MCF-7 ölçümü değildir; sonuç hücre sayımı veya bağımsız bir yöntemle desteklenmeden kesin canlılık sonucu gibi yorumlanmamalıdır.","image":null,"imageCaption":"Yayımlanmış çalışmadan MCF-7 dahil meme kanseri hücrelerinde hücre canlılığı ve görüntü verilerini birlikte gösteren figür.","sources":[{"label":"MCF-7 hücre canlılığı ve hücre sayımı araştırması (PubMed Central)","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3905021/"},{"label":"Meme kanseri hücrelerinde canlılık ve koloni analizlerine örnek (PubMed Central)","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6607035/"},{"label":"Görselin yayımlandığı çalışma","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11707935/"}],"figureType":"original-schematic","figureCredit":"Özgün eğitim şeması; bir makaleden alınmış gerçek mikroskop görüntüsü değildir. İlgili yayımlanmış araştırmalar kaynak bağlantılarında listelenmiştir."},"B-201-1":{"aim":"Meme kanseri hücre modelinde hücre yoğunluğunu ve görüntü alanındaki hücre sayısını ölçmenin mantığını öğretmek.","question":"Örnek görüntüsündeki hücre yoğunluğu ve örnekler arasındaki sayım farkı nedir?","principle":"Manuel sayım kamaraları veya görüntü tabanlı sayım sistemleri, tanımlı bir alan içindeki hücreleri belirleyip sayar. Canlılık boyası kullanılmışsa canlı ve canlı olmayan hücreler ayrıca sınıflandırılabilir.","stages":["Sayım görüntüsünü ve ölçek bilgisini tanı.","Görüntüde hücre, hücre kümesi ve arka planı ayırt et.","Birden çok görüntü alanındaki sayıları karşılaştır.","Sayım belirsizliğini ve yoğunluk tahminini değerlendir."],"controls":"Bilinen yoğunlukta referans görüntü, boş alan kontrolü ve aynı örneğin tekrarlı görüntü alanları karşılaştırma için kullanılır.","readout":"Görüntü başına hücre sayısı, alan başına hücre yoğunluğu, varsa canlı hücre yüzdesi ve sayımlar arası değişkenlik.","interpretation":"Hücre sayısındaki fark, örnek yoğunluğunun değiştiğini düşündürür; görüntü alanının temsil gücü ve sayım kuralları da sonuç üzerinde etkilidir.","limitation":"Model hücreler gerçek biyolojik görüntü değildir. Hücre kümeleri, odak kalitesi ve örnekten örneğe dağılım sayımı etkileyebilir.","image":"https://pubs.rsc.org/image/article/2019/RA/c9ra03130h/c9ra03130h-f4_hi-res.gif","imageCaption":"MCF-7 hücre morfolojisinin yayımlanmış mikroskop görüntüleri; bu figür sayım verisi olarak değil, hücre görünümünü tanımak için kullanılır.","sources":[{"label":"MCF-7 hücre sayımı ve MTT canlılık analizi (PubMed Central)","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3905021/"},{"label":"MCF-7 hücre görüntüleri yayımlanmış çalışma (RSC Advances)","url":"https://pubs.rsc.org/en/content/articlehtml/2019/ra/c9ra03130h"}],"figureType":"licensed-published-figure","figureCredit":"Jhi Biau Foo ve arkadaşları, RSC Advances (2019), DOI: 10.1039/C9RA03130H. CC BY-NC 3.0; atıfla ve ticari olmayan eğitim amaçlı kullanım."},"B-201-2":{"aim":"Tek hücrelerden uzun dönemde koloni oluşabilmesini, kısa süreli canlılık sinyalinden ayrı bir araştırma çıktısı olarak incelemek.","question":"Başlangıçtaki hücrelerden uzun süre sonra kaç koloni oluşmuş ve gruplar arasında nasıl bir fark var?","principle":"Koloni oluşumu (clonogenic) analizi, tek hücrelerin çoğalıp gözle ayırt edilebilir hücre toplulukları oluşturabilme kapasitesini değerlendirir.","stages":["Koloni plakası görüntülerini grup etiketleriyle tanı.","Görüntüde ayrı kolonileri belirle.","Aynı sayım ölçütünü tüm gruplara uygula.","Koloni sayısı ve göreceli oluşum oranlarını karşılaştır."],"controls":"İşlem uygulanmamış kontrol grubu ve aynı değerlendirme ölçütüyle analiz edilmiş tekrar plakaları temel karşılaştırmayı sağlar.","readout":"Koloni sayısı, koloni alanı/dağılımı ve başlangıç hücre sayısına göre normalize edilen koloni oluşturma göstergesi.","interpretation":"Koloni sayısındaki azalma, uzun dönem çoğalma/koloni oluşturma kapasitesinin azaldığıyla uyumlu olabilir; kısa süreli metabolik canlılık ölçümünden farklı bir biyolojik soruyu yanıtlar.","limitation":"Koloni oluşumu hemen ölçülen hücre canlılığı değildir. Bu ekrandaki koloni görüntüleri ve sayılar yalnızca sentetik eğitim simülasyonudur.","image":null,"imageCaption":"Meme kanseri hücreleri için yayımlanmış görüntü/ölçüm figürü; simülasyon koloni sayılarının kaynağı değildir.","sources":[{"label":"MCF-7 hücrelerinde clonogenic assay örneği (PubMed Central)","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6607035/"},{"label":"MCF-7 koloni oluşumu ve uzun dönem hücre yanıtı araştırması (PubMed)","url":"https://pubmed.ncbi.nlm.nih.gov/7139616/"}],"figureType":"original-schematic","figureCredit":"Özgün eğitim şeması; bir makaleden alınmış gerçek mikroskop görüntüsü değildir. İlgili yayımlanmış araştırmalar kaynak bağlantılarında listelenmiştir."},"B-202-0":{"aim":"DNA örneğinin sonraki moleküler analizler için yeterli miktar, saflık ve bütünlükte olup olmadığını değerlendirmek.","question":"Örnek DNA içeriyor mu; miktar ve kalite göstergeleri planlanan analiz için uygun mu?","principle":"Spektrofotometrik/fluorometrik ölçümler miktar ve saflık hakkında bilgi verir; jel veya kapiler elektroforez DNA bütünlüğünü ve parçalanma örüntüsünü gösterebilir.","stages":["DNA örnek kimliğini ve kalite kontrol kaydını incele.","Miktar ve saflık ölçüm ekranlarını karşılaştır.","Elektroforez/elektroferogram görüntüsündeki örüntüyü yorumla.","Örneğin sonraki analize uygunluğu hakkında sınırlı bir kalite kararı oluştur."],"controls":"Boş ekstraksiyon kontrolü, ölçüm blankı ve bilinen kaliteye sahip referans materyalinin sonuçları değerlendirilir.","readout":"DNA konsantrasyonu, A260/A280 ve A260/A230 oranları, DNA bütünlük göstergesi ve elektroforez örüntüsü.","interpretation":"Tek bir saflık oranı tüm kaliteyi tanımlamaz. Konsantrasyon, saflık ve bütünlük birlikte; yapılacak sonraki uygulamaya göre yorumlanır.","limitation":"Eğitim verileri sentetiktir. Örnek kabul sınırları kullanılan yöntem ve sonraki analizle değişir; tek bir oran her uygulama için evrensel değildir.","image":null,"imageCaption":"DNA/RNA saflık ve bütünlük değerlendirmesine ait yayımlanmış elektroforez ve elektroferogram örneği.","sources":[{"label":"NCBI Bookshelf – Biyobanka örneklerinde nükleik asit kalite kontrolü","url":"https://www.ncbi.nlm.nih.gov/books/NBK567244/"},{"label":"Nükleik asit izolasyonu ve kalite değerlendirmesi (Nature Protocols)","url":"https://www.nature.com/articles/nprot.2013.141"}],"figureType":"original-schematic","figureCredit":"Özgün eğitim şeması; bir makaleden alınmış gerçek mikroskop görüntüsü değildir. İlgili yayımlanmış araştırmalar kaynak bağlantılarında listelenmiştir."},"B-202-1":{"aim":"RNA örneğinin bütünlüğünü ve gen ifade analizine uygunluğunu değerlendirmek.","question":"RNA örneği parçalanmış mı; bütünlük göstergeleri sonraki gen ifade ölçümünü yorumlamak için yeterli mi?","principle":"RNA elektroferogramı ve RNA Integrity Number (RIN) benzeri göstergeler RNA'nın parçalanma düzeyi hakkında bilgi verir. RNA kalitesi gen ifadesi ölçümlerinin güvenilirliğini etkileyebilir.","stages":["RNA kalite raporundaki konsantrasyon ve bütünlük göstergelerini tanı.","Elektroferogramdaki ana RNA piklerini incele.","Örnekler arasındaki kalite farklarını karşılaştır.","Kalite farklılığının qPCR yorumuna olası etkisini açıkla."],"controls":"Referans RNA, ölçüm blankı ve örnek kimliği/izlenebilirlik kayıtları kalite kontrolün parçasıdır.","readout":"RNA konsantrasyonu, bütünlük indeksi (ör. RIN), elektroferogram örüntüsü ve kalite uyarıları.","interpretation":"Daha bütün RNA, özellikle transkript düzeyindeki karşılaştırmalar için genellikle daha güvenilir başlangıç materyali sağlar; kalite ölçütü kullanılacak analizle birlikte değerlendirilir.","limitation":"RIN tek başına her örnek veya her qPCR testi için kalite garantisi değildir. Formalinle fikse/parafine gömülü örneklerde farklı kalite değerlendirmeleri gerekebilir.","image":null,"imageCaption":"RNA bütünlüğü ve nükleik asit kalite kontrolünde kullanılan elektroforez/elektroferogram örnekleri.","sources":[{"label":"NCBI Bookshelf – RNA bütünlüğü ve nükleik asit kalite kontrolü","url":"https://www.ncbi.nlm.nih.gov/books/NBK567244/"},{"label":"RNA/DNA izolasyonu ve kalite profilleri (Nature Protocols)","url":"https://www.nature.com/articles/nprot.2013.141"}],"figureType":"original-schematic","figureCredit":"Özgün eğitim şeması; bir makaleden alınmış gerçek mikroskop görüntüsü değildir. İlgili yayımlanmış araştırmalar kaynak bağlantılarında listelenmiştir."},"B-202-2":{"aim":"ESR1, PGR, ERBB2 ve MKI67 genlerinin göreceli ifade düzeylerini qPCR verisi üzerinden karşılaştırmanın mantığını öğretmek.","question":"İncelenen sanal örnekte dört genin ifade sinyali referans örneğe göre nasıl değişiyor?","principle":"RT-qPCR, RNA'dan elde edilen cDNA üzerinden belirli hedeflerin çoğalma sinyallerini izler. Sonuçların güvenilir yorumu uygun referans genleri, assay kalitesi ve MIQE raporlama ilkeleri gerektirir.","stages":["Hedef genleri ve biyolojik anlamlarını tanı.","Amplifikasyon eğrileri ve kalite göstergelerini incele.","Referans gen ve kalibratör bilgisini kontrol et.","Göreceli ifade grafiğini ve belirsizliğini yorumla."],"controls":"No-template ve no-RT kontrolleri, uygun kalibratör örneği, doğrulanmış referans gen(ler) ve teknik/biyolojik tekrarlar önemlidir.","readout":"Amplifikasyon eğrisi, Cq/Ct değerleri, normalize edilmiş göreceli ifade ve tekrarlar arası değişkenlik.","interpretation":"Göreceli ifade, seçilen referans ve kalibratöre bağlıdır. MKI67 gibi proliferasyonla ilişkili işaretler tek başına tümör davranışını tanımlamaz.","limitation":"Gösterilen eğriler ve kat değişimleri sentetik eğitim verisidir; klinik test veya gerçek MCF-7 gen ifade sonucu değildir. Referans gen kararlılığı doğrulanmadan sayılar güvenilir yorumlanamaz.","image":null,"imageCaption":"Yayımlanmış araştırmadan örnek qPCR amplifikasyon grafiği; bu görsel bu simülasyonun veri kaynağı değildir.","sources":[{"label":"MIQE – qPCR deneylerinin raporlanması için asgari bilgi kılavuzu (PubMed)","url":"https://pubmed.ncbi.nlm.nih.gov/19246619/"},{"label":"qPCR için MIQE uygulama ve raporlama ilkeleri (PubMed)","url":"https://pubmed.ncbi.nlm.nih.gov/24740217/"}],"figureType":"original-schematic","figureCredit":"Özgün eğitim şeması; bir makaleden alınmış gerçek mikroskop görüntüsü değildir. İlgili yayımlanmış araştırmalar kaynak bağlantılarında listelenmiştir."},"B-203-0":{"aim":"BRCA1 genindeki sanal dizi farklılıklarını referans dizisiyle karşılaştırmak ve varyant yorumunun kanıt temelli olduğunu öğrenmek.","question":"Sanal BRCA1 dizisinde referans diziden farklı bir varyant var mı; bu farklılık hangi kanıtlarla sınıflandırılır?","principle":"Dizi analizi, örnek dizisini referans genomla karşılaştırır. Klinik varyant sınıflandırması ACMG/AMP gibi kanıt temelli çerçeveler kullanır; tek bir baz farkı kendiliğinden hastalık anlamı taşımaz.","stages":["Referans ve sanal örnek dizisini hizalı olarak incele.","Farklı baz/konumu görüntü üzerinde belirle.","Varyant kaydının anotasyon alanlarını tanı.","Sınıflandırmanın kanıt düzeylerine ve belirsizliğine dikkat et."],"controls":"Referans dizi, kalite/örtüşme kontrolleri ve bilinen varyant kayıtları analiz güvenilirliğini değerlendirmeye yardımcı olur.","readout":"Genomik konum, referans/alternatif baz, varyant anotasyonu ve kanıt temelli sınıflandırma kategorisi.","interpretation":"Patolojik, olası patolojik, belirsiz anlamlı (VUS), olası benign veya benign kategorileri farklı kanıt düzeylerini temsil eder. VUS tek başına klinik karar gerekçesi değildir.","limitation":"Bu yalnızca sanal bir varyant yorumlama eğitimidir; kişisel genetik sonuç üretmez. Gerçek germline testleri onam, genetik danışmanlık ve uzman laboratuvar değerlendirmesi gerektirir.","image":null,"imageCaption":"BRCA1/BRCA2 dizi farklılıklarını gösteren yayımlanmış Sanger kromatogramı örneği.","sources":[{"label":"ACMG/AMP – Dizi varyantlarının yorumlanması standartları (PubMed)","url":"https://pubmed.ncbi.nlm.nih.gov/25741868/"},{"label":"ASCO–SSO – Meme kanserinde germline BRCA1/2 testi kılavuzu","url":"https://ascopubs.org/doi/full/10.1200/JCO.23.02225"}],"figureType":"original-schematic","figureCredit":"Özgün eğitim şeması; bir makaleden alınmış gerçek mikroskop görüntüsü değildir. İlgili yayımlanmış araştırmalar kaynak bağlantılarında listelenmiştir."},"B-203-1":{"aim":"BRCA2 genindeki sanal dizi varyantlarını tanımak ve BRCA1'de olduğu gibi klinik anlamın kanıta dayalı sınıflandırma gerektirdiğini öğrenmek.","question":"BRCA2 örnek dizisindeki farklılık nerede ve bu farklılık hakkında hangi tür kanıtlar gerekir?","principle":"BRCA2 varyantları dizi hizalama, kalite kontrolü, popülasyon/klinik veri tabanları ve ACMG/AMP sınıflandırma ölçütleri birlikte değerlendirilerek yorumlanır.","stages":["BRCA2 referans ve sanal örnek dizilerini karşılaştır.","Dizi farklılığının kromatogramdaki karşılığını incele.","Anotasyon ve kanıt başlıklarını oku.","Belirsiz varyantla patojenik varyant arasındaki farkı açıkla."],"controls":"Referans dizi, bilinen kalite kontrolleri ve örnek/sekans örtüşme metrikleri incelenir.","readout":"Varyant konumu, referans/alternatif baz, kalite ölçütleri ve kanıt temelli sınıflandırma kaydı.","interpretation":"Bir varyantın anlamı yalnızca gen adından veya tek bir görüntüden çıkarılamaz. Klinik yorum, güncel kanıt ve uzman genetik danışmanlıkla yapılır.","limitation":"Eğitimdeki dizi sentetiktir ve kullanıcıya ait değildir. VUS sonucu klinik yönetimi değiştirmek için kullanılmamalıdır.","image":null,"imageCaption":"BRCA genlerinde referans ve varyant kromatogramlarının nasıl karşılaştırılabildiğine dair yayımlanmış örnek.","sources":[{"label":"ACMG/AMP – Varyant sınıflandırma standartları (PubMed)","url":"https://pubmed.ncbi.nlm.nih.gov/25741868/"},{"label":"ASCO–SSO – Germline BRCA1/2 test önerileri","url":"https://ascopubs.org/doi/full/10.1200/JCO.23.02225"}],"figureType":"original-schematic","figureCredit":"Özgün eğitim şeması; bir makaleden alınmış gerçek mikroskop görüntüsü değildir. İlgili yayımlanmış araştırmalar kaynak bağlantılarında listelenmiştir."},"B-203-2":{"aim":"ERBB2 (HER2) gen kopya sayısının in situ hibridizasyon görüntülerindeki sinyallerle nasıl değerlendirildiğini öğretmek.","question":"Tümör hücrelerindeki HER2 sinyal örüntüsü, kromozom 17 referans sinyaliyle karşılaştırıldığında ne gösteriyor?","principle":"ISH/FISH yöntemleri doku üzerindeki hedef DNA bölgelerini floresan sinyallerle gösterir. HER2 sinyalleri CEP17 referans sinyalleri ve hücre başına ortalama sinyal sayısıyla birlikte değerlendirilir.","stages":["Doku çekirdeği ve floresan sinyallerini tanı.","HER2 ve CEP17 sinyallerini ayırt et.","Örnek hücrelerde sinyal örüntülerini karşılaştır.","ASCO/CAP raporlama algoritmasının neden birlikte değerlendirme istediğini incele."],"controls":"Uygun pozitif/negatif referans materyali, tümör alanı seçimi ve gerektiğinde ikinci gözlemci değerlendirmesi kalite kontrolün parçasıdır.","readout":"Hücre başına ortalama HER2 sinyal sayısı, CEP17 sinyali, HER2/CEP17 oranı ve kılavuz algoritmasındaki ISH kategorisi.","interpretation":"HER2 kopya sayısı değerlendirmesi tek bir floresan görüntüye veya tek bir orana indirgenemez; IHC ve ISH bulguları gerektiğinde birlikte incelenir.","limitation":"Bu ekrandaki sinyal sayıları sentetiktir ve klinik HER2 sonucu değildir. Klinik raporlama güncel ASCO/CAP algoritması ve yetkin patoloji laboratuvarı gerektirir.","image":null,"imageCaption":"HER2/ERBB2 amplifikasyonunu gösteren yayımlanmış FISH görüntü paneli.","sources":[{"label":"ASCO/CAP – HER2 test kılavuzu güncellemesi","url":"https://ascopubs.org/doi/full/10.1200/JCO.22.02864"},{"label":"CAP – HER2 test kılavuzu önerileri (PDF)","url":"https://www.cap.org/wp-content/uploads/documents/her2_breast_update_sor_2023.pdf"},{"label":"JoVE – Doku örneklerinde gen amplifikasyonu ve FISH analizi","url":"https://www.jove.com/t/66978/robust-detection-gene-amplification-formalin-fixed-paraffin-embedded"}],"figureType":"original-schematic","figureCredit":"Özgün eğitim şeması; bir makaleden alınmış gerçek mikroskop görüntüsü değildir. İlgili yayımlanmış araştırmalar kaynak bağlantılarında listelenmiştir."},"B-204-0":{"aim":"Meme dokusunun temel mimarisini ve hücresel görünümünü H&E boyalı eğitim preparatında tanımak.","question":"Doku kesitinde bez yapıları, destek doku, hücresel alanlar ve tümörle ilişkili mimari özellikler nasıl ayırt edilir?","principle":"Hematoksilen çekirdekleri, eozin ise sitoplazma ve ekstrasellüler yapıları farklı tonlarda görünür kılar. H&E, histopatolojik incelemenin temel morfolojik boyamalarındandır.","stages":["Düşük büyütmede doku mimarisini incele.","Yüksek büyütmede hücresel ayrıntıları tanı.","Örnek alanları arasında normal doku ve anormal mimari farklarını işaretle.","Morfolojik gözlemleri tanı koymadan raporla."],"controls":"Referans eğitim preparatı, uygun boyanmış kontrol doku ve lam kalite/odak kontrolü karşılaştırma için kullanılır.","readout":"Doku alanlarının işaretlenmesi, morfolojik özellikler ve görüntü açıklamaları.","interpretation":"H&E, doku mimarisini ve hücre görünümünü değerlendirir; reseptör durumu veya moleküler değişiklikleri tek başına göstermez.","limitation":"Bu dijital eğitim lamı gerçek hasta örneği değildir. Klinik tanı, tüm örnek ve klinik bağlamı değerlendiren uzman patolog tarafından konur.","image":"https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fsrep23383/MediaObjects/41598_2016_Article_BFsrep23383_Fig4_HTML.jpg","imageCaption":"Meme tümörü lenf nodu metastazında H&E, ER, PR, HER2 ve Ki-67 boyama panellerini gösteren yayımlanmış araştırma figürü.","sources":[{"label":"Meme kanseri dokusunda H&E ve biyobelirteç heterojenliği (Scientific Reports)","url":"https://www.nature.com/articles/srep23383"}],"figureType":"licensed-published-figure","figureCredit":"Buckley ve arkadaşları, Scientific Reports 6, 23383 (2016), Figure 4. CC BY 4.0. H&E, ER, PR, HER2 ve Ki-67 boyama panelleri."},"B-204-1":{"aim":"Meme tümörü dokusunda östrojen ve progesteron reseptörlerinin immünohistokimyasal boyanma örüntüsünü değerlendirme mantığını öğretmek.","question":"Tümör hücre çekirdeklerinde ER ve PR boyanması hangi dağılım ve yoğunlukta görülüyor?","principle":"ER/PR immünohistokimyası, reseptör proteinlerinin tümör hücre çekirdeklerindeki boyanmasını değerlendirir. ASCO/CAP kılavuzu kalite kontrol, iç/dış kontroller ve düşük pozitif sonuçların dikkatli raporlanmasını vurgular.","stages":["ER ve PR boyama kanallarını ayrı ayrı tanı.","Tümör hücre çekirdeklerindeki pozitif boyanmayı belirle.","Pozitif hücre oranı ve boyanma niteliğini karşılaştır.","Kontrol uyumunu ve düşük pozitif sonuçların önemini incele."],"controls":"İç kontrol ve uygun dış pozitif/negatif kontrol boyaları, testin yorumlanabilirliğini değerlendirmek için gereklidir.","readout":"Tümör hücre çekirdeklerinde pozitif boyanan hücre yüzdesi, boyanma yoğunluğu ve kontrol durumu.","interpretation":"ER pozitifliği klinik endokrin tedavi değerlendirmesinde önemlidir. ASCO/CAP, %1–10 aralığını ER düşük pozitif olarak ayrı yorumlamayı önerir; sonuç histoloji ve kalite kontrolleriyle birlikte değerlendirilir.","limitation":"Ekrandaki boyanma yüzdeleri sentetiktir, klinik test sonucu değildir. ER/PR bulguları tedavi kararı değildir ve patoloji uzmanı tarafından doğrulanmalıdır.","image":"https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fsrep23383/MediaObjects/41598_2016_Article_BFsrep23383_Fig4_HTML.jpg","imageCaption":"Aynı yayımlanmış araştırma figüründe ER ve PR boyanma panelleri; bu görsel simülasyon sonuçlarının kaynağı değildir.","sources":[{"label":"ASCO/CAP – ER ve PR test kılavuzu güncellemesi","url":"https://ascopubs.org/doi/full/10.1200/JCO.19.02309"},{"label":"College of American Pathologists – ER/PgR rehberi","url":"https://www.cap.org/cap-guidelines/estrogen-and-progesterone-receptor-testing-in-breast-cancer-guideline-update"}],"figureType":"licensed-published-figure","figureCredit":"Buckley ve arkadaşları, Scientific Reports 6, 23383 (2016), Figure 4. CC BY 4.0. H&E, ER, PR, HER2 ve Ki-67 boyama panelleri."},"B-204-2":{"aim":"HER2 protein ekspresyonunun meme tümörü dokusunda membran boyanmasıyla nasıl derecelendirildiğini tanımak.","question":"Tümör hücrelerinin membranlarında HER2 boyanması hangi örüntü ve yoğunlukta?","principle":"HER2 IHC, hücre membranındaki protein boyanmasını değerlendirir. Skor 0, 1+, 2+ veya 3+ olarak raporlanabilir; uygun durumlarda 2+ sonuç ISH ile tamamlayıcı değerlendirme gerektirir.","stages":["Membran boyanması ile arka planı ayırt et.","Farklı hücre alanlarında boyanma örüntüsünü karşılaştır.","Kontrol boyalarının uygunluğunu incele.","IHC skor kategorilerinin ve gerektiğinde ISH doğrulamasının ilişkisini öğren."],"controls":"Bilinen HER2 boyanma düzeylerine sahip kontrol dokular ve uygun iç kontrol hücreleri değerlendirilir.","readout":"Membran boyanmasının yoğunluğu ve bütünlüğü, tümör hücrelerinde boyanma dağılımı, IHC skor kategorisi.","interpretation":"HER2 IHC skoru, uygun klinik bağlamda ve gerekirse ISH ile birlikte yorumlanır. Skoru tek başına tedavi önerisine dönüştürmek doğru değildir.","limitation":"Bu sanal boyama klinik sonuç değildir. Testin yorumu güncel ASCO/CAP rehberi ve uzman patolog değerlendirmesi gerektirir.","image":"https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fsrep23383/MediaObjects/41598_2016_Article_BFsrep23383_Fig4_HTML.jpg","imageCaption":"Aynı yayımlanmış araştırma figüründe HER2 immünohistokimyasal boyanma paneli; bu görsel simülasyon sonuçlarının kaynağı değildir.","sources":[{"label":"ASCO/CAP – HER2 test kılavuzu güncellemesi","url":"https://ascopubs.org/doi/full/10.1200/JCO.22.02864"},{"label":"CAP – HER2 test kılavuzu özeti (PDF)","url":"https://www.cap.org/wp-content/uploads/documents/her2_breast_update_sor_2023.pdf"}],"figureType":"licensed-published-figure","figureCredit":"Buckley ve arkadaşları, Scientific Reports 6, 23383 (2016), Figure 4. CC BY 4.0. H&E, ER, PR, HER2 ve Ki-67 boyama panelleri."},"B-205-0":{"aim":"MCF-7 hücrelerinin mikroskop altında morfolojik özelliklerini ve görüntü alanları arasındaki farklılıkları incelemek.","question":"Hücre sınırları, çekirdek görünümü, hücre şekli ve kültür yoğunluğu görüntü alanlarında nasıl değişiyor?","principle":"Faz-kontrast veya ters mikroskopi, canlı/işlenmemiş hücre örneklerinin kontrastını artırarak hücre morfolojisinin incelenmesini sağlar.","stages":["Objektif büyütmesini ve ölçek çubuğunu tanı.","Birden fazla görüntü alanında hücre morfolojisini karşılaştır.","Hücre sınırları ve yoğunluk bölgelerini işaretle.","Morfolojinin tek başına hangi biyolojik sonuçları veremeyeceğini belirt."],"controls":"Ölçek kalibrasyonu, aynı görüntüleme ayarları ve karşılaştırılabilir referans alanları kullanılır.","readout":"Hücre morfolojisi, hücre yoğunluğu, görüntü alanı ve ölçek bilgisi.","interpretation":"Morfoloji, hücrelerin görünümü hakkında bilgi verir; tek başına hücre kimliğini, gen ifadesini veya klinik davranışı kanıtlamaz.","limitation":"Eğitim görüntüsü yayınlanmış görsel referanslarla desteklenir; simülasyondaki işaretlemeler gerçek MCF-7 kültürü değildir.","image":"https://pubs.rsc.org/image/article/2019/RA/c9ra03130h/c9ra03130h-f4_hi-res.gif","imageCaption":"MCF-7 hücre morfolojisini gösteren yayımlanmış faz-kontrast mikroskop görüntüleri.","sources":[{"label":"MCF-7 hücre morfolojisi ve görüntüleme araştırması (RSC Advances)","url":"https://pubs.rsc.org/en/content/articlehtml/2019/ra/c9ra03130h"},{"label":"MCF-7 hücre görüntüleme örneği (PubMed)","url":"https://pubmed.ncbi.nlm.nih.gov/35831923/"}],"figureType":"licensed-published-figure","figureCredit":"Jhi Biau Foo ve arkadaşları, RSC Advances (2019), DOI: 10.1039/C9RA03130H. CC BY-NC 3.0; atıfla ve ticari olmayan eğitim amaçlı kullanım."},"B-205-1":{"aim":"Floresan işaretlerin hücre içindeki veya hücre yüzeyindeki dağılımını ayrı görüntü kanallarıyla incelemek.","question":"Floresan sinyal hücrenin hangi bölgesinde görülüyor ve kontrol görüntüsüyle karşılaştırıldığında nasıl değişiyor?","principle":"Floresan mikroskopi, belirli dalga boylarında uyarılan işaretleyicilerin yaydığı ışığı algılar. DAPI gibi çekirdek karşı boyaları farklı kanalların konumlandırılmasına yardımcı olabilir.","stages":["Floresan kanalları ve renk kodlarını tanı.","Çekirdek ve hedef sinyal kanallarını ayrı incele.","Birleştirilmiş görüntüde sinyalin konumunu değerlendir.","Kontrol görüntüsü ve olası arka plan sinyalini karşılaştır."],"controls":"İkincil antikor-only/işaretleyicisiz kontrol, tek kanal kontrolleri ve uygun pozlama/arka plan kontrolleri önemlidir.","readout":"Kanal bazında floresan yoğunluğu, sinyalin hücresel konumu ve birleştirilmiş görüntü.","interpretation":"Sinyalin hücre içi konumu biyolojik hipotezi destekleyebilir; yalnızca parlaklık farkı hedef proteinin miktarını kesin olarak göstermez.","limitation":"Floresan görüntü sentetik bir eğitim görsellemesi değildir; referans görsel yayımlanmış çalışmadan gelir. Deney ekranındaki analiz değerleri sentetik simülasyondur.","image":null,"imageCaption":"MCF-7 hücrelerinde hedef işaretleme ve DAPI çekirdek boyamasını gösteren yayımlanmış immünfloresan figürü.","sources":[{"label":"MCF-7 hücrelerinde immünfloresan görüntüleme (Cells, PubMed Central)","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC7599858/"},{"label":"MCF-7 hücrelerinde floresan mikroskopi araştırması (PubMed)","url":"https://pubmed.ncbi.nlm.nih.gov/35831923/"}],"figureType":"original-schematic","figureCredit":"Özgün eğitim şeması; bir makaleden alınmış gerçek mikroskop görüntüsü değildir. İlgili yayımlanmış araştırmalar kaynak bağlantılarında listelenmiştir."},"B-205-2":{"aim":"Dijital tümör görüntülerinde tümör alanı, stromal alan ve hücre çekirdeklerinin bilgisayar destekli olarak nasıl işaretlendiğini incelemek.","question":"Dijital preparatta tümör ve çevre doku alanları nasıl ayrılır; algoritmanın işaretlemeleri insan uzman incelemesiyle uyumlu mu?","principle":"Dijital patoloji, tüm lamın yüksek çözünürlüklü taranmış görüntüsünü analiz eder. Görüntü işleme ve makine öğrenmesi yöntemleri doku bölütleme ve hücre sayımı gibi görevleri destekleyebilir.","stages":["Tüm lam görünümü ile yakınlaştırılmış alan arasında gezin.","Tümör, stroma ve arka plan bölgelerini işaretle.","Hücre çekirdeği algılamalarını incele.","Algoritma işaretlerini referans uzman anotasyonuyla karşılaştır."],"controls":"Uzman tarafından işaretlenmiş referans alanlar, görüntü kalite kontrolleri ve bağımsız doğrulama veri kümeleri gerekir.","readout":"Tümör alan oranı, hücre/çekirdek yoğunluğu, bölütleme maskesi ve algoritma-uzman uyum ölçütleri.","interpretation":"Dijital analiz, patolog için ölçüm ve karar desteği sağlayabilir; otomatik maske tek başına tanı değildir.","limitation":"Eğitim datası ve otomatik işaretlemeler sentetiktir. Algoritma performansı eğitim verisine, tarama kalitesine ve doku çeşitliliğine bağlıdır.","image":null,"imageCaption":"H&E ve biyobelirteç boyamalarında düşük ve yüksek büyütme alanlarını birlikte gösteren dijital histoloji referans figürü.","sources":[{"label":"Breast cancer histopathology image analysis – yöntemler derlemesi (PubMed)","url":"https://pubmed.ncbi.nlm.nih.gov/24759275/"},{"label":"Meme kanserinde tümör görüntülerinin dijital değerlendirilmesine örnek","url":"https://www.nature.com/articles/srep23383"}],"figureType":"original-schematic","figureCredit":"Özgün eğitim şeması; bir makaleden alınmış gerçek mikroskop görüntüsü değildir. İlgili yayımlanmış araştırmalar kaynak bağlantılarında listelenmiştir."},"B-206-0":{"aim":"Meme tümörü dokusundaki CD8 pozitif T lenfositlerinin konumunu ve tümör çevresindeki dağılımını incelemek.","question":"CD8 pozitif bağışıklık hücreleri tümör içi ve stromal bölgelerde nasıl dağılmış?","principle":"CD8 immünohistokimyası, sitotoksik T hücreleriyle ilişkili hücreleri dokuda işaretler. TIL değerlendirmesi meme kanserinin bağışıklık mikroçevresini tanımlamakta kullanılan araştırma alanlarından biridir.","stages":["Doku mimarisi üzerinde tümör ve stroma alanlarını ayırt et.","CD8 pozitif boyanmış hücreleri tanı.","Tümör içi ve çevresindeki hücre dağılımını karşılaştır.","Hücre yoğunluğunu alan ve örnek bağlamında yorumla."],"controls":"Uygun pozitif/negatif doku kontrolleri, boyama özgüllüğü ve patolog tarafından tanımlanmış tümör/stroma sınırları değerlendirilir.","readout":"CD8 pozitif hücre yoğunluğu, tümör içi/stromal dağılım ve görüntü alanları arasındaki değişkenlik.","interpretation":"CD8 dağılımı tümörün bağışıklık mikroçevresine ilişkin bilgi sağlar; tek başına tedavi yanıtını veya bireysel prognozu belirlemez.","limitation":"Bu sanal sayımlar klinik örnekten üretilmemiştir. TIL değerlendirme yöntemi ve doku bölgesi sonuçları etkiler.","image":"https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs00428-021-03126-1/MediaObjects/428_2021_3126_Fig1_HTML.png","imageCaption":"Meme kanserinde CD8 pozitif sitotoksik ve FOXP3 pozitif düzenleyici T hücresi dağılımını gösteren yayımlanmış araştırma görüntüsü.","sources":[{"label":"Meme kanseri immün mikroçevresi: CD8, CD4 ve FOXP3 hücreleri (PubMed review)","url":"https://pubmed.ncbi.nlm.nih.gov/27138387/"},{"label":"CD8 ve FOXP3 T lenfositlerinin meme kanserindeki dağılımı","url":"https://link.springer.com/article/10.1007/s00428-021-03126-1"}],"figureType":"licensed-published-figure","figureCredit":"Glajcar ve arkadaşları, Virchows Archiv 479 (2021), Figure 1. CC BY 4.0. CD8/FOXP3 doku görüntüleri."},"B-206-1":{"aim":"Meme tümörü mikroçevresinde CD4 yardımcı T hücreleri ve FOXP3 işaretli düzenleyici T hücresi örüntülerini ayrı ayrı incelemek.","question":"CD4 ve FOXP3 işaretleri aynı doku alanlarında nasıl dağılmış; bu iki belirteç hangi farklı hücre gruplarını araştırmaya yardımcı oluyor?","principle":"CD4 farklı yardımcı T hücre alt gruplarıyla, FOXP3 ise düzenleyici T hücre biyolojisiyle ilişkilidir. Birlikte incelenmeleri tümör bağışıklık mikroçevresini karakterize etmeye yardımcı olabilir.","stages":["CD4 ve FOXP3 kanallarının etiketlerini tanı.","Her belirtecin pozitif hücre dağılımını ayrı değerlendir.","Tümör ve stromal alanlardaki örüntüleri karşılaştır.","İki belirtecin aynı biyolojik anlamı taşımadığını açıkla."],"controls":"Tek belirteç kontrolleri, uygun pozitif/negatif doku kontrolleri ve aynı doku bölgesinin eşleştirilmiş görüntüleri değerlendirilir.","readout":"CD4 ve FOXP3 pozitif hücre yoğunluğu, bölgesel dağılım ve iki işaretin birlikte/ayrı görülme örüntüsü.","interpretation":"CD4 ve FOXP3 birlikte bağışıklık hücresi kompozisyonunu anlamaya katkı sağlar; FOXP3 boyanması tek başına bütün pozitif hücrelerin aynı işlevde olduğunu kanıtlamaz.","limitation":"Bu eğitim görüntüleri klinik örnek değildir. Belirteçlerin biyolojik yorumu hücre morfolojisi, konum ve diğer bağışıklık göstergeleriyle birlikte yapılır.","image":"https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs00428-021-03126-1/MediaObjects/428_2021_3126_Fig1_HTML.png","imageCaption":"Meme kanserinde CD8/FOXP3 hücre dağılımlarına ait yayımlanmış doku figürü; CD4/FOXP3 sanal kanalının doğrudan verisi değildir.","sources":[{"label":"Meme kanseri immün mikroçevresinde CD4, CD8 ve FOXP3 (PubMed)","url":"https://pubmed.ncbi.nlm.nih.gov/27138387/"},{"label":"CD8 ve FOXP3 pozitif lenfositlerin meme kanserindeki değerlendirilmesi","url":"https://pubmed.ncbi.nlm.nih.gov/32622323/"},{"label":"CD4/CD8/FOXP3/PD-L1 immünohistokimyası ve dijital patoloji araştırması","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC9106657/"}],"figureType":"licensed-published-figure","figureCredit":"Glajcar ve arkadaşları, Virchows Archiv 479 (2021), Figure 1. CC BY 4.0. CD8/FOXP3 doku görüntüleri."},"B-206-2":{"aim":"Meme tümörü dokusunda PD-L1 boyanmasının tümör hücreleri ve bağışıklık hücreleri bağlamında nasıl değerlendirildiğini öğretmek.","question":"PD-L1 sinyali tümör hücrelerinde mi, tümör infiltre eden bağışıklık hücrelerinde mi ve hangi bölgelerde görülüyor?","principle":"PD-L1 immünohistokimyası, bağışıklık kontrol noktası biyolojisiyle ilişkili proteinin dokudaki ifadesini gösterir. Kullanılan antikor, test ve klinik endikasyona göre değerlendirme sistemi değişebilir.","stages":["PD-L1 pozitif sinyalin görüntüdeki konumunu tanı.","Tümör hücresi ve bağışıklık hücresi bölgelerini ayırt et.","Boyanma dağılımı ve kontrol görüntülerini karşılaştır.","Skorlama sisteminin teste/endikasyona özgü olduğunu incele."],"controls":"Doğrulanmış antikor/assay, uygun pozitif ve negatif kontroller, doku yeterliliği ve laboratuvar kalite güvencesi önemlidir.","readout":"Testin kendi skorlama sistemine göre pozitif hücre dağılımı ve boyanma alanları; kullanılan assay'e bağlı raporlama ölçütü.","interpretation":"PD-L1 ifadesi tümör ve bağışıklık mikroçevresi hakkında bilgi sağlar; klinik kullanımda eşik ve skorlama yöntemi teste/endikasyona bağlıdır.","limitation":"Bu eğitim görüntüsü klinik PD-L1 skoru veya tedavi uygunluğu göstermez. Farklı PD-L1 testlerinin skorları birbirinin yerine kullanılamaz.","image":null,"imageCaption":"PD-L1 ve diğer bağışıklık işaretleyicilerini birlikte gösteren yayımlanmış çoklu immünfloresan doku figürü.","sources":[{"label":"PD-L1, CD8 ve FOXP3 belirteçleriyle meme kanseri dijital patoloji araştırması","url":"https://pubmed.ncbi.nlm.nih.gov/32622323/"},{"label":"Meme kanseri immün mikroçevresinde PD-L1 ve T hücreleri (PubMed)","url":"https://pubmed.ncbi.nlm.nih.gov/26527522/"},{"label":"ASCO/CAP – HER2 güncellemesi (ayrı biyobelirteç testi örneği)","url":"https://ascopubs.org/doi/full/10.1200/JCO.22.02864"}],"figureType":"original-schematic","figureCredit":"Özgün eğitim şeması; bir makaleden alınmış gerçek mikroskop görüntüsü değildir. İlgili yayımlanmış araştırmalar kaynak bağlantılarında listelenmiştir."}}
+const licensedFigureCredits={"B-201-1":"Jhi Biau Foo ve arkadaşları, RSC Advances (2019), DOI: 10.1039/C9RA03130H. CC BY-NC 3.0; atıfla ve ticari olmayan eğitim amaçlı kullanım.","B-205-0":"Jhi Biau Foo ve arkadaşları, RSC Advances (2019), DOI: 10.1039/C9RA03130H. CC BY-NC 3.0; atıfla ve ticari olmayan eğitim amaçlı kullanım.","B-204-0":"Buckley ve arkadaşları, Scientific Reports 6, 23383 (2016), Figure 4. CC BY 4.0. H&E, ER, PR, HER2 ve Ki-67 boyama panelleri.","B-204-1":"Buckley ve arkadaşları, Scientific Reports 6, 23383 (2016), Figure 4. CC BY 4.0. H&E, ER, PR, HER2 ve Ki-67 boyama panelleri.","B-204-2":"Buckley ve arkadaşları, Scientific Reports 6, 23383 (2016), Figure 4. CC BY 4.0. H&E, ER, PR, HER2 ve Ki-67 boyama panelleri.","B-206-0":"Glajcar ve arkadaşları, Virchows Archiv 479 (2021), Figure 1. CC BY 4.0. CD8/FOXP3 doku görüntüleri.","B-206-1":"Glajcar ve arkadaşları, Virchows Archiv 479 (2021), Figure 1. CC BY 4.0. CD8/FOXP3 doku görüntüleri."};
 
-    <section class="intro-strip" aria-label="Platformun kapsamı">
-      <div><strong>01</strong><span>Temel bilimsel bilgiler</span></div>
-      <div><strong>02</strong><span>Erken fark etme ve tanı</span></div>
-      <div><strong>03</strong><span>Laboratuvar araştırmaları</span></div>
-      <div><strong>04</strong><span>Etkileşimli öğrenme</span></div>
-    </section>
+function guideSchematicSvg(key,title){
+ const safeTitle=htmlSafe(title);
+ const cell=(x,y,r,fill="#d8e9e2",nucleus="#527f79")=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="#76978c" stroke-width="3"/><circle cx="'+(x+3)+'" cy="'+(y-2)+'" r="'+(r*.34)+'" fill="'+nucleus+'"/>';
+ let art="";
+ if(key==="B-201-0"){
+  for(let row=0;row<3;row++)for(let col=0;col<5;col++){const x=92+col*78,y=128+row*62;art+='<circle cx="'+x+'" cy="'+y+'" r="25" fill="#f2f7f3" stroke="#9fbab0" stroke-width="3"/><circle cx="'+x+'" cy="'+y+'" r="'+(13+((row+col)%3)*3)+'" fill="#83a99a" opacity=".75"/>';}
+  art+='<path d="M80 340H520" stroke="#8a9c99" stroke-width="3"/><rect x="110" y="310" width="86" height="30" rx="5" fill="#739d8b"/><rect x="225" y="284" width="86" height="56" rx="5" fill="#8cae9f"/><rect x="340" y="266" width="86" height="74" rx="5" fill="#a5c2b4"/>';
+ }else if(key==="B-201-2"){
+  for(let i=0;i<5;i++)for(let j=0;j<4;j++){const x=165+i*52+(j%2)*7,y=120+j*45+(i%2)*8;art+=cell(x,y,14+(i+j)%4*2);}
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++)art+=cell(415+i*22,145+j*22,7,"#e2eee8","#72988a");
+  art+='<rect x="82" y="292" width="440" height="30" rx="15" fill="#e4ece7"/><path d="M110 307H490" stroke="#80a596" stroke-width="7" stroke-linecap="round"/>';
+ }else if(key==="B-202-0"||key==="B-202-1"){
+  art+='<rect x="82" y="78" width="436" height="238" rx="12" fill="#f5f8f6" stroke="#b9cbc3" stroke-width="3"/><path d="M112 110V280M210 110V280M308 110V280M406 110V280M504 110V280" stroke="#d1ddd7" stroke-width="2"/>';
+  for(let i=0;i<4;i++)art+='<rect x="'+(86+i*100)+'" y="'+(225-(i%2)*25)+'" width="28" height="'+(55+(i%2)*25)+'" rx="4" fill="#75a18f"/>';
+  art+='<path d="M100 280H520" stroke="#718d83" stroke-width="3"/>';
+ }else if(key==="B-202-2"){
+  art+='<path d="M85 310V78M85 310H525" stroke="#667e7b" stroke-width="3"/>';
+  for(let i=0;i<4;i++){const colors=["#6a9c8a","#a78b67","#7294aa","#9a7b9b"];let d="";for(let x=0;x<=400;x+=8){const t=x/400,y=285-((1/(1+Math.exp(-((t-.45-i*.025)*19))))*150);d+=(x===0?"M":"L")+(100+x)+" "+y+" ";}art+='<path d="'+d+'" fill="none" stroke="'+colors[i]+'" stroke-width="5"/>';}
+ }else if(key==="B-203-0"||key==="B-203-1"){
+  art+='<path d="M78 300H530M90 72V300" stroke="#667e7b" stroke-width="3"/>';
+  const cols=["#6f9f8d","#ba8b68","#849db0","#9b83a6"];for(let i=0;i<4;i++){const x=150+i*95;art+='<path d="M'+(x-25)+' 300 L'+(x-8)+' 245 L'+(x+8)+' 292 L'+(x+28)+' 135 L'+(x+48)+' 292" fill="none" stroke="'+cols[i]+'" stroke-width="5" stroke-linejoin="round"/><text x="'+(x+8)+'" y="330" text-anchor="middle" fill="#56716f" font-size="16">'+["A","C","G","T"][i]+'</text>';}
+ }else if(key==="B-203-2"){
+  for(let i=0;i<5;i++){const x=135+i*82;art+='<circle cx="'+x+'" cy="190" r="35" fill="#ecf1ed" stroke="#9eb6aa" stroke-width="3"/>';for(let j=0;j<2+(i%3);j++){const a=2*Math.PI*j/(2+(i%3));const xx=x+Math.cos(a)*18,yy=190+Math.sin(a)*18;art+='<circle cx="'+xx+'" cy="'+yy+'" r="6" fill="#6fa88d"/><circle cx="'+(xx+8)+'" cy="'+(yy+4)+'" r="5" fill="#b27d65"/>';}}
+ }else if(key==="B-205-1"){
+  for(let i=0;i<5;i++)for(let j=0;j<3;j++){const x=140+i*75,y=125+j*58;art+='<ellipse cx="'+x+'" cy="'+y+'" rx="28" ry="19" fill="#e8eef5" stroke="#9bb1bf" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="10" fill="#6896bc"/>';for(let k=0;k<3;k++)art+='<circle cx="'+(x-13+k*13)+'" cy="'+(y+((k%2)*10-5))+'" r="3.5" fill="#8aa97d"/>';}
+ }else if(key==="B-205-2"){
+  art+='<rect x="80" y="72" width="440" height="240" rx="12" fill="#f0f3ef" stroke="#b8c9c0" stroke-width="3"/>';
+  for(let i=0;i<10;i++){const x=110+(i%5)*82,y=105+Math.floor(i/5)*95;art+='<path d="M'+x+' '+y+' q24 -23 48 0 q16 25 -9 48 q-25 19 -43 -4 q-15 -23 4 -44Z" fill="'+(i%2?"#a9c5b6":"#d0b19c")+'" stroke="#6c9283" stroke-width="2"/>';art+='<circle cx="'+(x+22)+'" cy="'+(y+20)+'" r="8" fill="#5b7f79"/>';}
+  art+='<path d="M95 300 L185 255 L274 272 L365 188 L480 204" stroke="#5d9b80" stroke-width="5" fill="none" stroke-dasharray="8 5"/>';
+ }else{
+  for(let row=0;row<3;row++)for(let col=0;col<5;col++){const x=110+col*92,y=115+row*65;art+=cell(x,y,25,"#e7eee9","#7e9d90");art+='<circle cx="'+(x+17)+'" cy="'+(y-12)+'" r="6" fill="#ad796a"/><circle cx="'+(x-16)+'" cy="'+(y+12)+'" r="5" fill="#8b9ab5"/>';}
+  art+='<path d="M80 315H520" stroke="#9fb5a9" stroke-width="3"/>';
+ }
+ return '<svg class="guide-svg" viewBox="0 0 600 380" role="img" aria-label="Özgün eğitim şeması: '+safeTitle+'"><rect x="0" y="0" width="600" height="380" rx="18" fill="#f7faf7"/><text x="40" y="42" fill="#536c67" font-size="18" font-weight="700">'+safeTitle+'</text>'+art+'<text x="40" y="360" fill="#82938d" font-size="12">ÖZGÜN EĞİTİM ŞEMASI · GERÇEK DENEY GÖRÜNTÜSÜ DEĞİLDİR</text></svg>';
+}
 
-    <section class="content-section" id="temeller">
-      <div class="section-heading"><p class="eyebrow">01 / TEMEL BİLGİLER</p><h2>Meme dokusunu ve kanseri tanıyalım.</h2><p>Meme kanserini anlamak için önce meme dokusunun normal yapısını ve hücrelerin nasıl çalıştığını bilmek gerekir.</p></div>
-      <div class="card-grid three">
-        <article class="info-card"><span class="card-number">01</span><h3>Meme dokusu nasıl çalışır?</h3><p>Meme; süt üreten bez yapıları, süt kanalları, yağ ve bağ dokusundan oluşur. Bu yapıların özellikleri kişiden kişiye ve yaşam dönemlerine göre değişebilir.</p></article>
-        <article class="info-card"><span class="card-number">02</span><h3>Hücreler ve kontrol mekanizmaları</h3><p>Sağlıklı hücreler büyüme, bölünme ve gerektiğinde hücre ölümünü düzenleyen kontrol mekanizmalarıyla çalışır. Bu mekanizmalardaki bozulmalar hastalık gelişiminde rol oynayabilir.</p></article>
-        <article class="info-card"><span class="card-number">03</span><h3>İyi huylu ve kötü huylu değişimler</h3><p>Meme dokusundaki her kitle veya değişim kanser değildir. İyi huylu oluşumlar ile kötü huylu tümörler farklı özellikler taşır; ayrım tıbbi değerlendirme gerektirir.</p></article>
-      </div>
-    </section>
+const nextFloorLabs=[
+ ["B-301","Kanser Farmakolojisi Laboratuvarı"],["B-302","İlaç Geliştirme Laboratuvarı"],["B-303","Doğal Bileşikler Laboratuvarı"],
+ ["B-304","Tedavi Direnci Laboratuvarı"],["B-305","Hedefe Yönelik Tedaviler Laboratuvarı"],["B-306","Translasyonel Onkoloji Laboratuvarı"]
+];
+const advancedLabs=[
+ ["B-401","Biyoinformatik Laboratuvarı"],["B-402","Proteomik Laboratuvarı"],["B-403","Biyokimya Laboratuvarı"],
+ ["B-404","Kanser Metabolizması Laboratuvarı"],["B-405","Biyobelirteç Laboratuvarı"],["B-406","Yapay Zekâ ve Kanser Analizi Laboratuvarı"]
+];
+bootStage="3B sahne, kamera ve ışıklar kuruluyor";
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xdbe4e5);scene.fog=new THREE.Fog(0xdbe4e5,52,118);
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.08,220);camera.position.set(0,levels[1]+1.68,19);scene.add(camera);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+scene.add(new THREE.HemisphereLight(0xf7fbff,0x718078,2.05));
+const sunlight=new THREE.DirectionalLight(0xfff1da,2.65);sunlight.position.set(-22,32,26);sunlight.castShadow=true;sunlight.shadow.mapSize.set(2048,2048);sunlight.shadow.camera.left=-42;sunlight.shadow.camera.right=42;sunlight.shadow.camera.top=42;sunlight.shadow.camera.bottom=-42;scene.add(sunlight);
+const fillLight=new THREE.DirectionalLight(0xd9e9ed,1.15);fillLight.position.set(25,18,-28);scene.add(fillLight);
+const point=new THREE.PointLight(0xe3f2ee,38,44);point.position.set(0,18,0);scene.add(point);
+const mat=(color,roughness=.65,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+bootStage="Bina ve atriyum malzemeleri hazırlanıyor";
+const M={
+ floor:mat(0xc7c9c5,.28),stone:mat(0xd7d9d3,.34),wall:mat(0xe8ece8,.72),white:mat(0xf7f8f3,.5),
+ oak:mat(0x927553,.48),oakLight:mat(0xb2936c,.48),dark:mat(0x34474d,.45),metal:mat(0x849499,.32,.62),
+ cabinet:mat(0xd7dedf,.48),fabric:mat(0xb8b9b1,.88),skin:mat(0xc58f75,.62),hair:mat(0x3c3937,.8),
+ leaf:[mat(0x426d59,.84),mat(0x5f8468,.84),mat(0x78946e,.84),mat(0x9ba77a,.84),mat(0x315d4c,.84)],
+ soil:mat(0x463e34,.96),rock:mat(0x4c5551,.88),black:mat(0x202a2a,.26,.16),
+ glass:new THREE.MeshPhysicalMaterial({color:0xc7e1e5,roughness:.12,metalness:.08,transparent:true,opacity:.20,transmission:.25,thickness:.12,side:THREE.DoubleSide}),
+ water:new THREE.MeshPhysicalMaterial({color:0x98cbd0,roughness:.11,metalness:.12,transparent:true,opacity:.24,side:THREE.DoubleSide}),
+ waterLine:new THREE.MeshBasicMaterial({color:0xc9edf0,transparent:true,opacity:.22}),
+ board:mat(0x34474d,.46),coat:mat(0xf0f2ee,.88),glove:mat(0x68a8c3,.34),shirt:mat(0xcac9bf,.82)
+};
+function box(parent,w,h,d,material,x,y,z,cast=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;parent.add(o);return o}
+function cylinder(parent,rt,rb,h,material,x,y,z,segments=20){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,segments),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function sphere(parent,rx,ry,rz,material,x,y,z){const o=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),material);o.scale.set(rx,ry,rz);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
+function textPlane(parent,text,w,h,x,y,z,rotationY=0,bg="#30454c",fg="#f7f8f3",fontSize=32){
+ const c=document.createElement("canvas");c.width=768;c.height=192;const ctx=c.getContext("2d");ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);
+ ctx.fillStyle=fg;ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="700 "+fontSize+"px Arial";
+ const words=String(text).split(" ");let lines=[],line="";
+ words.forEach(word=>{const t=line?line+" "+word:word;if(ctx.measureText(t).width>690&&line){lines.push(line);line=word}else line=t});if(line)lines.push(line);
+ const lineH=44,startY=96-(lines.length-1)*lineH/2;lines.slice(0,3).forEach((v,i)=>ctx.fillText(v,384,startY+i*lineH));
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide,transparent:true}));mesh.position.set(x,y,z);mesh.rotation.y=rotationY;parent.add(mesh);return mesh;
+}
+function makeFloor(y,level){
+ if(level===0){box(scene,BUILD_W,.42,BUILD_D,M.floor,0,y-.25,0);return;}
+ const vW=18,vD=16;
+ box(scene,(BUILD_W-vW)/2,.28,BUILD_D,M.white,-(BUILD_W+vW)/4,y,0);
+ box(scene,(BUILD_W-vW)/2,.28,BUILD_D,M.white,(BUILD_W+vW)/4,y,0);
+ box(scene,vW,.28,(BUILD_D-vD)/2,M.white,0,y,-(BUILD_D+vD)/4);
+ box(scene,vW,.28,(BUILD_D-vD)/2,M.white,0,y,(BUILD_D+vD)/4);
+ // glass balustrades facing the central garden
+ const railMat=new THREE.MeshPhysicalMaterial({color:0xc9d9d9,transparent:true,opacity:.25,roughness:.18,metalness:.12});
+ for(const z of [-vD/2,vD/2]){box(scene,vW,.11,.16,M.metal,0,y+.72,z);box(scene,vW,.07,.08,railMat,0,y+1.15,z);for(let x=-8;x<=8;x+=1.4)box(scene,.035,.55,.045,M.metal,x,y+.99,z,false);}
+ for(const x of [-vW/2,vW/2]){box(scene,.16,.11,vD,M.metal,x,y+.72,0);box(scene,.08,.07,vD,railMat,x,y+1.15,0);for(let z=-7;z<=7;z+=1.4)box(scene,.045,.55,.035,M.metal,x,y+.99,z,false);}
+}
+for(let f=0;f<4;f++){
+ const y=levels[f];makeFloor(y,f);
+ box(scene,.38,FLOOR_H,BUILD_D,M.wall,-BUILD_W/2,y+FLOOR_H/2,0);
+ box(scene,.38,FLOOR_H,BUILD_D,M.wall,BUILD_W/2,y+FLOOR_H/2,0);
+ box(scene,BUILD_W,FLOOR_H,.38,M.wall,0,y+FLOOR_H/2,-BUILD_D/2);
+ // front glazed facade
+ box(scene,BUILD_W,FLOOR_H,.32,M.wall,0,y+FLOOR_H/2,BUILD_D/2);
+ for(let x=-24;x<24;x+=8){
+  box(scene,.32,FLOOR_H,.42,M.white,x,y+FLOOR_H/2,BUILD_D/2-.03);
+  box(scene,7.65,3.95,.10,M.glass,x+4,y+2.7,BUILD_D/2-.06);
+ }
+ // rear clerestory glass panels
+ for(let x=-22;x<=22;x+=7.3)box(scene,6.8,2.35,.08,M.glass,x,y+3.65,-BUILD_D/2+.22);
+}
+ // Roof and broad skylight over the atrium
+box(scene,19,.18,17,M.glass,0,20.9,0,false);
+for(let p=-8;p<=8;p+=2){box(scene,.07,.12,17,M.metal,p,21.02,0,false);box(scene,19,.12,.07,M.metal,0,21.02,p,false);}
+for(let f=0;f<4;f++)for(const x of [-25.2,25.2])for(const z of [-21.3,21.3])cylinder(scene,.23,.27,FLOOR_H,M.white,x,levels[f]+FLOOR_H/2,z,18);
+// Facade entry doors
+for(const x of [-2.2,2.2])box(scene,2.0,3.3,.10,M.glass,x,1.65,35.7);
+box(scene,9,.25,.38,M.oak,0,.12,31.4);
+textPlane(scene,"MEME KANSERİ ARAŞTIRMA ENSTİTÜSÜ",7.5,.85,0,3.55,33.45,0,"#293f47","#f5f6ef",27);
 
-    <section class="content-section soft-section" id="belirtiler">
-      <div class="section-heading"><p class="eyebrow">02 / BELİRTİLER</p><h2>Vücuttaki değişimleri fark etmek.</h2><p>Meme ve koltuk altı bölgesinde görülen yeni veya kalıcı değişiklikleri tanımak önemlidir.</p></div>
-      <div class="split-layout">
-        <div class="check-panel"><h3>Dikkat edilmesi gereken değişikliklerden bazıları</h3><ul class="check-list"><li>Memede veya koltuk altında yeni bir kitle ya da sertlik</li><li>Memenin boyutunda veya şeklinde açıklanamayan değişiklik</li><li>Ciltte çekinti, kalınlaşma, kızarıklık veya portakal kabuğu görünümü</li><li>Meme başında içe dönme veya olağan dışı akıntı</li><li>Geçmeyen, yeni ortaya çıkan meme veya meme başı değişikliği</li></ul></div>
-        <aside class="callout"><strong>Önemli hatırlatma</strong><p>Bu belirtiler tek başına meme kanseri tanısı koydurmaz; farklı nedenlerle de ortaya çıkabilir. Yeni, olağan dışı veya kalıcı bir değişiklik fark edildiğinde sağlık profesyoneline başvurulmalıdır. Belirti olmaması da kanseri kesin olarak dışlamaz.</p></aside>
-      </div>
-    </section>
+// Central glass botanical conservatory, spanning four floors like the supplied reference.
+const garden=new THREE.Group();scene.add(garden);
+const glassX=8.25,glassZ=7.25;
+for(const x of [-glassX,glassX]){
+ box(garden,.12,20.6,glassZ*2,M.glass,x,10.3,0,false);
+ box(garden,.22,20.6,.22,M.metal,x,10.3,-glassZ,false);
+ box(garden,.22,20.6,.22,M.metal,x,10.3,glassZ,false);
+}
+for(const z of [-glassZ,glassZ])box(garden,glassX*2,.12,20.6,M.glass,0,10.3,z,false);
+for(const x of [-glassX,glassX])for(const z of [-glassZ,glassZ])cylinder(garden,.1,.13,20.6,M.metal,x,10.3,z,12);
+box(garden,15.7,.32,13.6,M.black,0,.18,0);
+box(garden,14.9,.12,12.8,M.soil,0,.4,0);
+for(let x=-7.2;x<=7.2;x+=1.2)for(let z=-6.2;z<=6.2;z+=1.2){if((Math.abs(x)>5.5&&Math.abs(z)>5.0)||((Math.round(x*10)+Math.round(z*10))%4===0))sphere(garden,.11,.08,.12,M.rock,x,.49,z);}
+function leaf(parent,x,y,z,scale,angle,material,tilt=0){
+ const o=sphere(parent,.12*scale,.055*scale,.58*scale,material,x,y,z);o.rotation.y=angle;o.rotation.x=tilt;o.rotation.z=Math.sin(angle)*-.22;return o;
+}
+function broadPlant(parent,x,y,z,scale,seed){
+ const stem=cylinder(parent,.035*scale,.055*scale,1.25*scale,M.leaf[(seed+1)%M.leaf.length],x,y+.62*scale,z,10);
+ stem.rotation.z=(seed%2?.12:-.12);
+ for(let k=0;k<9;k++){const a=(k/9)*Math.PI*2+seed*.25;const len=(.85+((k*7+seed)%5)*.12)*scale;leaf(parent,x+Math.cos(a)*len*.52,y+scale*(.55+(k%3)*.2),z+Math.sin(a)*len*.52,scale*(.85+(k%2)*.15),a,M.leaf[(k+seed)%M.leaf.length],(k%2?.16:-.12));}
+}
+function palm(parent,x,y,z,scale,seed){
+ const trunk=cylinder(parent,.12*scale,.19*scale,4.6*scale,M.oak,x,y+2.3*scale,z,14);trunk.rotation.z=(seed%2?.06:-.06);
+ for(let k=0;k<11;k++){const a=k*Math.PI*2/11+seed*.2;const len=(2.1+(k%3)*.25)*scale;const midX=x+Math.cos(a)*len*.48,midZ=z+Math.sin(a)*len*.48;const l=leaf(parent,midX,y+4.25*scale,z+Math.sin(a)*len*.45,scale*1.4,a,M.leaf[(k+seed)%M.leaf.length],-.18);l.rotation.x=Math.cos(a)*.55;l.rotation.y=a;l.scale.z=len*.52;}
+}
+function planterShelf(x,y,z,w,d,seed){
+ box(garden,w,.28,d,M.stone,x,y,z);box(garden,w-.2,.12,d-.2,M.soil,x,y+.2,z);
+ for(let i=0;i<7;i++){const px=x-w*.42+i*w*.14; broadPlant(garden,px,y+.32,z+Math.sin(i*1.7)*d*.25,.58+(i%3)*.12,seed+i);}
+ for(let i=0;i<3;i++){const px=x-w*.3+i*w*.3;palm(garden,px,y+.32,z+(i%2?d*.23:-d*.22),.42+(i%2)*.09,seed+i+2);}
+}
+palm(garden,-4.8,.5,-3.6,1.02,1);palm(garden,4.9,.5,-3.4,.92,2);palm(garden,-2.6,.5,3.8,.78,3);palm(garden,2.9,.5,4.1,.84,4);
+for(let i=0;i<17;i++){const x=-6.5+(i%6)*2.55,z=-5.5+Math.floor(i/6)*4.5;broadPlant(garden,x,.52,z,.72+(i%3)*.12,i+1);}
+for(let i=0;i<8;i++){const x=-7+(i%4)*4.6,z=(i<4?-6.1:6.1);broadPlant(garden,x,.6,z,.95,i+5);}
+planterShelf(-5.6,5.7,0,3.2,12,8);planterShelf(5.6,5.7,0,3.2,12,13);
+planterShelf(0,10.9,-5.1,12.2,2.4,19);planterShelf(0,10.9,5.1,12.2,2.4,23);
+planterShelf(-4.3,16.0,0,2.4,8.8,28);planterShelf(4.3,16.0,0,2.4,8.8,33);
+for(let i=0;i<19;i++){
+ const x=-7.5+(i%7)*2.45,z=-6.2+((i*3)%6)*2.35,y=20.1-(i%4)*.12;
+ const len=2.5+(i%5)*.55;
+ const vine=cylinder(garden,.018,.024,len,M.leaf[(i+1)%M.leaf.length],x,y-len/2,z,7);
+ for(let k=0;k<4;k++)leaf(garden,x+Math.sin(i+k)*.18,y-len*(k+1)/5,z+Math.cos(i+k)*.18,.42,(i+k)*.8,M.leaf[(i+k)%M.leaf.length],.12);
+}
+// Water curtain: fine translucent vertical threads at the glass enclosure edges.
+for(let i=0;i<76;i++){
+ const z=-6.9+(i%38)*.37;const x=i<38?-8.08:8.08;const line=box(garden,.012,19.7,.012,M.waterLine,x,10.0,z,false);line.userData.water=true;
+}
+for(let i=0;i<38;i++){
+ const x=-7.7+i*.405;box(garden,.01,18.8,.01,M.waterLine,x,10.0,-7.05,false);
+}
+// Subtle water basin / wet stone line at garden floor
+const waterPool=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.4),M.water);waterPool.rotation.x=-Math.PI/2;waterPool.position.set(0,.46,5.55);garden.add(waterPool);
 
-    <section class="content-section" id="tani">
-      <div class="section-heading"><p class="eyebrow">03 / TARAMA VE TANI</p><h2>Tarama, değerlendirme ve tanı aynı şey değildir.</h2><p>Bu süreçler birbirini tamamlar; kişiye uygun yaklaşım yaş, risk durumu, sağlık öyküsü ve ulusal kılavuzlara göre belirlenir.</p></div>
-      <div class="card-grid three">
-        <article class="info-card"><h3>Tarama</h3><p>Belirti göstermeyen kişilerde, belirli yaş ve risk grupları için hastalığı erken evrede saptamayı amaçlayan değerlendirmelerdir.</p></article>
-        <article class="info-card"><h3>Tanısal inceleme</h3><p>Bir belirti veya görüntüleme bulgusu olduğunda, bunun nedenini araştırmak için klinik muayene ve uygun görüntüleme yöntemleri kullanılabilir.</p></article>
-        <article class="info-card"><h3>Biyopsi ve patoloji</h3><p>Gerekli görüldüğünde dokudan örnek alınarak hücreler incelenir. Kesin tanı ve tümörün özelliklerinin belirlenmesinde patolojik değerlendirme önemlidir.</p></article>
-      </div>
-    </section>
+// Ground floor welcome reception and seating, below the atrium.
+box(scene,8,.88,1.65,M.dark,0,.72,-17.0);box(scene,8.2,.14,1.8,M.oakLight,0,1.25,-17);
+textPlane(scene,"KARŞILAMA",4.5,.58,0,1.85,-16.05,0,"#34484b","#f4f5ef",32);
+for(const x of [-16,16])for(const z of [-14,0,14]){
+ cylinder(scene,.68,.78,.2,M.oak,x,.12,z,24);sphere(scene,.55,.5,.55,M.leaf[1],x,.58,z);
+}
+function bench(x,z,rot=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);box(g,2.8,.18,.72,M.oak,0,.52,0);box(g,2.8,.65,.12,M.fabric,0,.92,-.3);for(const sx of [-1,1])box(g,.09,.5,.09,M.metal,sx*1.18,.25,.2);}
+bench(-17,2,Math.PI/2);bench(17,2,-Math.PI/2);bench(-17,8,Math.PI/2);bench(17,8,-Math.PI/2);
+for(const x of [-8,8]){box(scene,2.6,.65,1.0,M.oak,x,.35,-7.7);box(scene,2.7,.08,1.1,M.oakLight,x,.72,-7.7);}
 
-    <section class="content-section soft-section" id="risk">
-      <div class="section-heading"><p class="eyebrow">04 / RİSK VE FARKINDALIK</p><h2>Risk faktörlerini doğru yorumlamak.</h2><p>Risk faktörü, hastalığın mutlaka gelişeceği anlamına gelmez. Bazı riskler değiştirilebilir, bazıları değiştirilemez.</p></div>
-      <div class="split-layout">
-        <article class="info-card"><h3>Değiştirilemeyen veya sınırlı değiştirilebilen etkenler</h3><p>Yaş, aile öyküsü ve kalıtsal genetik değişiklikler gibi etkenler kişinin risk değerlendirmesinde rol oynayabilir.</p></article>
-        <article class="info-card"><h3>Yaşam tarzı ve sağlıkla ilişkili etkenler</h3><p>Alkol kullanımı, fiziksel aktivite, vücut ağırlığı ve bazı hormonal/üreme öyküsü özellikleri riskle ilişkili olabilir. Tek bir davranış üzerinden kişisel risk sonucu çıkarılamaz.</p></article>
-      </div>
-    </section>
+// Helpers for furnishings and realistic research rooms.
+function makeDesk(parent,x,y,z,w=2.5,d=1.05){
+ const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);
+ box(g,w,.13,d,M.white,0,1.02,0);box(g,w,.12,d,M.oakLight,0,1.11,0);
+ for(const sx of [-1,1])for(const sz of [-1,1])box(g,.08,.95,.08,M.metal,sx*(w/2-.12),.5,sz*(d/2-.12));
+ box(g,w*.9,.52,.09,M.cabinet,0,.3,-d/2+.12);
+ return g;
+}
+function makeChair(parent,x,y,z,rot=0){
+ const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rot;parent.add(g);
+ box(g,.75,.12,.72,M.fabric,0,.55,0);box(g,.75,.72,.12,M.fabric,0,.94,-.3);
+ cylinder(g,.07,.09,.5,M.metal,0,.25,0,12);for(let k=0;k<5;k++){const a=k*Math.PI*2/5;box(g,.52,.07,.07,M.metal,Math.cos(a)*.23,.05,Math.sin(a)*.23);}
+ return g;
+}
+function makeMicroscope(parent,x,y,z,scale=1){
+ const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(scale);parent.add(g);
+ box(g,.85,.15,.58,M.dark,0,1.12,0);box(g,.18,.62,.18,M.metal,-.22,1.48,-.08);
+ const arm=cylinder(g,.09,.12,.9,M.metal,.08,1.65,-.08,16);arm.rotation.z=-.35;
+ box(g,.22,.2,.48,M.dark,.28,1.98,-.08);cylinder(g,.105,.105,.34,M.metal,.28,2.15,-.28,16);
+ box(g,.5,.08,.48,M.oakLight,.15,1.22,.28);
+ for(let i=0;i<3;i++)cylinder(g,.035,.035,.26,M.metal,.05+i*.1,1.4,.26,12);
+ return g;
+}
 
-    <section class="content-section" id="tedavi">
-      <div class="section-heading"><p class="eyebrow">05 / TEDAVİ YAKLAŞIMLARI</p><h2>Tek bir tedavi planı herkese uymaz.</h2><p>Tedavi; kanserin biyolojik özellikleri, evresi, kişinin genel sağlık durumu ve tercihleri birlikte değerlendirilerek uzman ekip tarafından planlanır.</p></div>
-      <div class="treatment-list">
-        <div><span>01</span><section><h3>Cerrahi</h3><p>Tümörün ve gerekli görülen çevre dokuların çıkarılmasını içeren yöntemler.</p></section></div>
-        <div><span>02</span><section><h3>Radyoterapi</h3><p>Kanser hücrelerini hedeflemek için yüksek enerjili ışınların kullanılması.</p></section></div>
-        <div><span>03</span><section><h3>Kemoterapi</h3><p>Kanser hücrelerinin büyümesini veya çoğalmasını engellemeyi hedefleyen ilaç tedavileri.</p></section></div>
-        <div><span>04</span><section><h3>Hormon ve hedefe yönelik tedaviler</h3><p>Tümörün belirli biyolojik özelliklerini veya büyüme sinyallerini hedefleyen tedaviler.</p></section></div>
-        <div><span>05</span><section><h3>İmmünoterapi</h3><p>Uygun hasta ve tümör gruplarında bağışıklık sisteminin kanserle mücadelesini desteklemeyi amaçlayan yaklaşımlar.</p></section></div>
-      </div>
-    </section>
+const simulatedOutputs = {
+ "B-201-0": {summary:"Örnek eğitim verisinde canlılık göstergesi üç koşul arasında farklılaştı. Bu değerler gerçek hücre ölçümü değildir.",metrics:[["Kontrol","100%"],["Model A","76%"],["Model B","63%"]],bars:[100,76,63]},
+ "B-201-1": {summary:"Üç görüntü alanındaki model hücre nesneleri sayıldı. Zaman noktaları arasında sayım artışı gösterildi.",metrics:[["Başlangıç","126"],["Ara ölçüm","154"],["Son ölçüm","181"]],bars:[70,85,100]},
+ "B-201-2": {summary:"Eğitim görselindeki model koloniler sayıldı; gruplar arasında sayısal fark gösterildi.",metrics:[["Kontrol","42"],["Model A","27"],["Model B","19"]],bars:[100,64,45]},
+ "B-202-0": {summary:"Sanal DNA örneğinin miktar ve saflık göstergeleri raporlandı. Gerçek numune ölçümü değildir.",metrics:[["DNA miktarı","42,6 ng/µL"],["A260/A280","1,82"],["Kayıt","Kalite kaydı"]],bars:[82,91,72]},
+ "B-202-1": {summary:"Sanal RNA örneğine ait miktar ve bütünlük göstergeleri görüntülendi. Gerçek biyolojik ölçüm değildir.",metrics:[["RNA miktarı","118 ng/µL"],["Bütünlük indeksi","8,1 / 10"],["Kayıt","Kalite kaydı"]],bars:[78,81,70]},
+ "B-202-2": {summary:"Meme kanseriyle ilişkili dört belirteç için temsili göreceli ifade grafiği oluşturuldu.",metrics:[["ESR1","1,0×"],["PGR","0,8×"],["ERBB2","1,4×"],["MKI67","2,2×"]],bars:[45,36,64,100]},
+ "B-203-0": {summary:"Sanal BRCA1 dizisinde referanstan farklı bir baz işaretlendi. Klinik anlam veya patojenite çıkarımı yapılmaz.",metrics:[["Gen","BRCA1"],["Referans","C"],["Model","T"],["Yorum","Fark işaretlendi"]],bars:[100,100,70]},
+ "B-203-1": {summary:"Sanal BRCA2 dizisinde bir baz farklılığı işaretlendi. Klinik sınıflandırma değildir.",metrics:[["Gen","BRCA2"],["Referans","A"],["Model","G"],["Yorum","Fark işaretlendi"]],bars:[100,100,70]},
+ "B-203-2": {summary:"Eğitim örneğinde ERBB2 sinyal oranı görselleştirildi. HER2 klinik testi veya tanısı değildir.",metrics:[["Referans","1,0×"],["Model","2,4×"],["Kayıt","Sanal profil"]],bars:[42,100,76]},
+ "B-204-0": {summary:"Hazır eğitim lamında üç doku bölgesi işaretlendi. Görüntü histoloji terimlerini tanımaya yöneliktir.",metrics:[["Bölge 1","Bez yapısı"],["Bölge 2","Destek dokusu"],["Bölge 3","Hücresel alan"]],bars:[90,65,76]},
+ "B-204-1": {summary:"Hazır eğitim görüntüsünde ER ve PR boyanma alanları ayrı ayrı işaretlendi. Yüzdeler kurgusal örnektir.",metrics:[["ER alanı","78%"],["PR alanı","46%"],["Görüntü","Eğitim lamı"]],bars:[78,46,60]},
+ "B-204-2": {summary:"HER2 eğitim görüntüsü örnek bir boyanma görünümüyle sınıflandırıldı. Gerçek patoloji skoru değildir.",metrics:[["Örnek skor","2+"],["Görüntü","Orta düzey"],["Not","Eğitim sonucu"]],bars:[70,65,40]},
+ "B-205-0": {summary:"MCF-7 eğitim görüntüsünde hücre benzeri nesneler ve çekirdek alanları işaretlendi.",metrics:[["İşaretli nesne","134"],["Çekirdek alanı","129"],["Görüntü alanı","4"]],bars:[100,96,58]},
+ "B-205-1": {summary:"Floresan eğitim görüntüsünde işaretli sinyallerin konumu ve göreceli dağılımı hesaplandı.",metrics:[["Pozitif bölge","36"],["Görüntü alanı","5"],["Göreceli sinyal","68 a.u."]],bars:[72,55,68]},
+ "B-205-2": {summary:"Dijital eğitim görüntüsünde tümör alanı maskesi ve çekirdek işaretleri üretildi. Otomatik çıktı tanı değildir.",metrics:[["Model alanı","32%"],["İşaretli çekirdek","148"],["Model uyumu","0,91"]],bars:[32,100,91]},
+ "B-206-0": {summary:"CD8 eğitim dokusu görüntüsünde pozitif hücre işaretleri sayıldı ve dağılımı gösterildi.",metrics:[["Toplam işaret","42"],["Merkez alan","18"],["Kenar alan","24"]],bars:[100,43,57]},
+ "B-206-1": {summary:"CD4 ve FOXP3 eğitim görüntülerinde iki ayrı işaretleyici etiketlendi. Değerler temsili sayımdır.",metrics:[["CD4 işaretli","58"],["FOXP3 işaretli","17"],["Görüntü","Eğitim lamı"]],bars:[100,29,60]},
+ "B-206-2": {summary:"PD-L1 eğitim görüntüsünde işaretli alan oranı hesaplandı. Klinik skor veya tedavi yönlendirmesi değildir.",metrics:[["Model pozitif alan","12%"],["İşaretli bölgeler","3"],["Görüntü","Eğitim lamı"]],bars:[12,60,68]}
+};
 
-    <section class="research-banner" id="arastirma">
-      <div><p class="eyebrow">06 / BİLİMSEL ARAŞTIRMA</p><h2>Laboratuvardaki sorulardan bilimsel kanıta.</h2><p>Hücre göçü, çoğalma, canlılık, EMT ve metastaz gibi süreçleri; deneysel modellerin neyi gösterebildiğini ve sınırlarını birlikte inceleyelim.</p><a class="button button-light" href="laboratuvar.html">Etkileşimli alanı aç</a></div>
-      <div class="research-tags"><span>Scratch Assay</span><span>Hücre göçü</span><span>EMT</span><span>Metastaz</span><span>Hücre canlılığı</span><span>Doğal bileşikler</span></div>
-    </section>
+function getB201Control(device,key,fallback){
+ const c=(device.userData.controls||[]).find(v=>v.key===key);return c?controlDisplay(c):fallback;
+}
+function numberFromControl(device,key,fallback){
+ const raw=getB201Control(device,key,String(fallback)),n=Number(String(raw).replace(/[^0-9.]/g,""));return Number.isFinite(n)?n:fallback;
+}
+function captureB201Equipment(key,mainDevice){
+ const relevant={
+  "B-201-0":["Sınıf II biyogüvenlik kabini","CO₂ hücre kültürü inkübatörü","Ters mikroskop","Mikroplaka okuyucu"],
+  "B-201-1":["Sınıf II biyogüvenlik kabini","CO₂ hücre kültürü inkübatörü","Ters mikroskop","Masaüstü santrifüj","Otomatik hücre sayacı"],
+  "B-201-2":["Sınıf II biyogüvenlik kabini","CO₂ hücre kültürü inkübatörü","Ters mikroskop","Koloni görüntüleme ve analiz ünitesi"]
+ }[key]||[];
+ return b201InstrumentRegistry.filter(device=>device===mainDevice||relevant.includes(device.userData.deviceName)).map(device=>({
+  name:device.userData.deviceName||"Cihaz",
+  state:device.userData.deviceOn?"Açık":"Hazır / beklemede",
+  controls:(device.userData.controls||[]).map(c=>c.label+": "+controlDisplay(c)),
+  used:device===mainDevice||device.userData.deviceOn
+ }));
+}
+function sampleStandardDeviation(values){
+ if(!values||values.length<2)return 0;
+ const mean=values.reduce((a,b)=>a+b,0)/values.length;
+ return Math.sqrt(values.reduce((sum,v)=>sum+Math.pow(v-mean,2),0)/(values.length-1));
+}
+function calculateB201Output(key,device){
+ const threshold=numberFromControl(device,"threshold",50),focus=numberFromControl(device,"focus",3);
+ let output,rows=[],analysis="";
+ if(key==="B-201-0"){
+  const wavelength=numberFromControl(device,"wavelength",570),gain=numberFromControl(device,"gain",3);
+  const source=[["Kontrol",[0.94,0.97,0.96]],["Model A",[0.70,0.74,0.72]],["Model B",[0.58,0.61,0.59]]];
+  const factor=({450:.83,490:.90,520:.96,570:1,600:.92,620:.84})[wavelength]||.9,gainFactor=.8+gain*.1;
+  const replicateSets=source.map(v=>v[1].map(n=>n*factor*gainFactor));
+  const means=replicateSets.map(v=>v.reduce((a,b)=>a+b,0)/v.length),control=means[0];
+  rows=source.map((v,i)=>({sample:v[0],replicates:replicateSets[i].map(n=>n.toFixed(3)).join(" · "),mean:means[i].toFixed(3),sd:sampleStandardDeviation(replicateSets[i]).toFixed(3),relative:(means[i]/control*100).toFixed(1)+"%"}));
+  output={summary:"Sentetik eğitim veri kümesindeki üç karşılaştırma grubunun optik sinyali, seçilen okuma dalga boyu ve kazanç ayarıyla yeniden hesaplandı.",metrics:[["Okuma dalga boyu",wavelength+" nm"],["Sinyal kazancı",String(gain)],["Kontrol ortalaması",control.toFixed(3)],["Kontrol tekrarları SD",sampleStandardDeviation(replicateSets[0]).toFixed(3)],["Model A göreceli sinyal",(means[1]/control*100).toFixed(1)+"%"],["Model B göreceli sinyal",(means[2]/control*100).toFixed(1)+"%"]],chartMetrics:[["Kontrol","100%"],["Model A",(means[1]/control*100).toFixed(1)+"%"],["Model B",(means[2]/control*100).toFixed(1)+"%"]],bars:[100,means[1]/control*100,means[2]/control*100]};
+  analysis="Kontrol grubuna normalize edilmiş optik sinyal Model A ve Model B gruplarında farklıdır. Bu, yalnızca sentetik veri kümesindeki metabolik aktiviteyle ilişkili sinyal değişimini gösterir; tek başına doğrudan canlı hücre sayısı veya hücre ölümü kanıtı değildir.";
+ }else if(key==="B-201-1"){
+  const base=[38,42,46],focusFactor=1-Math.abs(focus-3)*.025,thresholdFactor=1+(50-threshold)*.003;
+  const counts=base.map(v=>Math.max(0,Math.round(v*focusFactor*thresholdFactor))),total=counts.reduce((a,b)=>a+b,0);
+  rows=counts.map((v,i)=>({sample:"Görüntü alanı "+(i+1),replicates:"Tek görüntü alanı",mean:String(v),sd:"—",relative:(v/total*100).toFixed(1)+"%"}));
+  output={summary:"Üç sentetik görüntü alanındaki model hücre nesneleri, seçilen sayım eşiği ve görüntü netliği ayarına göre yeniden sınıflandırıldı.",metrics:[["Toplam işaretli hücre",String(total)],["Alan başına ortalama",(total/3).toFixed(1)],["Alanlar arası SD",sampleStandardDeviation(counts).toFixed(1)],["Sayım eşiği",threshold+"%"],["Görüntü netliği",String(focus)+"/5"]],chartMetrics:counts.map((v,i)=>["Görüntü alanı "+(i+1),String(v)]),bars:counts.map(v=>v/Math.max(...counts)*100)};
+  analysis="Üç görüntü alanında sayım farklılıkları vardır. Eşik ve odak ayarları otomatik sınıflandırmayı etkileyebilir; kümelenmiş hücreler, odak dışı nesneler ve örnek alanının temsil gücü nedeniyle otomatik sayım kesin hücre sayısı olarak değerlendirilmemelidir.";
+ }else{
+  const colonyThreshold=numberFromControl(device,"colonyThreshold",50),minimumArea=numberFromControl(device,"minimumArea",3);
+  const base=[["Kontrol",[41,42,43]],["Model A",[26,27,28]],["Model B",[18,19,20]],],factor=1+(50-colonyThreshold)*.004,areaFactor=1+(3-minimumArea)*.035;
+  const replicateSets=base.map(v=>v[1].map(n=>Math.max(0,Math.round(n*factor*areaFactor))));
+  const values=replicateSets.map(v=>v.reduce((a,b)=>a+b,0)/v.length);
+  rows=base.map((v,i)=>({sample:v[0],replicates:replicateSets[i].join(" · "),mean:values[i].toFixed(1),sd:sampleStandardDeviation(replicateSets[i]).toFixed(2),relative:(values[i]/values[0]*100).toFixed(1)+"%"}));
+  output={summary:"Sentetik koloni görüntüsündeki nesneler, seçilen görüntü eşiği ve minimum alan ayarlarına göre yeniden sayıldı.",metrics:[["Kontrol kolonisi",String(values[0])],["Model A kolonisi",String(values[1])],["Model B kolonisi",String(values[2])],["Koloni eşiği",colonyThreshold+"%"],["Minimum alan",String(minimumArea)]],chartMetrics:base.map((v,i)=>[v[0],values[i].toFixed(1)]),bars:values.map(v=>v/Math.max(...values)*100)};
+  analysis="Kontrol ve model gruplarındaki koloni sayıları farklıdır. Eşik ve minimum alan ayarları küçük veya düşük kontrastlı nesnelerin dahil edilmesini etkiler. Koloni sayısı uzun dönem koloni oluşturma kapasitesine ilişkin bir göstergedir; kısa süreli metabolik canlılık ölçümüyle aynı biyolojik çıktıyı ölçmez.";
+ }
+ return {output:output,rows:rows,analysis:analysis,research:researchGuides[key],equipment:captureB201Equipment(key,device)};
+}
+function openB201Report(title,experiment,device,report){
+ const research=report.research||{},metrics=report.output.metrics||[];
+ reportTitle.textContent=title+" · Araştırma raporu";
+ reportSubtitle.textContent=experiment.name+" | B-201 eğitim simülasyonu | Ayarlara göre hesaplanmış sentetik veri";
+ const metricRows=metrics.map(m=>"<tr><td>"+htmlSafe(m[0])+"</td><td><b>"+htmlSafe(m[1])+"</b></td></tr>").join("");
+ const dataRows=report.rows.map(r=>"<tr><td>"+htmlSafe(r.sample)+"</td><td>"+htmlSafe(r.replicates)+"</td><td><b>"+htmlSafe(r.mean)+"</b></td><td>"+htmlSafe(r.sd||"—")+"</td><td>"+htmlSafe(r.relative)+"</td></tr>").join("");
+ const chartMetrics=report.output.chartMetrics||metrics;
+ const bars=chartMetrics.map((m,i)=>{const v=report.output.bars[i]||0;return "<div class=\"report-bar-row\"><span>"+htmlSafe(m[0])+"</span><div class=\"report-bar-track\"><div class=\"report-bar-fill\" style=\"width:"+Math.max(2,Math.min(100,v))+"%\"></div></div><strong>"+htmlSafe(m[1])+"</strong></div>";}).join("");
+ const equipment=report.equipment.map(e=>"<div class=\"report-device\"><strong>"+htmlSafe(e.name)+(e.used?" · Kullanıldı":" · Yöntemde yer alıyor")+"</strong><span>"+htmlSafe(e.state)+"</span><span>"+htmlSafe(e.controls.length?e.controls.join(" · "):"Kullanıcı ayarı yok")+"</span></div>").join("");
+ const sources=(research.sources||[]).map(v=>"<a href=\""+htmlSafe(v.url)+"\" target=\"_blank\" rel=\"noopener noreferrer\">"+htmlSafe(v.label)+"</a>").join("");
+ reportBody.innerHTML=
+  "<div class=\"report-warning\"><b>Veri kaynağı:</b> Bu oturumda kullanılan sayılar sentetik eğitim verisidir. Gerçek MCF-7 kültürü, insan örneği veya klinik ölçüm değildir. Cihaz ayarları yalnızca eğitim simülasyonunda etkilidir.</div>"+
+  "<div class=\"report-grid\"><div>"+
+   "<section class=\"report-section\"><h3>Araştırma amacı ve sorusu</h3><p>"+htmlSafe(research.aim||"")+"<br><br><b>"+htmlSafe(research.question||"")+"</b></p></section>"+
+   "<section class=\"report-section\"><h3>Örnek ve veri kökeni</h3><p>Örnek kimliği: B201-SIM-"+(device.userData.experimentIndex+1)+" · Veri türü: sentetik eğitim veri kümesi · Örnek kaynağı: özgün simülasyon verisi; gerçek biyolojik materyal kullanılmadı.</p></section>"+
+   "<section class=\"report-section\"><h3>Ham veri ve hesaplanan sonuçlar</h3><table class=\"report-table\"><thead><tr><th>Örnek / alan</th><th>Tekrar / alan bilgisi</th><th>Ortalama / sayı</th><th>SD</th><th>Göreceli dağılım</th></tr></thead><tbody>"+dataRows+"</tbody></table><div class=\"report-bars\">"+bars+"</div></section>"+
+   "<section class=\"report-section\"><h3>Ölçüm özeti</h3><table class=\"report-table\"><tbody>"+metricRows+"</tbody></table></section>"+
+  "</div><div>"+
+   "<section class=\"report-section\"><h3>Kullanılan cihazlar ve kullanıcı ayarları</h3><div class=\"report-device-list\">"+equipment+"</div></section>"+
+   "<section class=\"report-section\"><h3>Kontroller ve kalite güvencesi</h3><p>"+htmlSafe(research.controls||"")+"<br><br>Kontrol grupları ve tekrar yapısı eğitim veri kümesinde tanımlanmıştır; gerçek deney kalite kontrolünün yerine geçmez.</p></section>"+
+   "<section class=\"report-section\"><h3>Bilimsel yorum</h3><p>"+htmlSafe(report.analysis)+"<br><br>"+htmlSafe(research.interpretation||"")+"</p></section>"+
+   "<section class=\"report-section\"><h3>Sınırlılıklar ve belirsizlik</h3><p>"+htmlSafe(research.limitation||"")+"<br><br>Simülasyon modelindeki eşik, odak ve cihaz ayarları sonuçları etkileyebilir. Gerçek örneklere genellenemez.</p></section>"+
+   "<section class=\"report-section\"><h3>Bilimsel kaynaklar</h3><div class=\"report-sources\">"+sources+"</div></section>"+
+  "</div></div>";
+ researchReport.classList.add("open");resultToast.style.display="none";
+ if(document.pointerLockElement===canvas&&document.exitPointerLock)document.exitPointerLock();
+}
+function updateDeviceScreen(device,state,output){
+ const ctx=device.userData.screenContext,texture=device.userData.screenTexture,canvas=device.userData.screenCanvas;
+ if(!ctx||!texture||!canvas)return;
+ ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#142d34";ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="#9bc7b4";ctx.font="bold 22px Arial";ctx.fillText("MAMMA LAB  |  "+(device.userData.labId||""),20,34);
+ ctx.strokeStyle="#526c70";ctx.beginPath();ctx.moveTo(18,48);ctx.lineTo(494,48);ctx.stroke();
+ if(state==="done"&&output){
+  ctx.fillStyle="#e7f0e9";ctx.font="bold 25px Arial";ctx.fillText("SONUÇ HAZIR",20,82);
+  const screenMetrics=output.chartMetrics||output.metrics;
+  screenMetrics.slice(0,4).forEach((m,i)=>{const y=128+i*28;ctx.fillStyle="#c8d7d2";ctx.font="17px Arial";ctx.fillText(m[0].slice(0,22),20,y);ctx.fillStyle="#f5f6ef";ctx.textAlign="right";ctx.fillText(m[1],490,y);ctx.textAlign="left";const bar=output.bars[i]||60;ctx.fillStyle="#49676a";ctx.fillRect(20,y+6,450,5);ctx.fillStyle="#91c0a6";ctx.fillRect(20,y+6,450*Math.min(100,bar)/100,5);});
+ }else if(state==="loaded"){
+  ctx.fillStyle="#f5f6ef";ctx.font="bold 28px Arial";ctx.fillText("ÖRNEK YERLEŞTİ",20,112);
+  ctx.font="20px Arial";ctx.fillStyle="#bbd0c8";ctx.fillText("SOL TIK / E: ÖLÇÜMÜ BAŞLAT",20,160);
+  ctx.fillStyle="#91c0a6";ctx.fillRect(20,188,450,10);
+ }else{
+  ctx.fillStyle="#f5f6ef";ctx.font="bold 27px Arial";ctx.fillText("CİHAZ HAZIR",20,112);
+  ctx.font="20px Arial";ctx.fillStyle="#bbd0c8";ctx.fillText("ÖRNEĞİ YUVAYA YERLEŞTİR",20,160);
+  ctx.fillStyle="#49676a";ctx.fillRect(20,188,450,10);
 
-    <section class="discovery-bridge" aria-labelledby="bridge-title">
-      <div class="bridge-symbol" aria-hidden="true"><span>✦</span></div>
-      <div class="bridge-copy">
-        <p class="eyebrow">BİLGİDEN KEŞFE</p>
-        <h2 id="bridge-title">Peki, hücreler bu süreçte nasıl davranıyor?</h2>
-        <p>Şimdiye kadar meme dokusunu, hücrelerin kontrol mekanizmalarını ve meme kanseri araştırmalarının temel kavramlarını tanıdık. Bilim insanları bu soruları yalnızca okuyarak değil; hücrelerin hareketini, canlılığını ve birbirleriyle ilişkisini farklı deney modellerinde inceleyerek araştırır.</p>
-        <p>Bir sonraki bölümde önce hücre göçünün nasıl gözlemlendiğini görecek, ardından sanal laboratuvarda değişkenleri keşfedeceksin. Buradaki modeller öğrenmek içindir; gerçek laboratuvar sonucu veya tedavi testi değildir.</p>
-        <a class="button button-primary" href="#kesif">Sanal keşfe geç <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="bridge-steps" aria-label="Keşif adımları">
-        <div><b>01</b><span>Kavramı anla</span></div><div><b>02</b><span>Modeli gözlemle</span></div><div><b>03</b><span>Sonucu sorgula</span></div>
-      </div>
-    </section>
+ }
+ if(state==="active"){
+  ctx.fillStyle="#d9eee2";ctx.font="bold 25px Arial";ctx.fillText("CİHAZ ETKİN",20,82);
+ }
+ if(device.userData.utilityKind==="microscope"&&state!=="done"){
+  const controls=device.userData.controls||[],byKey=k=>controls.find(c=>c.key===k);
+  const magnification=byKey("magnification")?controlDisplay(byKey("magnification")):"10×";
+  const focus=byKey("focus")?byKey("focus").index:2,light=byKey("illumination")?byKey("illumination").index:2;
+  ctx.fillStyle="#172f35";ctx.fillRect(16,58,480,176);ctx.fillStyle="rgba(120,170,145,"+(.18+light*.14)+")";ctx.fillRect(16,58,480,176);
+  ctx.save();ctx.beginPath();ctx.rect(16,58,480,176);ctx.clip();ctx.filter="blur("+Math.abs(2-focus)*1.25+"px)";
+  const scale=.65+(byKey("magnification")?byKey("magnification").index:1)*.34;
+  for(let i=0;i<23;i++){const xx=42+(i*83)%430,yy=77+(i*47)%135,rr=(7+(i%4)*3)*scale;ctx.beginPath();ctx.fillStyle=i%3===0?"rgba(194,219,199,.76)":"rgba(126,176,151,.58)";ctx.arc(xx,yy,rr,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.fillStyle="rgba(42,76,73,.8)";ctx.arc(xx+rr*.12,yy-rr*.1,Math.max(2,rr*.35),0,Math.PI*2);ctx.fill();}
+  ctx.restore();ctx.filter="none";ctx.fillStyle="#eef4ef";ctx.font="bold 16px Arial";ctx.fillText("EĞİTİM GÖRÜNTÜSÜ · "+magnification,24,82);ctx.fillStyle="#c2d5cc";ctx.font="13px Arial";ctx.fillText("Odak "+(focus+1)+"/5 · Işık "+(light+1)+"/5",24,222);
+ }else if(device.userData.controls&&device.userData.controls.length&&state!=="done"){
+  ctx.fillStyle="#c3d4cc";ctx.font="15px Arial";device.userData.controls.slice(0,3).forEach((c,i)=>ctx.fillText(c.label+": "+controlDisplay(c),20,210+i*18));
+ }
+ texture.needsUpdate=true;
+}
+
+function makeMachine(parent,x,y,z,accent=0x5d8790,scale=1){
+ const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(scale);parent.add(g);
+ box(g,1.55,1.18,1.15,M.cabinet,0,.72,0);
+ box(g,1.26,.12,.95,M.white,0,1.35,0);
+ box(g,.75,.43,.06,M.dark,0,1.0,-.59);
+ const screenCanvas=document.createElement("canvas");screenCanvas.width=512;screenCanvas.height=256;
+ const screenContext=screenCanvas.getContext("2d");const screenTexture=new THREE.CanvasTexture(screenCanvas);screenTexture.colorSpace=THREE.SRGBColorSpace;
+ const screenMesh=new THREE.Mesh(new THREE.PlaneGeometry(1.02,.61),new THREE.MeshBasicMaterial({map:screenTexture,side:THREE.DoubleSide,toneMapped:false}));screenMesh.position.set(0,1.02,-.653);g.add(screenMesh);
+ box(g,.28,.09,.035,mat(accent,.35),.45,.75,-.6,false);
+ cylinder(g,.07,.07,.04,mat(0x5b9978,.35),-.47,.75,-.6,16);
+ const slot=new THREE.Group();slot.position.set(0,1.43,.05);g.add(slot);
+ const button=cylinder(g,.11,.11,.08,mat(accent,.25,.1),.52,.78,-.58,16);
+ button.userData.isDeviceButton=true;
+ g.userData.slot=slot;g.userData.button=button;g.userData.screenCanvas=screenCanvas;g.userData.screenContext=screenContext;g.userData.screenTexture=screenTexture;updateDeviceScreen(g,"idle");return g;
+}
+function addInvisibleTarget(parent,w,h,d,x,y,z,data){
+ const invisible=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
+ invisible.position.set(x,y,z);invisible.userData=data;parent.add(invisible);interactables.push(invisible);return invisible;
+}
+
+const interactables=[];
+const b201InstrumentRegistry=[];
+function controlDisplay(control){return String(control.options[control.index]);}
+function addDeviceControl(device,key,label,options,initialIndex,x,y){
+ const control={device:device,key:key,label:label,options:options,index:initialIndex,knob:null,marker:null};
+ device.userData.controls=device.userData.controls||[];device.userData.controls.push(control);
+ const z=-.685;
+ const knob=cylinder(device,.095,.095,.075,M.metal,x,y,z,24);knob.rotation.x=Math.PI/2;
+ const cap=cylinder(device,.064,.064,.045,mat(0x5b8790,.28,.22),x,y,z-.045,20);cap.rotation.x=Math.PI/2;
+ const marker=box(device,.018,.075,.018,M.white,x,y+.065,z-.075,false);
+ control.knob=cap;control.marker=marker;
+ const target=addInvisibleTarget(device,.42,.42,.34,x,y,z-.035,{action:"deviceControl",label:label});
+ target.userData.controlRef=control;
+ textPlane(device,label,.56,.14,x,y+.25,z-.02,0,"#e8eeeb","#42585d",12);
+ return control;
+}
+function registerB201Instrument(device,name,kind){
+ device.userData.labId="B-201";device.userData.deviceName=name;device.userData.utilityKind=kind||"measurement";
+ b201InstrumentRegistry.push(device);
+}
+function adjustDeviceControl(target,deltaY){
+ const control=target&&target.userData.controlRef;if(!control)return;
+ if(currentLab!=="B-201"){say("Bu kontrol yalnızca B-201 laboratuvarında kullanılabilir.");return;}
+ if(!(worn.coat&&worn.gloves&&worn.glasses)){say("Cihaz ayarlarından önce koruyucu ekipmanlarını tamamla.");return;}
+ if(control.device.userData.action==="utilityDevice"&&!control.device.userData.deviceOn){say("Önce cihazın açma düğmesine bas. Ardından ayar düğmesini tekerlekle çevir.");return;}
+ const direction=deltaY<0?1:-1;
+ control.index=clamp(control.index+direction,0,control.options.length-1);
+ if(control.knob)control.knob.rotation.z=control.index*.55;
+ if(control.marker)control.marker.rotation.z=control.index*.55;
+ updateDeviceScreen(control.device,control.device.userData.ready?"loaded":"idle");
+ say(control.label+" · "+controlDisplay(control));
+}
+const experimentProgress={};
+const completed=new Set();
+let currentFloor=1,currentLab=null,currentOffice=null,locked=false,yaw=0,pitch=0,heldObject=null,currentTarget=null;
+const worn={coat:false,gloves:false,glasses:false};
+let handReach=0,handHolding=0;
+function updateProgress(){
+ const total=completed.size;progressText.textContent=total+" / 18";panelMetricDone.textContent=total+" / 18";recordsList.innerHTML="";
+ labData.forEach(lab=>{
+  const done=lab.experiments.filter((e,i)=>completed.has(lab.id+"-"+i)).map(e=>e.name);
+  const d=document.createElement("div");d.className="records-lab";
+  const p=document.createElement("p");p.textContent=done.length?("Tamamlandı ("+done.length+"/3): "+done.join(" · ")):"Henüz deney tamamlanmadı.";
+  const strong=document.createElement("strong");strong.textContent=lab.id+" · "+lab.name;d.append(strong,p);recordsList.appendChild(d);
+ });
+}
+
+function htmlSafe(v){return String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function showScienceGuide(lab,index){
+ const detail=researchGuides[lab.id+"-"+index];if(!detail)return;
+ guideEyebrow.textContent=lab.id+" · BİLİMSEL DENEY KARTI";
+ guideTitle.textContent=lab.experiments[index].name;
+ const sources=detail.sources.map(v=>'<a href="'+htmlSafe(v.url)+'" target="_blank" rel="noopener noreferrer">'+htmlSafe(v.label)+'</a>').join("");
+ const stages=detail.stages.map(v=>"<li>"+htmlSafe(v)+"</li>").join("");
+ guideBody.innerHTML=
+  '<div class="guide-grid"><div><div class="guide-section"><h3>Deneyin amacı</h3><p>'+htmlSafe(detail.aim)+'</p></div>'+
+  '<div class="guide-section"><h3>Araştırma sorusu</h3><p>'+htmlSafe(detail.question)+'</p></div>'+
+  '<div class="guide-section"><h3>Bilimsel prensip</h3><p>'+htmlSafe(detail.principle)+'</p></div>'+
+  '<div class="guide-section"><h3>Sanal deney akışı</h3><ol class="guide-stages">'+stages+'</ol></div></div>'+
+  '<div>'+(detail.image?'<img class="guide-image" src="'+htmlSafe(detail.image)+'" alt="'+htmlSafe(lab.id+" yayımlanmış araştırma görseli")+'">':guideSchematicSvg(lab.id+"-"+index,lab.experiments[index].name))+'<div class="guide-caption">'+htmlSafe(detail.imageCaption)+' '+htmlSafe(detail.figureCredit||"")+' Kaynak yayına gitmek için aşağıdaki bağlantıları kullan.</div>'+
+  '<div class="guide-section"><h3>Kontroller ve kalite</h3><p>'+htmlSafe(detail.controls)+'</p></div>'+
+  '<div class="guide-section"><h3>Ölçülen çıktılar</h3><p>'+htmlSafe(detail.readout)+'</p></div></div></div>'+
+  '<div class="guide-section"><h3>Sonuç nasıl yorumlanır?</h3><p>'+htmlSafe(detail.interpretation)+'</p></div>'+
+  '<div class="guide-section"><h3>Sınırlılıklar</h3><p>'+htmlSafe(detail.limitation)+'</p></div>'+
+  '<div class="guide-section"><h3>Güvenilir kaynaklar ve görsel atıfları</h3><div class="guide-links">'+sources+'</div></div>';
+ scienceGuide.style.display="block";resultToast.style.display="none";
+ const img=guideBody.querySelector("img");img.addEventListener("error",()=>{img.style.display="none";});
+}
+function hideScienceGuide(){scienceGuide.style.display="none";}
+
+function updatePanel(){
+ if(currentLab){
+  const lab=labData.find(v=>v.id===currentLab);panelEyebrow.textContent="BİRİNCİ KAT · "+lab.id;panelTitle.textContent=lab.name;panelDesc.textContent="Önce koruyucu ekipmanını tamamla. Cihaz ayarlarını ilgili düğmeye bakıp fare tekerleğini çevirerek yap. Deney sonuçları büyük araştırma raporunda açılır.";
+  panelMetricLabs.textContent="1 aktif oda";panelMetricExperiments.textContent="3 deney";
+  const ul=document.getElementById("panelExperiments");ul.innerHTML="";
+  lab.experiments.forEach((e,i)=>{
+   const key=lab.id+"-"+i,detail=researchGuides[key],li=document.createElement("li");
+   const title=document.createElement("div");title.className="experiment-title";title.textContent=(completed.has(key)?"✓ ":"")+e.name;
+   const question=document.createElement("div");question.className="experiment-question";question.textContent=detail?detail.question:"Deneyin bilimsel açıklaması.";
+   const button=document.createElement("button");button.type="button";button.className="experiment-guide-button";button.textContent="Bilimsel kartı aç";
+   button.addEventListener("click",()=>showScienceGuide(lab,i));
+   li.append(title,question,button);ul.appendChild(li);
+  });
+ }else if(currentOffice){
+  panelEyebrow.textContent="BİRİNCİ KAT · YÖNETİM";panelTitle.textContent=currentOffice.name;panelDesc.textContent=currentOffice.desc;
+  panelMetricLabs.textContent="Yönetim alanı";panelMetricExperiments.textContent="—";document.getElementById("panelExperiments").innerHTML="";
+ }else{
+  panelEyebrow.textContent="KAT "+currentFloor+" · "+(currentFloor===1?"ARAŞTIRMA ALANI":"AKADEMİK ALAN");
+  panelTitle.textContent=currentFloor===0?"Karşılama ve botanik atriyum":currentFloor===1?"Hücre ve moleküler araştırmalar":currentFloor===2?"İlaç ve akademik araştırmalar":"İleri araştırma ve analiz";
+  panelDesc.textContent=currentFloor===1?"Altı meme kanseri laboratuvarı, 18 deney istasyonu; müdürlük, yönetim toplantı salonu ve ortak alanlar.":currentFloor===0?"Dört kat boyunca yükselen cam botanik bahçesi, su perdesi, mermer dolaşım alanı ve karşılama salonu.":currentFloor===2?"İlaç araştırmaları için altı laboratuvar, bilimsel kütüphane ve akademik toplantı alanları.": "Altı ileri araştırma ve analiz laboratuvarı. Bu kattaki deney içerikleri sonraki tasarım aşamasında eklenecek.";
+  panelMetricLabs.textContent=currentFloor===1?"6 aktif oda":currentFloor===0?"—":"6 birim";panelMetricExperiments.textContent=currentFloor===1?"18 deney":"Hazırlanıyor";document.getElementById("panelExperiments").innerHTML="";
+ }
+ updateProgress();
+}
+function setFloor(n){
+ if(heldObject){camera.remove(heldObject);heldObject=null;handHolding=0;handReach=0;}
+ if(currentLab||currentOffice){currentLab=null;currentOffice=null;}
+ currentFloor=clamp(n,0,3);camera.position.set(0,levels[currentFloor]+1.68,19);yaw=0;pitch=0;camera.rotation.set(0,0,0);
+ updatePanel();statusText.textContent=["Zemin kat","Birinci kat · Koridor","İkinci kat","Üçüncü kat"][currentFloor];
+ say(["Zemin kata geçildi","Birinci kata geçildi","İkinci kata geçildi","Üçüncü kata geçildi"][currentFloor]);
+}
+const staffActors=[];
+function person(x,y,z,shirt,rot=0){
+ const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rot;scene.add(g);
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.24,.66,4,8),shirt);torso.position.y=1.22;g.add(torso);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),M.skin);head.position.y=1.9;g.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.175,10,8),M.hair);hair.scale.set(1,.55,1);hair.position.y=2.0;g.add(hair);
+ const arms=[];
+ for(const sign of [-1,1]){
+  const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.48,4,7),shirt);arm.position.set(sign*.31,1.25,0);arm.rotation.z=sign*.16;g.add(arm);arms.push(arm);
+  const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.55,4,7),M.dark);leg.position.set(sign*.13,.48,0);g.add(leg);
+ }
+ g.userData.staffArms=arms;g.userData.staffHead=head;g.userData.staffPhase=(x*.17+z*.11);g.userData.staffBaseY=y;g.userData.activity="idle";
+ staffActors.push(g);return g;
+}
+person(-2,0,-14,mat(0x657d7b),Math.PI);person(3,0,-14,mat(0x8c7561),-.4);person(-16,levels[1],4,mat(0x667d86),Math.PI/2);person(16,levels[1],-4,mat(0x78856e),-Math.PI/2);
+
+/* A small, distributed research team gives the six active laboratories a lived-in scale. */
+labData.forEach((lab,i)=>{
+ const worker=person(lab.side*35.1,levels[1],lab.z+(i%2?1.35:-1.35),M.coat,lab.side>0?-Math.PI/2:Math.PI/2);
+ worker.scale.setScalar(.96);worker.userData.activity=lab.id==="B-201"?"culture":lab.id==="B-205"?"imaging":"research";
+});
+/* A few additional visitors and researchers in shared circulation areas. */
+person(-10,0,13,mat(0x71818a,.78),.5);
+person(10,0,17,mat(0x88745f,.82),-.6);
+person(-9,levels[2],-13.5,M.coat,.25);
+person(8,levels[2],-13.0,mat(0x657d7b,.78),-.35);
+person(12,levels[3],2.0,M.coat,Math.PI);
 
 
+bootStage="Birinci katın laboratuvar odaları kuruluyor";
+// First floor: three laboratories on each side of the atrium, with a separate management wing.
+const floorY=levels[1];
+function makeLabShell(lab){
+ const side=lab.side,zc=lab.z,cx=side*27.2,y=floorY,w=25.8,d=18.2,doorX=side*14.0;
+ // side and end walls create a dedicated room; the entrance wall has a clear glass doorway.
+ box(scene,.22,3.95,d,M.wall,side*40.1,y+2.0,zc);
+ box(scene,w,3.95,.22,M.wall,cx,y+2.0,zc-d/2);
+ box(scene,w,3.95,.22,M.wall,cx,y+2.0,zc+d/2);
+ box(scene,.22,3.95,7.6,M.wall,doorX,y+2.0,zc-5.3);
+ box(scene,.22,3.95,7.6,M.wall,doorX,y+2.0,zc+5.3);
+ // doorway frame and open sliding glass panels
+ box(scene,.18,3.2,.16,M.metal,doorX,y+1.6,zc-1.42);
+ box(scene,.18,3.2,.16,M.metal,doorX,y+1.6,zc+1.42);
+ box(scene,.18,.16,2.95,M.metal,doorX,y+3.22,zc);
+ box(scene,.08,2.75,.38,M.glass,doorX,y+1.38,zc-1.18,false);
+ box(scene,.08,2.75,.38,M.glass,doorX,y+1.38,zc+1.18,false);
+ textPlane(scene,lab.id+"  |  "+lab.name,4.8,.92,doorX-side*.23,y+3.72,zc,-side*Math.PI/2,"#293f47","#f7f8f3",23);
+ const trigger=new THREE.Mesh(new THREE.BoxGeometry(.9,2.9,3.0),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+ trigger.position.set(doorX-side*.15,y+1.4,zc);trigger.userData={action:"labDoor",labId:lab.id};scene.add(trigger);interactables.push(trigger);
+}
+labData.forEach(makeLabShell);
+
+// First floor management rooms along the north gallery.
+const offices=[
+ {id:"director",name:"Enstitü Müdürü Odası",x:-6.5,desc:"Müdür çalışma odası, kitaplık, görüşme masası ve atriyuma bakan cam cephe."},
+ {id:"deputy",name:"Müdür Yardımcısı Odası",x:0,desc:"Müdür yardımcısının çalışma alanı ve küçük görüşme bölümü."},
+ {id:"board",name:"Yönetim Toplantı Salonu",x:6.5,desc:"Yönetim kurulu için geniş toplantı masası, ekran ve ortak karar alanı."}
+];
+function makeOffice(office){
+ const x=office.x,z0=-22.0,y=floorY,w=5.8,d=12.5;
+ box(scene,.2,3.95,d,M.wall,x-w/2,y+2,z0);
+ box(scene,.2,3.95,d,M.wall,x+w/2,y+2,z0);
+ box(scene,w,3.95,.2,M.wall,x,y+2,z0-d/2);
+ box(scene,(w-1.7)/2,3.95,.2,M.wall,x-(w+1.7)/4,y+2,z0+d/2);
+ box(scene,(w-1.7)/2,3.95,.2,M.wall,x+(w+1.7)/4,y+2,z0+d/2);
+ box(scene,.16,3.1,.16,M.metal,x-.87,y+1.55,z0+d/2);
+ box(scene,.16,3.1,.16,M.metal,x+.87,y+1.55,z0+d/2);
+ textPlane(scene,office.name,4.1,.72,x,y+3.65,z0+d/2+.08,0,"#293f47","#f7f8f3",22);
+ const trigger=new THREE.Mesh(new THREE.BoxGeometry(1.7,2.7,.7),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+ trigger.position.set(x,y+1.4,z0+d/2-.15);trigger.userData={action:"officeDoor",officeId:office.id};scene.add(trigger);interactables.push(trigger);
+ if(office.id==="board"){
+  const table=box(scene,4.2,.18,1.55,M.oak,x,y+1.08,z0-.8);
+  for(let i=0;i<4;i++){makeChair(scene,x-2.35+i*1.55,y,z0-2.05,0);makeChair(scene,x-2.35+i*1.55,y,z0+.3,Math.PI);}
+  box(scene,3.2,1.5,.12,M.dark,x,y+2.2,z0-5.6);textPlane(scene,"YÖNETİM KURULU",2.6,.4,x,y+2.1,z0-5.5,0,"#40545b","#f7f8f3",22);
+ }else{
+  makeDesk(scene,x,y,z0-2.5,2.45,1.15);makeChair(scene,x,y,z0-4.0,0);
+  box(scene,1.6,2.2,.42,M.oak,x-1.9,y+1.1,z0-5.4);
+  for(let k=0;k<4;k++)box(scene,1.4,.04,.34,M.oakLight,x-1.9,y+.45+k*.48,z0-5.15);
+  box(scene,1.05,.7,.75,M.fabric,x+1.6,y+.38,z0-.2);
+  box(scene,.08,2.1,.06,M.metal,x+2.2,y+1.1,z0-5.2);
+ }
+}
+offices.forEach(makeOffice);
+
+bootStage="Deney istasyonları ve hazırlık masaları kuruluyor";
+// Lab rooms are furnished with three individual physical experiment stations and a PPE preparation table.
+function makePreparationTable(lab){
+ const side=lab.side,zc=lab.z,x=side*18.4,y=floorY;
+ makeDesk(scene,x,y,zc,3.25,1.55);
+ textPlane(scene,"HAZIRLIK MASASI",2.5,.46,x,y+2.05,zc-0.82,0,"#40545b","#f7f8f3",22);
+ // Folded lab coat on a small stand.
+ const coat=new THREE.Group();coat.position.set(x-.78,y+1.28,zc-.16);scene.add(coat);
+ box(coat,.55,.62,.15,M.coat,0,.12,0);box(coat,.18,.46,.14,M.coat,-.35,.1,0);box(coat,.18,.46,.14,M.coat,.35,.1,0);
+ box(coat,.18,.18,.17,M.oakLight,0,.46,.02);
+ coat.userData={action:"gear",gearType:"coat",label:"Laboratuvar önlüğü"};interactables.push(coat);
+ // Pair of light-blue gloves.
+ const gloves=new THREE.Group();gloves.position.set(x, y+1.27, zc-.18);scene.add(gloves);
+ for(let s of [-1,1]){box(gloves,.22,.11,.15,M.glove,s*.16,0,0);for(let f=0;f<4;f++)cylinder(gloves,.025,.025,.18,M.glove,s*.16+(f-1.5)*.045,.12,.02,8);box(gloves,.12,.08,.12,M.glove,s*.16-.09,-.02,.02);}
+ gloves.userData={action:"gear",gearType:"gloves",label:"Eldiven"};interactables.push(gloves);
+ // Protective glasses, represented as a compact physical frame.
+ const glasses=new THREE.Group();glasses.position.set(x+.78,y+1.28,zc-.16);scene.add(glasses);
+ const frameMat=mat(0x415862,.25,.45),lensMat=new THREE.MeshPhysicalMaterial({color:0xb5d9df,transparent:true,opacity:.2,roughness:.1,metalness:.08});
+ for(const s of [-1,1]){const ring=new THREE.Mesh(new THREE.TorusGeometry(.17,.025,8,24),frameMat);ring.position.set(s*.2,0,0);glasses.add(ring);const lens=new THREE.Mesh(new THREE.CircleGeometry(.14,24),lensMat);lens.position.set(s*.2,0,.01);glasses.add(lens);}
+ box(glasses,.12,.04,.05,frameMat,0,0,0);
+ glasses.userData={action:"gear",gearType:"glasses",label:"Koruyucu gözlük"};interactables.push(glasses);
+ textPlane(scene,"ÖNLÜK  ·  ELDİVEN  ·  GÖZLÜK",3.3,.46,x,y+2.42,zc-.65,0,"#40545b","#f7f8f3",18);
+}
+function makeSample(parent,x,y,z,index){
+ const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);
+ const colors=[0x7aa6b4,0x83a38b,0xc49a69,0x9b8ab0,0x8dabb0,0xb38d88];
+ const color=mat(colors[index%colors.length],.32,.06);
+ if(index%3===0){
+  cylinder(g,.19,.18,.28,M.white,0,.1,0,24);cylinder(g,.14,.15,.24,color,0,.34,0,24);cylinder(g,.155,.155,.11,M.dark,0,.52,0,24);
+ }else if(index%3===1){
+  box(g,.56,.08,.82,M.white,0,.06,0);box(g,.48,.035,.72,color,0,.12,0);
+  for(let k=0;k<9;k++)sphere(g,.045,.025,.045,M.leaf[k%M.leaf.length],-.18+(k%3)*.18,.17,-.22+Math.floor(k/3)*.2);
+ }else{
+  box(g,.7,.055,.95,M.glass,0,.06,0,false);box(g,.38,.04,.55,color,0,.1,0,false);
+  for(let k=0;k<6;k++)sphere(g,.035,.03,.035,M.dark,-.2+(k%3)*.2,.14,-.16+Math.floor(k/3)*.22);
+ }
+ g.userData={action:"sample",experimentIndex:index};interactables.push(g);return g;
+}
+function makeWorkstation(lab,experiment,index){
+ const side=lab.side,zc=lab.z,stationZ=zc-5.0+index*5.0,x=side*29.8,y=floorY;
+ const g=new THREE.Group();g.position.set(x,y,stationZ);scene.add(g);
+ // A generous bench with drawers and a light stone surface.
+ box(g,3.35,.15,2.35,M.white,0,1.0,0);box(g,3.38,.08,2.38,M.oakLight,0,1.11,0);
+ box(g,3.0,.72,2.0,M.cabinet,0,.47,0);for(let s of [-1,1]){box(g,.035,.52,.04,M.metal,s*1.0,.47,-.88);box(g,.035,.52,.04,M.metal,s*1.0,.47,.88);}
+ const machine=makeMachine(g,.18,0,-.12,index===0?0x5b8792:index===1?0x71936f:0x987b59,1.0);
+ machine.rotation.y=side*Math.PI/2;
+
+ machine.userData.action="device";machine.userData.labId=lab.id;machine.userData.experimentIndex=index;machine.userData.experiment=experiment;machine.userData.slot=machine.userData.slot;
+ if(lab.id==="B-201"){
+  const names=["Mikroplaka okuyucu","Otomatik hücre sayacı","Koloni görüntüleme ve analiz ünitesi"];
+  machine.userData.deviceName=names[index];
+  if(index===0){
+   box(machine,.92,.055,.72,M.white,0,1.46,.08);box(machine,.84,.028,.64,M.glass,0,1.50,.08,false);
+   const plateGrid=new THREE.Group();plateGrid.position.set(-.39,1.525,-.22);machine.add(plateGrid);
+   for(let row=0;row<8;row++)for(let col=0;col<12;col++){
+    cylinder(plateGrid,.022,.022,.012,mat(0x9bb8ad,.35),col*.071,row*.001,row*.071,10);
+   }
+   addDeviceControl(machine,"wavelength","Okuma dalga boyu",["450 nm","490 nm","520 nm","570 nm","600 nm","620 nm"],3,.57,.77);
+   addDeviceControl(machine,"gain","Sinyal kazancı",["1","2","3","4","5"],2,-.57,.77);
+  }else if(index===1){
+   box(machine,.64,.10,.68,M.white,0,1.46,.08);box(machine,.52,.025,.55,M.glass,0,1.52,.08,false);
+   cylinder(machine,.13,.13,.08,M.metal,0,1.59,.08,20);
+   addDeviceControl(machine,"threshold","Sayım eşiği",["25%","30%","35%","40%","45%","50%","55%","60%","65%","70%","75%"],5,.57,.77);
+   addDeviceControl(machine,"focus","Görüntü netliği",["1","2","3","4","5"],2,-.57,.77);
+  }else{
+   box(machine,.98,.055,.78,M.glass,0,1.47,.08,false);box(machine,.82,.045,.62,M.white,0,1.51,.08);
+   addDeviceControl(machine,"colonyThreshold","Koloni eşik değeri",["20%","25%","30%","35%","40%","45%","50%","55%","60%","65%","70%","75%","80%"],6,.57,.77);
+   addDeviceControl(machine,"minimumArea","En küçük alan",["1","2","3","4","5"],2,-.57,.77);
+  }
+  registerB201Instrument(machine,names[index],"measurement");
+  updateDeviceScreen(machine,"idle");
+ }
+ interactables.push(machine);
+ const sample=makeSample(g,-side*1.1,1.2,.62,index+lab.id.charCodeAt(4));
+ sample.userData.labId=lab.id;sample.userData.experimentIndex=index;sample.position.set(-side*1.1,1.2,.62);
+ textPlane(g,"DENEY "+String(index+1).padStart(2,"0"),1.6,.3,0,2.0,-.95,0,"#344a51","#f6f7f1",20);
+ textPlane(g,experiment.name,2.8,.46,0,2.38,-.95,0,"#405b62","#f7f8f3",15);
+ // A small printout panel becomes visible when the station is completed.
+ const print=new THREE.Group();print.position.set(0,1.22,.82);g.add(print);print.visible=false;machine.userData.printout=print;
+ box(print,.68,.035,.9,M.white,0,0,0,false);
+ machine.userData.stationRoot=g;machine.userData.sample=sample;machine.userData.localLab=lab.id;
+ // Microscope-like details where they fit the experiment.
+ if(lab.id==="B-204"||lab.id==="B-205"||lab.id==="B-206")makeMicroscope(g,.93,0,.18,.58);
+ // Visible control button at the front of the device, target resolves to machine group.
+ const button=machine.userData.button;button.userData.parentDevice=machine;
+ return {group:g,machine,sample};
+}
 
 
-      <section class="content-section mini-lab-section" id="deneyler">
-        <div class="section-heading">
-          <p class="eyebrow">07 / SANAL LABORATUVAR — 9 MİNİ ETKİLEŞİMLİ ETKİNLİK</p>
-          <h2>Bir soruyu değiştir, modelin nasıl yanıt verdiğini gözlemle.</h2>
-          <p>Bu laboratuvarda birbirinden farklı dokuz mini etkileşimli öğrenme etkinliği bulunur. Kaydırıcılar yalnızca eğitim amaçlı, varsayımsal modelleri değiştirir; gerçek hücre, hasta veya laboratuvar verisi değildir.</p>
-        </div>
-        <div class="lab-guide">
-          <h3>Bu laboratuvarı nasıl kullanacaksın?</h3>
-          <div class="lab-guide-steps">
-            <div><b>1</b><strong>Önce soruyu oku</strong><span>Her kartın hangi bilimsel kavramı anlattığını öğren.</span></div>
-            <div><b>2</b><strong>Kaydırıcıyı değiştir</strong><span>Bir seferde tek değişkeni değiştir ve grafiği izle.</span></div>
-            <div><b>3</b><strong>Açıklamayı yorumla</strong><span>Sonucun ne anlattığını ve modelin sınırını oku.</span></div>
-          </div>
-          <p><strong>Küçük sözlük:</strong> <em>Kontrol grubu</em>, karşılaştırma için kullanılan temel gruptur. <em>Canlılık</em>, hücrelerin canlı kalma durumunu anlatır. <em>Göç</em>, hücrelerin yer değiştirmesidir.</p>
-        </div>
-        <div class="lab-grid distinct-labs">
-          <article class="lab-card">
-            <div class="lab-card-head"><span class="lab-index">DENEY 02</span><span class="lab-tag">Hücre döngüsü keşfi</span></div>
-            <h3>Hücre döngüsünün evrelerini keşfet</h3>
-            <p>Bir evreye tıkla; o aşamada hücrede neler olduğunu öğren.</p>
-            <div class="cycle-buttons"><button type="button" class="cycle-step active" data-phase="g1">G1</button><button type="button" class="cycle-step" data-phase="s">S</button><button type="button" class="cycle-step" data-phase="g2">G2</button><button type="button" class="cycle-step" data-phase="m">M</button></div>
-            <div class="cycle-visual" id="cycleVisual"><span>G1</span></div>
-            <p class="lab-explain" id="cycleExplain" aria-live="polite">G1: Hücre büyür ve normal işlevlerini sürdürür.</p>
-          </article>
-          <article class="lab-card">
-            <div class="lab-card-head"><span class="lab-index">DENEY 03</span><span class="lab-tag">Kanıtı sınıflandır</span></div>
-            <h3>Bir araştırma neyi kanıtlayabilir?</h3>
-            <p>Kanıt düzeyini seç; neleri gösterebildiğini ve sınırını öğren.</p>
-            <div class="evidence-choice"><button type="button" class="evidence-option" data-evidence="cell">Hücre kültürü</button><button type="button" class="evidence-option" data-evidence="animal">Hayvan modeli</button><button type="button" class="evidence-option" data-evidence="human">İnsan araştırması</button></div>
-            <p class="lab-explain" id="evidenceExplain" aria-live="polite">Bir kanıt düzeyi seç.</p>
-          </article>
-          <article class="lab-card">
-            <div class="lab-card-head"><span class="lab-index">DENEY 04</span><span class="lab-tag">Veri okuryazarlığı</span></div>
-            <h3>Örnek grafiği yorumla</h3>
-            <p>Grafikteki grupları karşılaştır. Sayılar yalnızca grafik okuma alıştırmasıdır.</p>
-            <div class="data-bars"><div><span>Kontrol</span><i><b style="width:80%"></b></i><strong>80</strong></div><div><span>Örnek A</span><i><b style="width:55%"></b></i><strong>55</strong></div><div><span>Örnek B</span><i><b style="width:70%"></b></i><strong>70</strong></div></div>
-            <label for="graphQuestion">En yüksek değer hangi grupta?</label>
-            <select id="graphQuestion"><option value="">Yanıt seç</option><option value="control">Kontrol</option><option value="a">Örnek A</option><option value="b">Örnek B</option></select>
-            <p class="lab-explain" id="graphFeedback" aria-live="polite">Yanıtını seç.</p>
-          </article>
-        </div>
+labData.forEach(lab=>{
+ makePreparationTable(lab);
+ lab.stations=lab.experiments.map((experiment,index)=>makeWorkstation(lab,experiment,index));
+});
+function makeB201UtilityDevice(name,x,y,z,scale,kind,accent,detail){
+ const device=makeMachine(scene,x,y,z,accent,scale);device.rotation.y=-Math.PI/2;
+ device.userData.action="utilityDevice";device.userData.deviceOn=false;device.userData.utilityKind=kind;device.userData.deviceName=name;
+ if(detail==="biosafety"){
+  box(device,1.18,.50,.045,M.glass,0,1.52,-.67,false);
+  box(device,1.28,.08,.12,M.metal,0,1.20,-.69);
+  box(device,1.34,.09,.10,M.white,0,.18,.40);
+ }else if(detail==="incubator"){
+  box(device,1.02,.62,.045,M.glass,0,1.48,-.67,false);
+  box(device,.07,.54,.08,M.metal,.48,1.48,-.72);
+  box(device,1.1,.06,.06,M.metal,0,1.10,-.70);
+ }else if(detail==="centrifuge"){
+  cylinder(device,.36,.38,.10,M.dark,0,1.43,.08,32);
+  cylinder(device,.28,.28,.06,M.glass,0,1.51,.08,32);
+  for(let k=0;k<8;k++){const a=k*Math.PI/4;cylinder(device,.035,.04,.22,M.white,Math.cos(a)*.19,1.62,.08+Math.sin(a)*.19,10);}
+ }
+ if(kind==="microscope"){
+  addDeviceControl(device,"magnification","Büyütme",["4×","10×","20×","40×"],1,.56,.77);
+  addDeviceControl(device,"focus","Odak",["1","2","3","4","5"],2,-.56,.77);
+  addDeviceControl(device,"illumination","Işık",["1","2","3","4","5"],2,0,.68);
+ }else if(kind==="biosafety"){
+  addDeviceControl(device,"airflow","Hava akışı",["Bekleme","Düşük","Dengeli","Yüksek"],2,.56,.77);
+  addDeviceControl(device,"sash","Ön cam konumu",["Kapalı","Düşük","Orta","Çalışma"],2,-.56,.77);
+ }else if(kind==="incubator"){
+  addDeviceControl(device,"environment","Sanal ortam",["Düşük","Orta-düşük","Dengeli","Orta-yüksek","Yüksek"],2,.56,.77);
+  addDeviceControl(device,"stability","Kararlılık",["1","2","3","4","5"],2,-.56,.77);
+ }else if(kind==="centrifuge"){
+  addDeviceControl(device,"relativeSpeed","Göreli hız",["1","2","3","4","5"],2,.56,.77);
+  addDeviceControl(device,"duration","Zaman ölçeği",["1","2","3","4","5"],2,-.56,.77);
+ }
+ registerB201Instrument(device,name,kind);interactables.push(device);updateDeviceScreen(device,"idle");
+ return device;
+}
+/* A dedicated optical microscope and control console share one uncluttered bench. */
+makeDesk(scene,-22.0,floorY,-14.0,3.7,1.65);
+const opticalScope=makeMicroscope(scene,-22.8,floorY,-14.0,.82);opticalScope.rotation.y=-Math.PI/2;
 
-        <div class="lab-grid extra-labs">
-          <article class="lab-card">
-            <div class="lab-card-head"><span class="lab-index">DENEY 06</span><span class="lab-tag">Hücreyi tanı</span></div>
-            <h3>Hücrenin bölümünü keşfet</h3>
-            <p>Bir hücre bölümünü seç ve temel görevini öğren.</p>
-            <div class="cell-part-buttons"><button type="button" data-part="nucleus">Çekirdek</button><button type="button" data-part="membrane">Hücre zarı</button><button type="button" data-part="mitochondria">Mitokondri</button></div>
-            <div class="cell-part-visual" id="cellPartVisual"><span>●</span></div>
-            <p class="lab-explain" id="cellPartExplain" aria-live="polite">Çekirdek: Hücrenin DNA'sının büyük bölümü burada bulunur.</p>
-          </article>
-          <article class="lab-card">
-            <div class="lab-card-head"><span class="lab-index">DENEY 07</span><span class="lab-tag">Deney tasarımı</span></div>
-            <h3>Adil karşılaştırmayı kur</h3>
-            <p>İki grubu karşılaştırırken hangi yaklaşım daha güvenilirdir?</p>
-            <div class="design-choices"><button type="button" data-design="one">Aynı anda birçok koşulu değiştirmek</button><button type="button" data-design="two">Tek değişkeni değiştirmek, diğerlerini sabit tutmak</button></div>
-            <p class="lab-explain" id="designExplain" aria-live="polite">Bir yanıt seç.</p>
-          </article>
-          <article class="lab-card">
-            <div class="lab-card-head"><span class="lab-index">DENEY 08</span><span class="lab-tag">Hücre hareketi</span></div>
-            <h3>Hareket yönünü incele</h3>
-            <p>Şematik alanda yön seç; hücrelerin konum göstergesinin nasıl değiştiğini izle.</p>
-            <div class="direction-controls"><button type="button" data-direction="left">← Sol</button><button type="button" data-direction="center">Merkez</button><button type="button" data-direction="right">Sağ →</button></div>
-            <div class="direction-track"><span id="directionCell"></span></div>
-            <p class="lab-explain" id="directionExplain" aria-live="polite">Hücre konumu başlangıçta merkezde gösterilir. Bu yalnızca yön kavramını anlatan şemadır.</p>
-          </article>
-          <article class="lab-card">
-            <div class="lab-card-head"><span class="lab-index">DENEY 09</span><span class="lab-tag">Bilimsel yorum</span></div>
-            <h3>Sonuçtan ne çıkarabiliriz?</h3>
-            <p>Bir hücre kültürü çalışmasında gözlenen değişim insanlarda tedavi etkisini kanıtlar mı?</p>
-            <div class="inference-choices"><button type="button" data-inference="yes">Evet, doğrudan kanıtlar</button><button type="button" data-inference="no">Hayır, tek başına kanıtlamaz</button></div>
-            <p class="lab-explain" id="inferenceExplain" aria-live="polite">Bir yanıt seç.</p>
-          </article>
-        </div>
-
-          <article class="lab-card">
-            <div class="lab-card-head"><span class="lab-index">DENEY 10</span><span class="lab-tag">Kontrol grubu</span></div>
-            <h3>Kontrol grubu neden gerekir?</h3>
-            <p>Bir araştırmada karşılaştırma yapmayı sağlayan temel grup hangisidir?</p>
-            <div class="inference-choices"><button type="button" data-control-answer="test">Yalnızca uygulama yapılan grup</button><button type="button" data-control-answer="control">Karşılaştırma için temel koşulda tutulan grup</button></div>
-            <p class="lab-explain" id="controlAnswerExplain" aria-live="polite">Bir yanıt seç.</p>
-          </article>
-          <article class="lab-card">
-            <div class="lab-card-head"><span class="lab-index">DENEY 11</span><span class="lab-tag">Belirsizlik</span></div>
-            <h3>Tek ölçüm yeterli mi?</h3>
-            <p>Bir deneyde yalnızca tek ölçüm yapıldıysa sonuç hakkında ne söylemek daha doğrudur?</p>
-            <div class="inference-choices"><button type="button" data-repeat-answer="yes">Sonuç kesinleşmiştir</button><button type="button" data-repeat-answer="no">Tekrarlar ve değişkenlik incelenmelidir</button></div>
-            <p class="lab-explain" id="repeatAnswerExplain" aria-live="polite">Bir yanıt seç.</p>
-          </article>
-        <div class="lab-principle"><strong>Bu deneylerden ne öğrenmelisin?</strong><p>Bir koşulda hücrelerin daha az hareket etmesi, tek başına o koşulun göçü özel olarak engellediğini göstermez. Hücre sayısı veya canlılığı da değişmiş olabilir. Bilim insanları bu nedenle farklı ölçümleri ve kontrol gruplarını birlikte değerlendirir.</p></div>
-      </section>
+const scopeConsole=makeB201UtilityDevice("Ters mikroskop",-21.0,floorY+1.08,-14.0,.72,"microscope",0x5b8792,"none");
+box(scopeConsole,.86,.08,.64,M.white,0,1.44,.10);
+/* The microscope's real visible adjustment knobs carry the same interactive controls as its display console. */
+function mirrorMicroscopeControl(control,x,y,z){
+ cylinder(opticalScope,.075,.075,.085,M.metal,x,y,z,22);
+ const target=addInvisibleTarget(opticalScope,.42,.42,.34,x,y,z-.035,{action:"deviceControl",label:control.label});
+ target.userData.controlRef=control;
+}
+mirrorMicroscopeControl(scopeConsole.userData.controls.find(c=>c.key==="magnification"),.20,1.40,.28);
+mirrorMicroscopeControl(scopeConsole.userData.controls.find(c=>c.key==="focus"),-.42,1.54,-.10);
+mirrorMicroscopeControl(scopeConsole.userData.controls.find(c=>c.key==="illumination"),.39,1.18,.30);
+/* Supporting equipment sits around the room perimeter, keeping the central aisle open. */
+const bsc=makeB201UtilityDevice("Sınıf II biyogüvenlik kabini",-36.5,floorY,-25.6,1.32,"biosafety",0x6d9588,"biosafety");
+const incubator=makeB201UtilityDevice("CO₂ hücre kültürü inkübatörü",-36.5,floorY,-15.1,1.24,"incubator",0x81979a,"incubator");
+makeDesk(scene,-22.3,floorY,-28.2,3.2,1.55);
+const centrifuge=makeB201UtilityDevice("Masaüstü santrifüj",-22.3,floorY+1.08,-28.2,.82,"centrifuge",0x987f62,"centrifuge");
+textPlane(scene,"MİKROSKOPİ ALANI",3.0,.38,-22.0,floorY+2.55,-12.9,0,"#edf1ed","#52666a",16);
+textPlane(scene,"SANTRİFÜJ ALANI",2.8,.38,-22.3,floorY+2.55,-29.1,0,"#edf1ed","#52666a",16);
+textPlane(scene,"HÜCRE KÜLTÜRÜ",3.0,.38,-36.5,floorY+3.15,-13.0,Math.PI/2,"#edf1ed","#52666a",16);
+textPlane(scene,"ÖRNEK HAZIRLAMA",3.0,.38,-36.5,floorY+3.15,-27.5,Math.PI/2,"#edf1ed","#52666a",16);
+const microscopeStaff=person(-23.8,levels[1],-14.0,M.coat,Math.PI/2);microscopeStaff.userData.activity="microscopy";
+const dataStaff=person(-23.8,levels[1],-21.0,mat(0x6e8588,.76),-Math.PI/2);dataStaff.userData.activity="analysis";
 
 
+// Basic shell and signboard for floors whose experimental details will be designed later.
+function makeFutureLab(floor,index,pair){
+ const side=index%2===0?-1:1,within=Math.floor(index/2),z=[-15,0,15][within],y=levels[floor],doorX=side*10.9,cx=side*18.35;
+ box(scene,.22,3.95,12.8,M.wall,side*25.55,y+2,z);
+ box(scene,14.4,3.95,.22,M.wall,cx,y+2,z-6.4);box(scene,14.4,3.95,.22,M.wall,cx,y+2,z+6.4);
+ box(scene,.22,3.95,5.15,M.wall,doorX,y+2,z-3.83);box(scene,.22,3.95,5.15,M.wall,doorX,y+2,z+3.83);
+ box(scene,.18,3.2,.16,M.metal,doorX,y+1.6,z-1.42);box(scene,.18,3.2,.16,M.metal,doorX,y+1.6,z+1.42);
+ textPlane(scene,pair[0]+"  |  "+pair[1],4,.85,doorX-side*.23,y+3.72,z,-side*Math.PI/2,"#293f47","#f7f8f3",22);
+ const t=new THREE.Mesh(new THREE.BoxGeometry(.8,2.8,2.5),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+ t.position.set(doorX-side*.15,y+1.4,z);t.userData={action:"closedLab",code:pair[0]};scene.add(t);interactables.push(t);
+}
+nextFloorLabs.forEach((v,i)=>makeFutureLab(2,i,v));
+advancedLabs.forEach((v,i)=>makeFutureLab(3,i,v));
 
-    <section class="content-section" id="kesif">
-      <div class="section-heading"><p class="eyebrow">08 / ETKİLEŞİMLİ KEŞİF</p><h2>Hücre göçünü görsel olarak keşfet.</h2><p>Aşağıdaki alan, Scratch Assay (yara kapanma) deneyinin mantığını anlatan basitleştirilmiş bir eğitim simülasyonudur. Gerçek deney verisi değildir.</p></div>
-      <div class="simulation-card">
-        <div class="simulation-top"><div><span class="simulation-label">EĞİTİM AMAÇLI SİMÜLASYON</span><h3>Hücreler aradaki boşluğu nasıl kapatır?</h3></div><span class="live-dot">Canlı görselleştirme</span></div>
-        <p class="simulation-description">Modelde hücreler boşluğun iki kenarından merkeze doğru hareket eder. Kaydırıcıyı değiştirerek simüle edilen ilerlemeyi gözlemle.</p>
-        <div class="assay" id="assay" role="img" aria-label="İki hücre tabakası arasında kalan boşluğun simülasyonu"><div class="cell-field left-field"></div><div class="gap-zone"></div><div class="cell-field right-field"></div><div class="assay-center-line"></div></div>
-        <div class="range-row"><label for="progressRange">Simüle edilen zaman / ilerleme</label><output id="progressValue" for="progressRange">0%</output></div>
-        <input id="progressRange" class="range-control" type="range" min="0" max="100" value="0">
-        <div class="simulation-bottom"><span>Başlangıç</span><span>Boşluk kapanması artıyor →</span><span>İlerleme</span></div>
-        <p class="simulation-note" id="simulationNote" aria-live="polite">Başlangıç: Hücre tabakaları arasında belirgin bir boşluk bulunuyor.</p>
-        <button class="text-button" id="resetSimulation" type="button">Simülasyonu sıfırla ↺</button>
-      </div>
-      <div class="card-grid three research-cards">
-        <article class="info-card"><span class="card-number">A</span><h3>Hücre göçü</h3><p>Hücrelerin çevreleri içinde yer değiştirmesini ifade eder. Scratch Assay bu süreci incelemek için kullanılan modellerden biridir.</p></article>
-        <article class="info-card"><span class="card-number">B</span><h3>EMT</h3><p>Epitel hücre özelliklerinin değiştiği biyolojik süreçleri kapsar. Kanser biyolojisinde hücre hareketliliği ve yayılım ile ilişkisi araştırılır.</p></article>
-        <article class="info-card"><span class="card-number">C</span><h3>Hücre canlılığı</h3><p>Bir deney koşulunda canlı hücrelerin durumunu değerlendirmeye yönelik ölçümlerdir. Tek başına göç veya tedavi etkinliği anlamına gelmez.</p></article>
-      </div>
-    </section>
+// Second-floor library, academic meeting room and research coordination office.
+function makeCommonRoom(x,z,y,w,name,type){
+ box(scene,.18,3.9,10.8,M.wall,x-w/2,y+2,z);box(scene,.18,3.9,10.8,M.wall,x+w/2,y+2,z);
+ box(scene,w,3.9,.18,M.wall,x,y+2,z-5.4);
+ box(scene,(w-1.5)/2,3.9,.18,M.wall,x-(w+1.5)/4,y+2,z+5.4);box(scene,(w-1.5)/2,3.9,.18,M.wall,x+(w+1.5)/4,y+2,z+5.4);
+ textPlane(scene,name,Math.min(w-0.6,4.8),.7,x,y+3.65,z+5.5,0,"#293f47","#f7f8f3",20);
+ if(type==="library"){
+  for(let s of [-1,1]){box(scene,.45,2.25,7.5,M.oak,x+s*(w/2-.5),y+1.15,z);for(let k=0;k<6;k++)box(scene,.42,.05,7.2,M.oakLight,x+s*(w/2-.5),y+.35+k*.34,z);}
+  makeDesk(scene,x,y,z,2.3,1.1);makeChair(scene,x,y,z+1.3,Math.PI);
+ }else if(type==="meeting"){
+  box(scene,w*.56,.16,2.0,M.oak,x,y+1.05,z);for(let i=0;i<4;i++){makeChair(scene,x-w*.28+i*w*.19,y,z-1.6);makeChair(scene,x-w*.28+i*w*.19,y,z+1.6,Math.PI);}
+ }else{makeDesk(scene,x,y,z-1,2.5,1.1);makeChair(scene,x,y,z-2.5);}
+}
+makeCommonRoom(-6.5,-22.0,levels[2],5.8,"BİLİMSEL KÜTÜPHANE","library");
+makeCommonRoom(0,-22.0,levels[2],5.8,"AKADEMİK TOPLANTI SALONU","meeting");
+makeCommonRoom(6.5,-22.0,levels[2],5.8,"ARAŞTIRMA KOORDİNATÖRLÜĞÜ","office");
 
-    <section class="content-section lab-section" id="dogal-bilesikler">
-      <div class="section-heading">
-        <p class="eyebrow">09 / ETKİLEŞİMLİ BİLİMSEL LABORATUVAR</p>
-        <h2>Bitkiyi seç, molekülünü keşfet, Petri kabına ekle.</h2>
-        <p>Her bitkinin görseline tıklayarak ilgili bileşiği seçebilirsin. Meyve/bitki görseli ile molekül simgesi birlikte hareket eder.</p>
-      </div>
-      <div class="petri-lab redesigned-petri">
-        <div class="petri-controls">
-          <span class="simulation-label">MOLEKÜL KEŞİF PANELİ</span>
-          <h3>Önce bir bitki veya meyve seç</h3>
-          <p>Seçtiğin bileşiği kaba ekleyebilir, birden fazla bileşiği aynı eğitim modelinde gösterebilirsin.</p>
-          <div class="compound-picker" role="group" aria-label="Doğal bileşik seçimi">
-            <button class="compound-tile active" type="button" data-compound="curcumin" aria-pressed="true">
-              <span class="compound-orbit"><span class="food-icon">🫚</span><span class="molecule-icon"><i></i><i></i><i></i><i></i><b></b></span></span>
-              <strong>Zerdeçal</strong><small>Kurkumin</small>
-            </button>
-            <button class="compound-tile" type="button" data-compound="ellagic" aria-pressed="false">
-              <span class="compound-orbit"><span class="food-icon">🍎</span><span class="molecule-icon"><i></i><i></i><i></i><i></i><b></b></span></span>
-              <strong>Nar</strong><small>Ellajik asit</small>
-            </button>
-            <button class="compound-tile" type="button" data-compound="cyanidin" aria-pressed="false">
-              <span class="compound-orbit"><span class="food-icon">🫐</span><span class="molecule-icon"><i></i><i></i><i></i><i></i><b></b></span></span>
-              <strong>Karadut</strong><small>Siyanidin-3-glukozit</small>
-            </button>
-            <button class="compound-tile" type="button" data-compound="quercetin" aria-pressed="false">
-              <span class="compound-orbit"><span class="food-icon">🧅</span><span class="molecule-icon"><i></i><i></i><i></i><i></i><b></b></span></span>
-              <strong>Soğan / elma</strong><small>Kuersetin</small>
-            </button>
-            <button class="compound-tile" type="button" data-compound="naringenin" aria-pressed="false">
-              <span class="compound-orbit"><span class="food-icon">🍊</span><span class="molecule-icon"><i></i><i></i><i></i><i></i><b></b></span></span>
-              <strong>Turunçgil</strong><small>Naringenin</small>
-            </button>
-          </div>
-          <div class="selected-compound" id="selectedCompound" aria-live="polite">
-            <strong>Kurkumin</strong><span>Zerdeçalda bulunan polifenolik bileşik.</span>
-          </div>
-          <button class="button button-primary" type="button" id="addToPetri">＋ Seçili bileşiği kaba ekle</button>
-          <div class="petri-added" id="petriAdded" aria-live="polite">Henüz kaba bileşik eklenmedi.</div>
-          <div class="petri-timeline">
-            <label for="petriTime">Eğitim modelinin zaman çizelgesi <output id="petriTimeValue">0 saat</output></label>
-            <input id="petriTime" type="range" min="0" max="24" step="1" value="0">
-            <div class="timeline-labels"><span>0 saat</span><span>6 saat</span><span>12 saat</span><span>18 saat</span><span>24 saat</span></div>
-          </div>
-          <button class="text-button" type="button" id="resetPetri">Modeli sıfırla ↺</button>
-        </div>
-        <div class="petri-stage">
-          <div class="petri-label">PETRİ KABI • ŞEMATİK EĞİTİM GÖRSELİ</div>
-          <div class="petri-dish" id="petriDish" role="img" aria-label="Temsili hücreleri ve seçilen bileşik simgelerini gösteren Petri kabı">
-            <div class="petri-cells" id="petriCells"></div>
-            <div class="petri-liquid" id="petriLiquid"></div>
-            <div class="petri-drops" id="petriDrops"></div>
-          </div>
-          <div class="petri-legend"><span><i class="legend-cell"></i> Temsili hücreler</span><span><i class="legend-drop"></i> Eklenen bileşik simgeleri</span></div>
-          <div class="petri-result" id="petriResult" aria-live="polite">Bir bileşik seçip kaba ekleyerek eğitim modelini başlat.</div>
-          <div class="article-evidence" id="petriEvidence">
-            <strong>Makale notu</strong>
-            <p>Kurkumin üzerine yayımlanmış hücre modeli araştırması, göç ve hücre yapışması gibi süreçleri incelemiştir. Bu bilgi insanlarda tedavi etkisi anlamına gelmez.</p>
-            <a href="https://pubmed.ncbi.nlm.nih.gov/25315241/" target="_blank" rel="noopener noreferrer">İlgili PubMed kaydını incele ↗</a>
-          </div>
-        </div>
-      </div>
-      <p class="simulation-note">Bilimsel dürüstlük notu: 24 saatlik animasyon, her bileşik için ölçülmüş gerçek sonuç değildir. Makaleler farklı hücre modelleri ve deney koşulları kullanır; bu nedenle animasyondan “en etkili bileşik” sıralaması çıkarılamaz. Görsel değişimler yalnızca eğitim amaçlıdır.</p>
-    </section>
+// Exterior stairs at the back/south ends and two glazed lifts.
+function stairFlight(x,z,base,dir=1){
+ const count=20,run=7.5,rise=FLOOR_H/count;
+ for(let i=0;i<count;i++){const h=(i+1)*rise;box(scene,3.6,h,run/count+.035,M.stone,x,base+h/2,z+dir*i*run/count);}
+ box(scene,3.9,.16,1.4,M.white,x,base+FLOOR_H+.08,z+dir*(run+.7));
+}
+for(let f=0;f<3;f++){stairFlight(-4.4,25.0,levels[f],-1);stairFlight(4.4,25.0,levels[f],-1);}
+for(const x of [-4.2,4.2]){
+ box(scene,2.7,20.7,.22,M.glass,x,10.35,-30.1,false);box(scene,2.7,20.7,.22,M.glass,x,10.35,-33.0,false);
+ for(let f=0;f<4;f++){box(scene,1.25,2.55,.1,M.metal,x,levels[f]+1.3,-29.8);textPlane(scene,"ASANSÖR",1.8,.35,x,levels[f]+3.0,-29.6,0,"#34474d","#f7f8f3",20);}
+}
 
+// First-person hands ported from the centre's existing hand model; initially bare.
+bootStage="Birinci şahıs el modeli hazırlanıyor";
+function hallHand(side){
+ const root=new THREE.Group();root.position.set(side*.37,-.34,-.64);root.scale.setScalar(1.45);root.rotation.set(-.2,side*.15,side*-.24);camera.add(root);
+ const skin=new THREE.MeshStandardMaterial({color:0xc58f75,roughness:.62});
+ const shirt=new THREE.MeshStandardMaterial({color:0xcac9bf,roughness:.82});
+ const coat=new THREE.MeshStandardMaterial({color:0xf0f2ee,roughness:.86});
+ const glove=new THREE.MeshPhysicalMaterial({color:0x68a8c3,roughness:.32,metalness:0,clearcoat:.38,clearcoatRoughness:.26});
+ const cuff=new THREE.MeshStandardMaterial({color:0x9dabb0,roughness:.5});
+ const part=(geo,material,x,y,z,parent=root,role="skin")=>{const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.castShadow=true;parent.add(o);o.userData.handRole=role;o.userData.skinMaterial=skin;o.userData.shirtMaterial=shirt;o.userData.coatMaterial=coat;o.userData.gloveMaterial=glove;handParts.push(o);return o;};
+ part(new THREE.CylinderGeometry(.105,.13,.48,28),shirt,0,-.33,0,root,"sleeve");
+ part(new THREE.CylinderGeometry(.119,.119,.09,28),cuff,0,-.085,0,root,"cuff");
+ part(new THREE.BoxGeometry(.205,.235,.095),skin,0,.025,-.005,root,"skin");
+ const fingers=[];
+ for(let i=0;i<4;i++){const x=(i-1.5)*.048,len=[.135,.17,.18,.15][i],finger=new THREE.Group();finger.position.set(x,.125,-.005);root.add(finger);
+  part(new THREE.CapsuleGeometry(.021,len*.45,6,12),skin,0,len*.36,0,finger,"skin");
+  part(new THREE.SphereGeometry(.021,14,12),skin,0,len*.72,0,finger,"skin");
+  part(new THREE.CapsuleGeometry(.018,len*.22,5,10),skin,0,len*.88,-.002,finger,"skin");fingers.push(finger);
+ }
+ const thumb=new THREE.Group();thumb.position.set(side*-.112,-.015,-.015);thumb.rotation.z=side*-.72;root.add(thumb);
+ part(new THREE.CapsuleGeometry(.025,.12,6,12),skin,0,.06,0,thumb,"skin");
+ part(new THREE.SphereGeometry(.024,14,12),skin,0,.125,-.005,thumb,"skin");
+ root.userData.fingers=fingers;root.userData.thumb=thumb;root.userData.side=side;handRoots.push(root);return root;
+}
+const handParts=[],handRoots=[];const hands=[hallHand(-1),hallHand(1)];
+const goggles=new THREE.Group();camera.add(goggles);
+const gFrame=mat(0x46585e,.28,.3),gLens=new THREE.MeshPhysicalMaterial({color:0xb7d9df,transparent:true,opacity:.16,roughness:.08,metalness:.05,side:THREE.DoubleSide});
+for(const s of [-1,1]){const ring=new THREE.Mesh(new THREE.TorusGeometry(.073,.012,7,24),gFrame);ring.position.set(s*.09,.16,-.54);goggles.add(ring);const lens=new THREE.Mesh(new THREE.CircleGeometry(.066,24),gLens);lens.position.set(s*.09,.16,-.535);goggles.add(lens);}
+box(goggles,.11,.025,.025,gFrame,0,.16,-.54);goggles.visible=false;
+function applyWear(){
+ handParts.forEach(o=>{if(o.userData.handRole==="skin")o.material=worn.gloves?o.userData.gloveMaterial:o.userData.skinMaterial;if(o.userData.handRole==="sleeve")o.material=worn.coat?o.userData.coatMaterial:o.userData.shirtMaterial;if(o.userData.handRole==="cuff")o.material=worn.coat?o.userData.coatMaterial:o.material;});
+ goggles.visible=false; // Gözlük ekipman kontrolünde sayılır; ekranda vizör/çerçeve görünmez.
+}
 
-    <section class="content-section health-action-section" id="saglik-rehberi">
-      <div class="section-heading"><p class="eyebrow">KENDİNİ TANI / SAĞLIĞINI ÖNEMSE</p><h2>Bir değişiklik fark ettiğinde ne yapabilirsin?</h2><p>Meme sağlığına dair bilgi edinmek, kendi bedenindeki olağan düzeni tanımak ve gerektiğinde sağlık desteğine ulaşmak için güvenilir bir başlangıç noktasıdır.</p></div>
-      <div class="action-grid">
-        <article class="action-card"><span class="action-icon">♡</span><h3>Değişikliği fark et</h3><p>Memende veya koltuk altında yeni bir kitle, ciltte değişiklik, meme başında çekilme ya da olağan dışı akıntı gibi yeni bir durum fark edersen bunu not et.</p></article>
-        <article class="action-card"><span class="action-icon">✎</span><h3>Bilgilerini hazırla</h3><p>Değişikliğin ne zaman başladığını, devam edip etmediğini ve eşlik eden başka bir belirti olup olmadığını sağlık profesyoneline anlatmak üzere not alabilirsin.</p></article>
-        <article class="action-card"><span class="action-icon">＋</span><h3>Sağlık desteği al</h3><p>Yeni, olağan dışı veya kalıcı bir değişiklikte aile hekimi ya da uygun bir sağlık kuruluşundan değerlendirme iste. Şiddetli veya hızla kötüleşen bir durum varsa gecikmeden tıbbi yardım al.</p></article>
-      </div>
-      <div class="appointment-panel">
-        <div><p class="eyebrow">SAĞLIK HİZMETİNE ULAŞ</p><h3>Randevu ve danışmanlık için resmî kanallar</h3><p>Bu bağlantılar sağlık hizmetine ulaşmana yardımcı olur. Platformumuz tanı koymaz ve hangi tetkikin gerektiğine karar vermez.</p></div>
-        <div class="appointment-links">
-          <a href="https://www.mhrs.gov.tr/" target="_blank" rel="noopener noreferrer">MHRS randevu sistemi ↗</a>
-          <a href="https://www.saglik.gov.tr/" target="_blank" rel="noopener noreferrer">T.C. Sağlık Bakanlığı ↗</a>
-          <a href="https://www.alo182.gov.tr/" target="_blank" rel="noopener noreferrer">ALO 182 bilgileri ↗</a>
-        </div>
-      </div>
-      <p class="caution-note"><strong>Unutma:</strong> Bu belirtiler kanser olduğu anlamına gelmez; iyi huylu durumlar da benzer değişikliklere neden olabilir. Belirti kontrol listesi tanı testi değildir. Belirti olmasa bile yaşına ve kişisel riskine uygun tarama önerilerini sağlık profesyoneliyle görüş.</p>
-    </section>
-
-    <section class="content-section soft-section" id="atolye">
-      <div class="section-heading"><p class="eyebrow">ÖĞREN / DENE / KEŞFET</p><h2>Bilimsel merakını küçük bir testle keşfet.</h2><p>Bu mini etkinlik eğitim amaçlıdır. Sağlık değerlendirmesi veya tanı aracı değildir.</p></div>
-      <div class="quiz-card" id="quizCard">
-        <div class="quiz-topline"><span>ETKİLEŞİMLİ BİLGİ KARTI</span><span>01 / 01</span></div>
-        <h3>Memede yeni bir kitle fark eden bir kişi için en doğru sonraki adım hangisidir?</h3>
-        <div class="quiz-options">
-          <button type="button" class="quiz-option" data-correct="false">Kitle kesin kanserdir diye düşünmek</button>
-          <button type="button" class="quiz-option" data-correct="true">Sağlık profesyonelinden değerlendirme istemek</button>
-          <button type="button" class="quiz-option" data-correct="false">İnternetteki bilgilerle kendi kendine tanı koymak</button>
-        </div>
-        <p class="quiz-feedback" id="quizFeedback" aria-live="polite">Bir seçeneğe tıkla; açıklaması burada görünecek.</p>
-        <button type="button" class="text-button" id="quizReset">Yeniden dene ↺</button>
-      </div>
-      <div class="learning-note"><strong>Herkes için öğrenme:</strong> İçerikler genel okuyucular, öğrenciler ve sağlık alanında eğitim görenler için hazırlanır. Eğitim vakaları kurgusaldır; gerçek kişilere ait sağlık verisi kullanılmaz.</div>
-    </section>
-
-    <section class="content-section" id="kaynaklar">
-      <div class="section-heading"><p class="eyebrow">09 / GÜVENİLİR KAYNAKLAR</p><h2>Bilginin izini kaynağına kadar sür.</h2><p>İçerikler geliştirilirken öncelik resmi sağlık kurumları, bilimsel veri tabanları ve hakemli yayınlara verilecektir.</p></div>
-      <div class="resource-list">
-        <a href="https://www.who.int/news-room/fact-sheets/detail/breast-cancer" target="_blank" rel="noopener noreferrer"><span>WHO</span><strong>Dünya Sağlık Örgütü — Meme kanseri bilgi notu</strong><span aria-hidden="true">↗</span></a>
-        <a href="https://www.cancer.gov/types/breast" target="_blank" rel="noopener noreferrer"><span>NCI</span><strong>National Cancer Institute — Breast Cancer</strong><span aria-hidden="true">↗</span></a>
-        <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer"><span>PUBMED</span><strong>Biyomedikal bilimsel yayın veri tabanı</strong><span aria-hidden="true">↗</span></a>
-        <a href="https://www.saglik.gov.tr/" target="_blank" rel="noopener noreferrer"><span>T.C.</span><strong>T.C. Sağlık Bakanlığı</strong><span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-
-    <section class="faq-section">
-      <div class="section-heading"><p class="eyebrow">SIK SORULAN SORULAR</p><h2>Merak edilenler.</h2></div>
-      <details><summary>Memede bulunan her kitle kanser midir?</summary><p>Hayır. Memede kitlelerin iyi huylu ve farklı nedenlere bağlı türleri olabilir. Bununla birlikte yeni bir kitle sağlık profesyoneli tarafından değerlendirilmelidir.</p></details>
-      <details><summary>Belirti yoksa meme kanseri olamaz mı?</summary><p>Hayır. Erken evrede belirti olmayabilir. Tarama önerileri kişisel risk ve ilgili sağlık kılavuzlarına göre değerlendirilmelidir.</p></details>
-      <details><summary>Laboratuvarda etkili görünen doğal bir bileşik tedavi yerine kullanılabilir mi?</summary><p>Hayır. Hücre veya hayvan deneylerinde gözlenen etkiler, insanlarda güvenli ve etkili tedavi olduğunu kanıtlamaz. Kanıta dayalı tıbbi tedaviler sağlık ekibiyle planlanmalıdır.</p></details>
-    </section>
-  </main>
-
-  <footer class="site-footer"><div class="footer-brand">Meme Kanseri <span>Bilim • Araştırma • Farkındalık</span></div><p>Bilimsel bilgilendirme amacıyla hazırlanmış eğitim platformu taslağıdır.</p><p class="footer-disclaimer">Bu site tıbbi tanı, kişisel risk değerlendirmesi veya tedavi önerisi sunmaz. Sağlık sorunları için sağlık profesyoneline başvurun.</p><small>© <span id="currentYear"></span> • İçerikler kaynak gösterilerek ve bilimsel kanıt düzeyi belirtilerek geliştirilecektir.</small></footer>
+// Utility helpers for physical interaction.
+function getRootWithAction(obj){let p=obj;while(p&&p!==scene&&!p.userData.action)p=p.parent;return p&&p.userData.action?p:null;}
+const raycaster=new THREE.Raycaster();const center=new THREE.Vector2(0,0);
+function findTarget(){
+ raycaster.setFromCamera(center,camera);
+ const hits=raycaster.intersectObjects(interactables,true);
+ for(const hit of hits){if(hit.distance>4.4)continue;const root=getRootWithAction(hit.object);if(root)return root;}
+ return null;
+}
+function attachHeld(obj){
+ const i=interactables.indexOf(obj);if(i>=0)interactables.splice(i,1);obj.userData.action="heldSample";
+ if(obj.parent)obj.parent.remove(obj);camera.add(obj);obj.position.set(.34,-.22,-.72);obj.rotation.set(.15,.2,0);obj.scale.setScalar(.82);heldObject=obj;handHolding=1;handReach=1;
+}
+function removeHeld(){if(heldObject){camera.remove(heldObject);heldObject=null;}handHolding=0;handReach=0;}
+function wearGear(type,obj){
+ if(obj.parent)obj.parent.remove(obj);const i=interactables.indexOf(obj);if(i>=0)interactables.splice(i,1);
+ if(type==="coat")worn.coat=true;if(type==="gloves")worn.gloves=true;if(type==="glasses")worn.glasses=true;
+ applyWear();handReach=1;
+ setTimeout(()=>handReach=0,450);
+ say(type==="coat"?"Laboratuvar önlüğünü giydin.":type==="gloves"?"Eldivenleri giydin.":"Koruyucu gözlüğü taktın.");
+ if(worn.coat&&worn.gloves&&worn.glasses){statusText.textContent="Kişisel koruyucu ekipman tamam";say("Hazırlık tamamlandı. Şimdi üç deney istasyonunda çalışabilirsin.");}
+}
+function addResultPaper(machine,experiment){
+ const p=machine.userData.printout;if(!p)return;p.visible=true;
+ textPlane(p,"SİMÜLASYON SONUCU",.82,.18,0,.12,.1,0,"#354b51","#ffffff",13);
+ textPlane(p,experiment.name.slice(0,30),.82,.25,0,-.05,.1,0,"#edf0eb","#263b43",10);
+}
+function performExperiment(device){
+ const lab=labData.find(v=>v.id===device.userData.labId);const index=device.userData.experimentIndex;const experiment=lab.experiments[index];const key=lab.id+"-"+index;
+ const firstRun=!device.userData.done;
+ completed.add(key);device.userData.done=true;device.userData.button.material=mat(0x5f9c7b,.2,.1);
+ if(firstRun)addResultPaper(device,experiment);
+ showResult(lab.id+" · "+experiment.name,experiment,device);
+ updatePanel();say("Simülasyon tamamlandı. Temsili sonuç ve deney kaydı güncellendi.");
+}
+function placeHeld(device){
+ if(!heldObject)return;
+ const obj=heldObject;camera.remove(obj);device.userData.slot.add(obj);obj.position.set(0,.22,0);obj.rotation.set(0,0,0);obj.scale.setScalar(.65);heldObject=null;handHolding=0;handReach=0;device.userData.ready=true;updateDeviceScreen(device,"loaded");
+ say("Örneği cihaza yerleştirdin. Cihaz ekranında örnek yüklendi; sol tıkla veya E tuşuyla ölçümü başlat.");
+}
+function enterLab(lab){
+ currentLab=lab.id;currentOffice=null;const side=lab.side;camera.position.set(side*16.0,floorY+1.68,lab.z);yaw=-side*Math.PI/2;pitch=0;camera.rotation.order="YXZ";camera.rotation.set(0,yaw,0);
+ updatePanel();statusText.textContent=worn.coat&&worn.gloves&&worn.glasses?"Laboratuvar · Hazırlık tamam":"Laboratuvar · Hazırlık masası";say(lab.id+" laboratuvarına girdin. İçerideki hazırlık masasından önlük, eldiven ve gözlüğünü al.");}
+function exitLab(){
+ const lab=labData.find(v=>v.id===currentLab);if(!lab)return;
+ removeHeld();const side=lab.side;camera.position.set(side*13.0,floorY+1.68,lab.z);yaw=side*Math.PI/2;pitch=0;camera.rotation.set(0,yaw,0);currentLab=null;updatePanel();statusText.textContent="Birinci kat · Koridor";say("Laboratuvardan koridora çıktın. Koruyucu ekipmanların üzerinde kalıyor.");}
+function enterOffice(office){
+ currentOffice=office;currentLab=null;camera.position.set(office.x,floorY+1.68,-14.5);yaw=0;pitch=0;camera.rotation.set(0,yaw,0);updatePanel();statusText.textContent="Yönetim alanı";say(office.name+" alanına girdin.");}
+function exitOffice(){
+ camera.position.set(currentOffice.x,floorY+1.68,-14.35);yaw=Math.PI;pitch=0;camera.rotation.set(0,0,0);currentOffice=null;updatePanel();statusText.textContent="Birinci kat · Koridor";say("Yönetim alanından koridora çıktın.");}
+function handleInteract(target){
+ if(!target)return;
+ const data=target.userData;
+ if(data.action==="labDoor"){
+  const lab=labData.find(v=>v.id===data.labId);if(lab)enterLab(lab);return;
+ }
+ if(data.action==="officeDoor"){
+  const office=offices.find(v=>v.id===data.officeId);if(office)enterOffice(office);return;
+ }
+ if(data.action==="closedLab"){say(data.code+" biriminin iç tasarımı sonraki aşamada açılacak.");return;}
+ if(data.action==="gear"){
+  const type=data.gearType;if(worn[type]){say("Bu ekipmanı zaten giydin.");return;}wearGear(type,target);return;
+ }
+ if(data.action==="sample"){
+  if(!currentLab){say("Örneği yalnızca laboratuvar içinde alabilirsin.");return;}
+  if(!(worn.coat&&worn.gloves&&worn.glasses)){say("Önce hazırlık masasındaki önlük, eldiven ve gözlüğünü tamamla.");return;}
+  if(heldObject){say("Elindeki örneği önce bir cihaza yerleştir.");return;}
+  if(completed.has(data.labId+"-"+data.experimentIndex)){say("Bu istasyonun eğitim simülasyonu tamamlandı.");return;}
+  const sample=target;attachHeld(sample);say("Örneği eline aldın. Şimdi ilgili cihazın üzerindeki yuvasına yerleştir.");return;
+ }
+ if(data.action==="deviceControl"){say("Ayarı fare tekerleğini çevirerek değiştir.");return;}
+ if(data.action==="utilityDevice"){
+  if(!(worn.coat&&worn.gloves&&worn.glasses)){say("Cihazları kullanmadan önce koruyucu ekipmanlarını giy.");return;}
+  data.deviceOn=!data.deviceOn;updateDeviceScreen(target,data.deviceOn?"active":"idle");say(data.deviceName+(data.deviceOn?" etkinleştirildi.":" bekleme durumuna alındı."));return;
+ }
+ if(data.action==="device"){
+  if(!(worn.coat&&worn.gloves&&worn.glasses)){say("Deney istasyonlarını kullanmadan önce koruyucu ekipmanlarını giy.");return;}
+  if(heldObject){placeHeld(target);return;}
+  if(target.userData.ready){performExperiment(target);return;}
+  say("Önce tezgâhtaki temsili örneği alıp bu cihazın yuvasına yerleştir.");return;
+ }
+ if(data.action==="officeExit"){exitOffice();return;}
+ if(data.action==="labExit"){exitLab();return;}
+}
+function makeExitTargets(){
+ labData.forEach(lab=>{
+  const t=new THREE.Mesh(new THREE.BoxGeometry(.8,2.8,2.5),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+  t.position.set(lab.side*13.0,floorY+1.4,lab.z);t.userData={action:"labExit",labId:lab.id};scene.add(t);interactables.push(t);
+ });
+ offices.forEach(o=>{
+  const t=new THREE.Mesh(new THREE.BoxGeometry(1.8,2.7,.7),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+  t.position.set(o.x,floorY+1.35,-15.45);t.userData={action:"officeExit",officeId:o.id};scene.add(t);interactables.push(t);
+ });
+}
+makeExitTargets();
+function targetPrompt(target){
+ if(!target)return "";
+ const d=target.userData;
+ if(d.action==="labDoor"){const l=labData.find(v=>v.id===d.labId);return "E — "+l.id+" · Laboratuvara gir";}
+ if(d.action==="officeDoor"){const o=offices.find(v=>v.id===d.officeId);return "E — "+o.name+" içine gir";}
+ if(d.action==="closedLab")return "E — "+d.code+" birim bilgisi";
+ if(d.action==="labExit")return "E — Laboratuvardan koridora çık";
+ if(d.action==="officeExit")return "E — Koridora çık";
+ if(d.action==="gear")return "E — "+d.label+" al ve giy";
+ if(d.action==="deviceControl"){const c=d.controlRef;return c?"Fare tekerleği — "+c.label+": "+controlDisplay(c):"Fare tekerleği ile ayarla";}
+ if(d.action==="utilityDevice")return "E / Sol tık — "+d.deviceName+" aç / kapat";
+ if(d.action==="sample")return heldObject?"Önce elindeki örneği yerleştir":"E — "+target.userData.labId+" örneğini eline al";
+ if(d.action==="device"){
+  if(heldObject)return "E — Örneği cihazın yuvasına yerleştir";
+  if(d.ready)return d.done?"E — Ayarlarla yeniden ölçüm yap":"E — Simülasyon ölçümünü başlat";
+  if(d.done)return "Tamamlandı · Sonucu kayıtlarında görebilirsin";
+  return "Cihaz hazır · Önce örneği getir";
+ }
+ return "";
+}
+function setPointer(){if(canvas.requestPointerLock)canvas.requestPointerLock();}
+document.getElementById("enter").addEventListener("click",()=>{start.style.display="none";setFloor(1);setPointer();});
+document.querySelectorAll("[data-floor]").forEach(b=>b.addEventListener("click",()=>{setFloor(Number(b.dataset.floor));}));
+document.getElementById("recordOpen").addEventListener("click",()=>{records.classList.add("open");updateProgress();});
+document.getElementById("recordClose").addEventListener("click",()=>records.classList.remove("open"));
+document.getElementById("resultClose").addEventListener("click",()=>resultToast.style.display="none");
+document.getElementById("guideClose").addEventListener("click",hideScienceGuide);
+document.getElementById("reportClose").addEventListener("click",()=>researchReport.classList.remove("open"));
+const pointerToggle=document.getElementById("pointerToggle");
+function syncPointerState(){
+ locked=document.pointerLockElement===canvas;
+ statusText.textContent=locked?(currentLab?"Laboratuvar · Serbest dolaşım":currentOffice?"Yönetim alanı · Serbest dolaşım":"Serbest dolaşım aktif"):"İmleç serbest";
+ pointerToggle.style.display=(!locked&&start.style.display==="none"&&!records.classList.contains("open"))?"inline-flex":"none";
+ if(!locked)Object.keys(keys).forEach(k=>{keys[k]=false;});
+}
+document.addEventListener("pointerlockchange",syncPointerState);
+document.addEventListener("pointerlockerror",()=>{statusText.textContent="Fare kilidi kullanılamadı";pointerToggle.style.display="inline-flex";});
+pointerToggle.addEventListener("click",()=>{if(document.pointerLockElement===canvas){document.exitPointerLock();}else{setPointer();}});
+document.addEventListener("mousemove",e=>{if(!locked)return;yaw-=e.movementX*.00215;pitch=clamp(pitch-e.movementY*.00175,-1.12,1.12);camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;});
+document.addEventListener("wheel",e=>{if(!locked||currentLab!=="B-201")return;const target=findTarget();if(target&&target.userData.action==="deviceControl"){e.preventDefault();adjustDeviceControl(target,e.deltaY);}},{passive:false});
+// Pointer lock is re-entered only with the explicit on-screen control; this prevents an unlock click from immediately relocking.
+canvas.addEventListener("mousedown",e=>{if(e.button===0&&locked){currentTarget=findTarget();if(currentTarget){handReach=1;handleInteract(currentTarget);setTimeout(()=>handReach=0,320);}}});
+document.addEventListener("keydown",e=>{
+ if(e.code==="Escape"||e.key==="Escape"||e.code==="KeyQ"){
+  // Escape or Q exits pointer lock. Q is a fallback if the browser intercepts Escape.
+  if(document.pointerLockElement===canvas&&document.exitPointerLock)document.exitPointerLock();
+  locked=false;
+  Object.keys(keys).forEach(k=>{keys[k]=false;});
+  syncPointerState();
+  return;
+ }
+ if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();
+ if(e.code==="KeyE"&&!e.repeat&&locked){handleInteract(currentTarget||findTarget());}
+ if(e.code==="Digit1")setFloor(0);if(e.code==="Digit2")setFloor(1);if(e.code==="Digit3")setFloor(2);if(e.code==="Digit4")setFloor(3);
+ keys[e.code]=true;
+});
+document.addEventListener("keyup",e=>{keys[e.code]=false;});
+const keys={};
+function clampPlayer(){
+ const y=levels[currentFloor]+1.68;camera.position.y=y;
+ if(currentLab){
+  const lab=labData.find(v=>v.id===currentLab);if(lab){camera.position.x=clamp(camera.position.x,lab.side<0?-39.4:14.5,lab.side<0?-14.5:39.4);camera.position.z=clamp(camera.position.z,lab.z-8.4,lab.z+8.4);}
+ }else if(currentOffice){
+  camera.position.x=clamp(camera.position.x,currentOffice.x-2.6,currentOffice.x+2.6);camera.position.z=clamp(camera.position.z,-27.5,-16.0);
+ }else{
+  camera.position.x=clamp(camera.position.x,-13.45,13.45);camera.position.z=clamp(camera.position.z,-33.0,33.0);
+  // The central conservatory is a glass-enclosed garden; walk around its perimeter.
+  if(Math.abs(camera.position.x)<9.0&&Math.abs(camera.position.z)<8.0){
+   if(Math.abs(camera.position.x)>Math.abs(camera.position.z))camera.position.x=Math.sign(camera.position.x||1)*9.08;
+   else camera.position.z=Math.sign(camera.position.z||1)*8.08;
+  }
+ }
+}
+function movePlayer(dt){
+ if(!locked)return;
+ const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
+ const strafe=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+ const dir=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
+ const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+ const move=new THREE.Vector3();move.addScaledVector(dir,forward).addScaledVector(right,strafe);
+ if(move.lengthSq()>0){move.normalize();camera.position.addScaledVector(move,(keys.ShiftLeft?7.2:4.7)*dt);}
+ clampPlayer();
+}
+function animateStaff(t){
+ staffActors.forEach(g=>{
+  const phase=t*.82+g.userData.staffPhase,wave=Math.sin(phase),counter=Math.cos(phase*.8),arms=g.userData.staffArms,activity=g.userData.activity;
+  if(activity==="culture"){arms[0].rotation.x=-.20+wave*.08;arms[1].rotation.x=-.34+counter*.07;}
+  else if(activity==="microscopy"){arms[0].rotation.x=-.30+counter*.06;arms[1].rotation.x=-.12+wave*.05;}
+  else if(activity==="analysis"){arms[0].rotation.x=-.10+wave*.04;arms[1].rotation.x=-.28+counter*.04;}
+  else if(activity==="imaging"){arms[0].rotation.x=-.24+wave*.06;arms[1].rotation.x=-.20+counter*.05;}
+  else{arms[0].rotation.x=wave*.035;arms[1].rotation.x=counter*.035;}
+  g.userData.staffHead.rotation.x=Math.sin(phase*.55)*.025;
+  g.position.y=g.userData.staffBaseY+Math.sin(phase*.65)*.006;
+ });
+}
+function animateHands(t){
+ const bob=locked?Math.sin(t*7)*.008:0;
+ hands.forEach((h,i)=>{
+  h.position.y=-.31+bob+(handReach?Math.sin(t*14)*.025:0);
+  h.rotation.x=-.2+(handHolding?.18:0)+(handReach?.12:0);
+  h.rotation.z=(i?1:-1)*(.24+Math.sin(t*1.7+i)*.018);
+  h.userData.fingers.forEach((f,j)=>{f.rotation.z=handHolding?.38:(handReach?.2:0);});
+ });
+}
+function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));}
+window.addEventListener("resize",resize);
+let last=0;
+function animate(now){
+ requestAnimationFrame(animate);const dt=Math.min((now-last)/1000||.016,.04);last=now;
+ movePlayer(dt);
+ const t=now/1000;animateHands(t);animateStaff(t);
+ currentTarget=locked?findTarget():null;
+ const promptText=targetPrompt(currentTarget);
+ promptEl.textContent=promptText;promptEl.style.display=promptText?"block":"none";
+ // Slight movement in the falling water threads and soft light in the conservatory.
+ garden.children.forEach((o,i)=>{if(o.userData.water){o.position.y=10+Math.sin(t*1.5+i*.17)*.04;}});
+ renderer.render(scene,camera);
+}
+bootStage="İlk görüntü çiziliyor";
+updatePanel();updateProgress();statusText.textContent="Birinci kat hazır";requestAnimationFrame(animate);
+})();
+</script>
 </body>
 </html>
