@@ -563,13 +563,13 @@ function calculateB201Output(key,device){
   const replicateSets=source.map(v=>v[1].map(n=>n*factor*gainFactor));
   const means=replicateSets.map(v=>v.reduce((a,b)=>a+b,0)/v.length),control=means[0];
   rows=source.map((v,i)=>({sample:v[0],replicates:replicateSets[i].map(n=>n.toFixed(3)).join(" · "),mean:means[i].toFixed(3),sd:sampleStandardDeviation(replicateSets[i]).toFixed(3),relative:(means[i]/control*100).toFixed(1)+"%"}));
-  output={summary:"Sentetik eğitim veri kümesindeki üç karşılaştırma grubunun optik sinyali, seçilen okuma dalga boyu ve kazanç ayarıyla yeniden hesaplandı.",metrics:[["Okuma dalga boyu",wavelength+" nm"],["Sinyal kazancı",String(gain)],["Kontrol ortalaması",control.toFixed(3)],["Kontrol tekrarları SD",sampleStandardDeviation(replicateSets[0]).toFixed(3)],["Model A göreceli sinyal",(means[1]/control*100).toFixed(1)+"%"],["Model B göreceli sinyal",(means[2]/control*100).toFixed(1)+"%"]],bars:[100,means[1]/control*100,means[2]/control*100]};
+  output={summary:"Sentetik eğitim veri kümesindeki üç karşılaştırma grubunun optik sinyali, seçilen okuma dalga boyu ve kazanç ayarıyla yeniden hesaplandı.",metrics:[["Okuma dalga boyu",wavelength+" nm"],["Sinyal kazancı",String(gain)],["Kontrol ortalaması",control.toFixed(3)],["Kontrol tekrarları SD",sampleStandardDeviation(replicateSets[0]).toFixed(3)],["Model A göreceli sinyal",(means[1]/control*100).toFixed(1)+"%"],["Model B göreceli sinyal",(means[2]/control*100).toFixed(1)+"%"]],chartMetrics:[["Kontrol","100%"],["Model A",(means[1]/control*100).toFixed(1)+"%"],["Model B",(means[2]/control*100).toFixed(1)+"%"]],bars:[100,means[1]/control*100,means[2]/control*100]};
   analysis="Kontrol grubuna normalize edilmiş optik sinyal Model A ve Model B gruplarında farklıdır. Bu, yalnızca sentetik veri kümesindeki metabolik aktiviteyle ilişkili sinyal değişimini gösterir; tek başına doğrudan canlı hücre sayısı veya hücre ölümü kanıtı değildir.";
  }else if(key==="B-201-1"){
   const base=[38,42,46],focusFactor=1-Math.abs(focus-3)*.025,thresholdFactor=1+(50-threshold)*.003;
   const counts=base.map(v=>Math.max(0,Math.round(v*focusFactor*thresholdFactor))),total=counts.reduce((a,b)=>a+b,0);
   rows=counts.map((v,i)=>({sample:"Görüntü alanı "+(i+1),replicates:"Tek görüntü alanı",mean:String(v),sd:"—",relative:(v/total*100).toFixed(1)+"%"}));
-  output={summary:"Üç sentetik görüntü alanındaki model hücre nesneleri, seçilen sayım eşiği ve görüntü netliği ayarına göre yeniden sınıflandırıldı.",metrics:[["Toplam işaretli hücre",String(total)],["Alan başına ortalama",(total/3).toFixed(1)],["Alanlar arası SD",sampleStandardDeviation(counts).toFixed(1)],["Sayım eşiği",threshold+"%"],["Görüntü netliği",String(focus)+"/5"]],bars:counts.map(v=>v/Math.max(...counts)*100)};
+  output={summary:"Üç sentetik görüntü alanındaki model hücre nesneleri, seçilen sayım eşiği ve görüntü netliği ayarına göre yeniden sınıflandırıldı.",metrics:[["Toplam işaretli hücre",String(total)],["Alan başına ortalama",(total/3).toFixed(1)],["Alanlar arası SD",sampleStandardDeviation(counts).toFixed(1)],["Sayım eşiği",threshold+"%"],["Görüntü netliği",String(focus)+"/5"]],chartMetrics:counts.map((v,i)=>["Görüntü alanı "+(i+1),String(v)]),bars:counts.map(v=>v/Math.max(...counts)*100)};
   analysis="Üç görüntü alanında sayım farklılıkları vardır. Eşik ve odak ayarları otomatik sınıflandırmayı etkileyebilir; kümelenmiş hücreler, odak dışı nesneler ve örnek alanının temsil gücü nedeniyle otomatik sayım kesin hücre sayısı olarak değerlendirilmemelidir.";
  }else{
   const colonyThreshold=numberFromControl(device,"colonyThreshold",50),minimumArea=numberFromControl(device,"minimumArea",3);
@@ -577,7 +577,7 @@ function calculateB201Output(key,device){
   const replicateSets=base.map(v=>v[1].map(n=>Math.max(0,Math.round(n*factor*areaFactor))));
   const values=replicateSets.map(v=>v.reduce((a,b)=>a+b,0)/v.length);
   rows=base.map((v,i)=>({sample:v[0],replicates:replicateSets[i].join(" · "),mean:values[i].toFixed(1),sd:sampleStandardDeviation(replicateSets[i]).toFixed(2),relative:(values[i]/values[0]*100).toFixed(1)+"%"}));
-  output={summary:"Sentetik koloni görüntüsündeki nesneler, seçilen görüntü eşiği ve minimum alan ayarlarına göre yeniden sayıldı.",metrics:[["Kontrol kolonisi",String(values[0])],["Model A kolonisi",String(values[1])],["Model B kolonisi",String(values[2])],["Koloni eşiği",colonyThreshold+"%"],["Minimum alan",String(minimumArea)]],bars:values.map(v=>v/Math.max(...values)*100)};
+  output={summary:"Sentetik koloni görüntüsündeki nesneler, seçilen görüntü eşiği ve minimum alan ayarlarına göre yeniden sayıldı.",metrics:[["Kontrol kolonisi",String(values[0])],["Model A kolonisi",String(values[1])],["Model B kolonisi",String(values[2])],["Koloni eşiği",colonyThreshold+"%"],["Minimum alan",String(minimumArea)]],chartMetrics:base.map((v,i)=>[v[0],values[i].toFixed(1)]),bars:values.map(v=>v/Math.max(...values)*100)};
   analysis="Kontrol ve model gruplarındaki koloni sayıları farklıdır. Eşik ve minimum alan ayarları küçük veya düşük kontrastlı nesnelerin dahil edilmesini etkiler. Koloni sayısı uzun dönem koloni oluşturma kapasitesine ilişkin bir göstergedir; kısa süreli metabolik canlılık ölçümüyle aynı biyolojik çıktıyı ölçmez.";
  }
  return {output:output,rows:rows,analysis:analysis,research:researchGuides[key],equipment:captureB201Equipment(key,device)};
@@ -588,7 +588,8 @@ function openB201Report(title,experiment,device,report){
  reportSubtitle.textContent=experiment.name+" | B-201 eğitim simülasyonu | Ayarlara göre hesaplanmış sentetik veri";
  const metricRows=metrics.map(m=>"<tr><td>"+htmlSafe(m[0])+"</td><td><b>"+htmlSafe(m[1])+"</b></td></tr>").join("");
  const dataRows=report.rows.map(r=>"<tr><td>"+htmlSafe(r.sample)+"</td><td>"+htmlSafe(r.replicates)+"</td><td><b>"+htmlSafe(r.mean)+"</b></td><td>"+htmlSafe(r.sd||"—")+"</td><td>"+htmlSafe(r.relative)+"</td></tr>").join("");
- const bars=metrics.map((m,i)=>{const v=report.output.bars[i]||0;return "<div class=\"report-bar-row\"><span>"+htmlSafe(m[0])+"</span><div class=\"report-bar-track\"><div class=\"report-bar-fill\" style=\"width:"+Math.max(2,Math.min(100,v))+"%\"></div></div><strong>"+htmlSafe(m[1])+"</strong></div>";}).join("");
+ const chartMetrics=report.output.chartMetrics||metrics;
+ const bars=chartMetrics.map((m,i)=>{const v=report.output.bars[i]||0;return "<div class=\"report-bar-row\"><span>"+htmlSafe(m[0])+"</span><div class=\"report-bar-track\"><div class=\"report-bar-fill\" style=\"width:"+Math.max(2,Math.min(100,v))+"%\"></div></div><strong>"+htmlSafe(m[1])+"</strong></div>";}).join("");
  const equipment=report.equipment.map(e=>"<div class=\"report-device\"><strong>"+htmlSafe(e.name)+(e.used?" · Kullanıldı":" · Yöntemde yer alıyor")+"</strong><span>"+htmlSafe(e.state)+"</span><span>"+htmlSafe(e.controls.length?e.controls.join(" · "):"Kullanıcı ayarı yok")+"</span></div>").join("");
  const sources=(research.sources||[]).map(v=>"<a href=\""+htmlSafe(v.url)+"\" target=\"_blank\" rel=\"noopener noreferrer\">"+htmlSafe(v.label)+"</a>").join("");
  reportBody.innerHTML=
@@ -616,7 +617,8 @@ function updateDeviceScreen(device,state,output){
  ctx.strokeStyle="#526c70";ctx.beginPath();ctx.moveTo(18,48);ctx.lineTo(494,48);ctx.stroke();
  if(state==="done"&&output){
   ctx.fillStyle="#e7f0e9";ctx.font="bold 25px Arial";ctx.fillText("SONUÇ HAZIR",20,82);
-  output.metrics.slice(0,4).forEach((m,i)=>{const y=128+i*28;ctx.fillStyle="#c8d7d2";ctx.font="17px Arial";ctx.fillText(m[0].slice(0,22),20,y);ctx.fillStyle="#f5f6ef";ctx.textAlign="right";ctx.fillText(m[1],490,y);ctx.textAlign="left";const bar=output.bars[i]||60;ctx.fillStyle="#49676a";ctx.fillRect(20,y+6,450,5);ctx.fillStyle="#91c0a6";ctx.fillRect(20,y+6,450*Math.min(100,bar)/100,5);});
+  const screenMetrics=output.chartMetrics||output.metrics;
+  screenMetrics.slice(0,4).forEach((m,i)=>{const y=128+i*28;ctx.fillStyle="#c8d7d2";ctx.font="17px Arial";ctx.fillText(m[0].slice(0,22),20,y);ctx.fillStyle="#f5f6ef";ctx.textAlign="right";ctx.fillText(m[1],490,y);ctx.textAlign="left";const bar=output.bars[i]||60;ctx.fillStyle="#49676a";ctx.fillRect(20,y+6,450,5);ctx.fillStyle="#91c0a6";ctx.fillRect(20,y+6,450*Math.min(100,bar)/100,5);});
  }else if(state==="loaded"){
   ctx.fillStyle="#f5f6ef";ctx.font="bold 28px Arial";ctx.fillText("ÖRNEK YERLEŞTİ",20,112);
   ctx.font="20px Arial";ctx.fillStyle="#bbd0c8";ctx.fillText("SOL TIK / E: ÖLÇÜMÜ BAŞLAT",20,160);
