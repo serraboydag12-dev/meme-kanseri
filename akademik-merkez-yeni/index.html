@@ -45,6 +45,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
 .progress{position:fixed;z-index:7;right:20px;bottom:18px;padding:9px 12px;border-radius:12px;font-size:9px;color:#52636b}
 .progress b{color:#263b43}
 .record-button{position:fixed;z-index:8;right:20px;top:78px;border:1px solid white;border-radius:12px;padding:9px 12px;color:#40555f;font-size:9px;font-weight:800;cursor:pointer}
+.pointer-toggle{position:fixed;z-index:20;left:20px;top:78px;border:1px solid white;border-radius:12px;padding:10px 13px;background:rgba(249,251,250,.96);box-shadow:0 12px 36px rgba(24,40,50,.14);backdrop-filter:blur(17px);color:#28454c;font-size:10px;font-weight:800;cursor:pointer}
 #records{position:fixed;z-index:20;inset:0;background:rgba(15,32,40,.57);backdrop-filter:blur(8px);display:none;place-items:center;padding:18px}
 #records.open{display:grid}
 .records-card{width:min(640px,100%);max-height:84vh;overflow:auto;background:#f8faf8;border:1px solid white;border-radius:20px;padding:22px;box-shadow:0 28px 90px #0005}
@@ -109,6 +110,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
  .floor-nav{right:9px;top:48%;padding:6px}.floor-nav button{width:38px;height:38px}
  .hint{bottom:10px;font-size:8px;max-width:calc(100vw - 20px);white-space:normal;text-align:center}
  .progress{right:10px;bottom:53px}.record-button{right:10px;top:62px;padding:8px 9px}
+ .pointer-toggle{left:10px;top:62px;padding:8px 10px;font-size:9px}
  #prompt{bottom:92px;font-size:9px;max-width:calc(100vw - 24px);white-space:normal;text-align:center}
  #resultToast{right:10px;top:108px}
 }
@@ -165,6 +167,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
  <button data-floor="3">03<span>Üçüncü</span></button>
 </nav>
 <button class="record-button" id="recordOpen" type="button">Deney kayıtları</button>
+<button class="pointer-toggle" id="pointerToggle" type="button" style="display:none">Fareyi yeniden kilitle</button>
 <div class="crosshair"></div>
 <div id="prompt"></div>
 <div id="notice"></div>
@@ -929,17 +932,26 @@ document.getElementById("recordOpen").addEventListener("click",()=>{records.clas
 document.getElementById("recordClose").addEventListener("click",()=>records.classList.remove("open"));
 document.getElementById("resultClose").addEventListener("click",()=>resultToast.style.display="none");
 document.getElementById("guideClose").addEventListener("click",hideScienceGuide);
-document.addEventListener("pointerlockchange",()=>{locked=document.pointerLockElement===canvas;statusText.textContent=locked?(currentLab?"Laboratuvar · Serbest dolaşım":currentOffice?"Yönetim alanı · Serbest dolaşım":"Serbest dolaşım aktif"):"İmleç serbest";});
+const pointerToggle=document.getElementById("pointerToggle");
+function syncPointerState(){
+ locked=document.pointerLockElement===canvas;
+ statusText.textContent=locked?(currentLab?"Laboratuvar · Serbest dolaşım":currentOffice?"Yönetim alanı · Serbest dolaşım":"Serbest dolaşım aktif"):"İmleç serbest";
+ pointerToggle.style.display=(!locked&&start.style.display==="none"&&!records.classList.contains("open"))?"inline-flex":"none";
+ if(!locked)Object.keys(keys).forEach(k=>{keys[k]=false;});
+}
+document.addEventListener("pointerlockchange",syncPointerState);
+document.addEventListener("pointerlockerror",()=>{statusText.textContent="Fare kilidi kullanılamadı";pointerToggle.style.display="inline-flex";});
+pointerToggle.addEventListener("click",()=>{if(document.pointerLockElement===canvas){document.exitPointerLock();}else{setPointer();}});
 document.addEventListener("mousemove",e=>{if(!locked)return;yaw-=e.movementX*.00215;pitch=clamp(pitch-e.movementY*.00175,-1.12,1.12);camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;});
-canvas.addEventListener("click",()=>{if(!locked&&start.style.display==="none"&&!records.classList.contains("open"))setPointer();});
+// Pointer lock is re-entered only with the explicit on-screen control; this prevents an unlock click from immediately relocking.
 canvas.addEventListener("mousedown",e=>{if(e.button===0&&locked){currentTarget=findTarget();if(currentTarget){handReach=1;handleInteract(currentTarget);setTimeout(()=>handReach=0,320);}}});
 document.addEventListener("keydown",e=>{
- if(e.code==="Escape"||e.key==="Escape"){
-  // Explicitly release pointer lock; do not immediately request it again.
-  if(document.pointerLockElement&&document.exitPointerLock)document.exitPointerLock();
+ if(e.code==="Escape"||e.key==="Escape"||e.code==="KeyQ"){
+  // Escape or Q exits pointer lock. Q is a fallback if the browser intercepts Escape.
+  if(document.pointerLockElement===canvas&&document.exitPointerLock)document.exitPointerLock();
   locked=false;
   Object.keys(keys).forEach(k=>{keys[k]=false;});
-  statusText.textContent="İmleç serbest";
+  syncPointerState();
   return;
  }
  if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();
