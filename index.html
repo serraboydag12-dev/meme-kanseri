@@ -711,8 +711,8 @@ let currentFloor=1,currentLab=null,currentOffice=null,locked=false,yaw=0,pitch=0
 const worn={coat:false,gloves:false,glasses:false};
 let handReach=0,handHolding=0;
 function updateProgress(){
- const total=completed.size;progressText.textContent=total+" / 18";panelMetricDone.textContent=total+" / 18";recordsList.innerHTML="";
- labData.forEach(lab=>{
+ const total=completed.size;progressText.textContent=total+" / 36";panelMetricDone.textContent=total+" / 36";recordsList.innerHTML="";
+ allLabData.forEach(lab=>{
   const done=lab.experiments.filter((e,i)=>completed.has(lab.id+"-"+i)).map(e=>e.name);
   const d=document.createElement("div");d.className="records-lab";
   const p=document.createElement("p");p.textContent=done.length?("Tamamlandı ("+done.length+"/3): "+done.join(" · ")):"Henüz deney tamamlanmadı.";
@@ -745,7 +745,7 @@ function hideScienceGuide(){scienceGuide.style.display="none";}
 
 function updatePanel(){
  if(currentLab){
-  const lab=labData.find(v=>v.id===currentLab);panelEyebrow.textContent="BİRİNCİ KAT · "+lab.id;panelTitle.textContent=lab.name;panelDesc.textContent="Önce koruyucu ekipmanını tamamla. Cihaz ayarlarını ilgili düğmeye bakıp fare tekerleğini çevirerek yap. Deney sonuçları büyük araştırma raporunda açılır.";
+  const lab=allLabData.find(v=>v.id===currentLab);panelEyebrow.textContent=(lab.floor===2?"İKİNCİ KAT":"BİRİNCİ KAT")+" · "+lab.id;panelTitle.textContent=lab.name;panelDesc.textContent=(lab.floor===2?"DNA ve moleküler veri istasyonlarında sanal örnekleri incele; cihaz ve karşılaştırma ekranlarıyla çalış.":"Önce koruyucu ekipmanını tamamla. Cihaz ve deney istasyonlarıyla çalış; sonuçlar kayıt defterine eklenir.");
   panelMetricLabs.textContent="1 aktif oda";panelMetricExperiments.textContent="3 deney";
   const ul=document.getElementById("panelExperiments");ul.innerHTML="";
   lab.experiments.forEach((e,i)=>{
@@ -761,9 +761,9 @@ function updatePanel(){
   panelMetricLabs.textContent="Yönetim alanı";panelMetricExperiments.textContent="—";document.getElementById("panelExperiments").innerHTML="";
  }else{
   panelEyebrow.textContent="KAT "+currentFloor+" · "+(currentFloor===1?"ARAŞTIRMA ALANI":"AKADEMİK ALAN");
-  panelTitle.textContent=currentFloor===0?"Karşılama ve botanik atriyum":currentFloor===1?"Hücre ve moleküler araştırmalar":currentFloor===2?"İlaç ve akademik araştırmalar":"İleri araştırma ve analiz";
-  panelDesc.textContent=currentFloor===1?"Altı meme kanseri laboratuvarı, 18 deney istasyonu; müdürlük, yönetim toplantı salonu ve ortak alanlar.":currentFloor===0?"Dört kat boyunca yükselen cam botanik bahçesi, su perdesi, mermer dolaşım alanı ve karşılama salonu.":currentFloor===2?"İlaç araştırmaları için altı laboratuvar, bilimsel kütüphane ve akademik toplantı alanları.": "Altı ileri araştırma ve analiz laboratuvarı. Bu kattaki deney içerikleri sonraki tasarım aşamasında eklenecek.";
-  panelMetricLabs.textContent=currentFloor===1?"6 aktif oda":currentFloor===0?"—":"6 birim";panelMetricExperiments.textContent=currentFloor===1?"18 deney":"Hazırlanıyor";document.getElementById("panelExperiments").innerHTML="";
+  panelTitle.textContent=currentFloor===0?"Karşılama ve botanik atriyum":currentFloor===1?"Hücre ve doku araştırmaları":currentFloor===2?"DNA, genomik ve moleküler araştırmalar":"İleri araştırma ve analiz";
+  panelDesc.textContent=currentFloor===1?"Altı hücre, patoloji, görüntüleme ve immünoloji laboratuvarı; 18 deney istasyonu.":currentFloor===0?"Dört kat boyunca yükselen cam botanik bahçesi, su perdesi, mermer dolaşım alanı ve karşılama salonu.":currentFloor===2?"Altı DNA ve moleküler genetik laboratuvarı, 18 sanal araştırma istasyonu ve bilimsel kütüphane.":"Altı ileri araştırma ve analiz laboratuvarı; üçüncü kat deney programı sonraki geliştirme aşamasında.";
+  panelMetricLabs.textContent=currentFloor===1||currentFloor===2?"6 aktif oda":currentFloor===0?"—":"6 birim";panelMetricExperiments.textContent=currentFloor===1||currentFloor===2?"18 deney":"Hazırlanıyor";document.getElementById("panelExperiments").innerHTML="";
  }
  updateProgress();
 }
@@ -860,7 +860,7 @@ offices.forEach(makeOffice);
 bootStage="Deney istasyonları ve hazırlık masaları kuruluyor";
 // Lab rooms are furnished with three individual physical experiment stations and a PPE preparation table.
 function makePreparationTable(lab){
- const side=lab.side,zc=lab.z,x=side*18.4,y=floorY;
+ const side=lab.side,zc=lab.z,x=side*(lab.floor===2?14.25:18.4),y=levels[lab.floor||1];
  registerLabCollider(lab.id,x,zc,1.78,.92);
  makeDesk(scene,x,y,zc,3.25,1.55);
  textPlane(scene,"HAZIRLIK MASASI",2.5,.46,x,y+2.05,zc-0.82,0,"#40545b","#f7f8f3",22);
@@ -904,7 +904,7 @@ function registerInitialStaffColliders(){
  });
 }
 function makeWorkstation(lab,experiment,index){
- const side=lab.side,zc=lab.z,stationZ=zc-5.0+index*5.0,x=side*29.8,y=floorY;
+ const side=lab.side,zc=lab.z,stationZ=zc-5.0+index*5.0,x=side*(lab.floor===2?20.5:29.8),y=levels[lab.floor||1];
  const g=new THREE.Group();g.position.set(x,y,stationZ);scene.add(g);registerLabCollider(lab.id,x,stationZ,1.82,1.30);
  // A generous bench with drawers and a light stone surface.
  box(g,3.35,.15,2.35,M.white,0,1.0,0);box(g,3.38,.08,2.38,M.oakLight,0,1.11,0);
@@ -952,7 +952,7 @@ function makeWorkstation(lab,experiment,index){
 
 
 registerInitialStaffColliders();
-labData.forEach(lab=>{
+allLabData.forEach(lab=>{
  makePreparationTable(lab);
  lab.stations=lab.experiments.map((experiment,index)=>makeWorkstation(lab,experiment,index));
 });
@@ -1027,7 +1027,7 @@ function makeFutureLab(floor,index,pair){
  box(scene,.18,3.2,.16,M.metal,doorX,y+1.6,z-1.42);box(scene,.18,3.2,.16,M.metal,doorX,y+1.6,z+1.42);
  textPlane(scene,pair[0]+"  |  "+pair[1],4,.85,doorX-side*.23,y+3.72,z,-side*Math.PI/2,"#293f47","#f7f8f3",22);
  const t=new THREE.Mesh(new THREE.BoxGeometry(.8,2.8,2.5),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
- t.position.set(doorX-side*.15,y+1.4,z);t.userData={action:"closedLab",code:pair[0]};scene.add(t);interactables.push(t);
+ t.position.set(doorX-side*.15,y+1.4,z);t.userData=floor===2?{action:"labDoor",labId:pair[0]}:{action:"closedLab",code:pair[0]};scene.add(t);interactables.push(t);
 }
 nextFloorLabs.forEach((v,i)=>makeFutureLab(2,i,v));
 advancedLabs.forEach((v,i)=>makeFutureLab(3,i,v));
@@ -1123,7 +1123,7 @@ function addResultPaper(machine,experiment){
  textPlane(p,experiment.name.slice(0,30),.82,.25,0,-.05,.1,0,"#edf0eb","#263b43",10);
 }
 function performExperiment(device){
- const lab=labData.find(v=>v.id===device.userData.labId);const index=device.userData.experimentIndex;const experiment=lab.experiments[index];const key=lab.id+"-"+index;
+ const lab=allLabData.find(v=>v.id===device.userData.labId);const index=device.userData.experimentIndex;const experiment=lab.experiments[index];const key=lab.id+"-"+index;
  if(lab.id==="B-201"&&window.B201ImageLab){
   if(document.pointerLockElement===canvas&&document.exitPointerLock)document.exitPointerLock();
   window.B201ImageLab.open({index:index,onFinish:function(result){
@@ -1158,11 +1158,11 @@ function placeHeld(device){
  say("Örneği cihaza yerleştirdin. Cihaz ekranında örnek yüklendi; sol tıkla veya E tuşuyla ölçümü başlat.");
 }
 function enterLab(lab){
- currentLab=lab.id;currentOffice=null;const side=lab.side;camera.position.set(side*16.0,floorY+1.68,lab.z);yaw=-side*Math.PI/2;pitch=0;camera.rotation.order="YXZ";camera.rotation.set(0,yaw,0);
+ currentLab=lab.id;currentOffice=null;const side=lab.side;camera.position.set(side*16.0,levels[lab.floor||1]+1.68,lab.z);yaw=-side*Math.PI/2;pitch=0;camera.rotation.order="YXZ";camera.rotation.set(0,yaw,0);
  updatePanel();statusText.textContent=worn.coat&&worn.gloves&&worn.glasses?"Laboratuvar · Hazırlık tamam":"Laboratuvar · Hazırlık masası";say(lab.id+" laboratuvarına girdin. İçerideki hazırlık masasından önlük, eldiven ve gözlüğünü al.");}
 function exitLab(){
- const lab=labData.find(v=>v.id===currentLab);if(!lab)return;
- removeHeld();const side=lab.side;camera.position.set(side*13.0,floorY+1.68,lab.z);yaw=side*Math.PI/2;pitch=0;camera.rotation.set(0,yaw,0);currentLab=null;updatePanel();statusText.textContent="Birinci kat · Koridor";say("Laboratuvardan koridora çıktın. Koruyucu ekipmanların üzerinde kalıyor.");}
+ const lab=allLabData.find(v=>v.id===currentLab);if(!lab)return;
+ removeHeld();const side=lab.side;camera.position.set(side*(lab.floor===2?10.2:13.0),levels[lab.floor||1]+1.68,lab.z);yaw=side*Math.PI/2;pitch=0;camera.rotation.set(0,yaw,0);currentLab=null;updatePanel();statusText.textContent=(lab.floor===2?"İkinci kat":"Birinci kat")+" · Koridor";say("Laboratuvardan koridora çıktın. Koruyucu ekipmanların üzerinde kalıyor.");}
 function enterOffice(office){
  currentOffice=office;currentLab=null;camera.position.set(office.x,floorY+1.68,-14.5);yaw=0;pitch=0;camera.rotation.set(0,yaw,0);updatePanel();statusText.textContent="Yönetim alanı";say(office.name+" alanına girdin.");}
 function exitOffice(){
@@ -1171,12 +1171,13 @@ function handleInteract(target){
  if(!target)return;
  const data=target.userData;
  if(data.action==="labDoor"){
-  const lab=labData.find(v=>v.id===data.labId);if(lab)enterLab(lab);return;
+  const lab=allLabData.find(v=>v.id===data.labId);if(lab)enterLab(lab);return;
  }
  if(data.action==="officeDoor"){
   const office=offices.find(v=>v.id===data.officeId);if(office)enterOffice(office);return;
  }
- if(data.action==="closedLab"){say(data.code+" biriminin iç tasarımı sonraki aşamada açılacak.");return;}
+ if(data.action==="closedLab"){say(data.code+" birimi üçüncü katın sonraki geliştirme aşamasında açılacak.");return;}
+ if(data.action==="library"){openLibrary();return;}
  if(data.action==="gear"){
   const type=data.gearType;if(worn[type]){say("Bu ekipmanı zaten giydin.");return;}wearGear(type,target);return;
  }
@@ -1212,9 +1213,10 @@ makeExitTargets();
 function targetPrompt(target){
  if(!target)return "";
  const d=target.userData;
- if(d.action==="labDoor"){const l=labData.find(v=>v.id===d.labId);return "E — "+l.id+" · Laboratuvara gir";}
+ if(d.action==="labDoor"){const l=allLabData.find(v=>v.id===d.labId);return "Açık kapı — yürüyerek "+l.id+" laboratuvarına gir";}
  if(d.action==="officeDoor"){const o=offices.find(v=>v.id===d.officeId);return "E — "+o.name+" içine gir";}
- if(d.action==="closedLab")return "E — "+d.code+" birim bilgisi";
+ if(d.action==="closedLab")return "Üçüncü kat birimi · sonraki geliştirme aşamasında";
+ if(d.action==="library")return "E — Bilimsel kütüphane kataloğunu aç";
  if(d.action==="labExit")return "E — Laboratuvardan koridora çık";
  if(d.action==="officeExit")return "E — Koridora çık";
  if(d.action==="gear")return "E — "+d.label+" al ve giy";
@@ -1270,7 +1272,7 @@ const keys={};
 function clampPlayer(){
  const y=levels[currentFloor]+1.68;camera.position.y=y;
  if(currentLab){
-  const lab=labData.find(v=>v.id===currentLab);if(lab){camera.position.x=clamp(camera.position.x,lab.side<0?-39.4:-12.8,lab.side<0?-12.8:39.4);camera.position.z=clamp(camera.position.z,lab.z-8.4,lab.z+8.4);}
+  const lab=allLabData.find(v=>v.id===currentLab);if(lab){camera.position.x=clamp(camera.position.x,lab.side<0?-39.4:-12.8,lab.side<0?-12.8:39.4);camera.position.z=clamp(camera.position.z,lab.z-8.4,lab.z+8.4);}
  }else if(currentOffice){
   camera.position.x=clamp(camera.position.x,currentOffice.x-2.6,currentOffice.x+2.6);camera.position.z=clamp(camera.position.z,-27.5,-16.0);
  }else{
@@ -1297,12 +1299,25 @@ function resolveLabFurnitureCollision(previousX,previousZ,axis){
 function autoLabDoorTransition(){
  if(currentOffice)return;
  if(currentLab){
-  const lab=labData.find(v=>v.id===currentLab);if(!lab)return;
-  if((lab.side<0&&camera.position.x>-13.55)||(lab.side>0&&camera.position.x<13.55))exitLab();
+  const lab=allLabData.find(v=>v.id===currentLab);if(!lab)return;
+  const threshold=lab.floor===2?10.55:13.55;
+  if((lab.side<0&&camera.position.x>-threshold)||(lab.side>0&&camera.position.x<threshold))exitLab();
   return;
  }
- const lab=labData.find(v=>Math.abs(camera.position.z-v.z)<.85&&((v.side<0&&camera.position.x<-14.35)||(v.side>0&&camera.position.x>14.35)));
+ const lab=allLabData.find(v=>(v.floor||1)===currentFloor&&Math.abs(camera.position.z-v.z)<.85&&((v.side<0&&camera.position.x<-(v.floor===2?11.25:14.35))||(v.side>0&&camera.position.x>(v.floor===2?11.25:14.35))));
  if(lab)enterLab(lab);
+}
+function resolveLabWallCollision(previousX,previousZ,axis){
+ if(!currentLab)return;
+ const lab=allLabData.find(v=>v.id===currentLab);if(!lab)return;
+ const inner=lab.floor===2?10.9:14.0,outer=lab.floor===2?25.55:40.1,halfZ=lab.floor===2?6.4:9.1,doorHalf=lab.floor===2?1.42:1.45;
+ if(axis==="x"){
+  const signedX=camera.position.x*lab.side;
+  if(signedX>outer-.52){camera.position.x=previousX;return;}
+  if(signedX<inner&&Math.abs(camera.position.z-lab.z)>doorHalf){camera.position.x=previousX;return;}
+ }else if(camera.position.z<lab.z-halfZ+.5||camera.position.z>lab.z+halfZ-.5){
+  camera.position.z=previousZ;
+ }
 }
 function movePlayer(dt){
  if(!locked)return;
@@ -1314,9 +1329,9 @@ function movePlayer(dt){
  if(move.lengthSq()>0){
   move.normalize();const speed=(keys.ShiftLeft?7.2:4.7)*dt;
   const oldX=camera.position.x,oldZ=camera.position.z;
-  camera.position.x+=move.x*speed;clampPlayer();resolveLabFurnitureCollision(oldX,oldZ,"x");
+  camera.position.x+=move.x*speed;clampPlayer();resolveLabWallCollision(oldX,oldZ,"x");resolveLabFurnitureCollision(oldX,oldZ,"x");
   const xAfter=camera.position.x,zBefore=camera.position.z;
-  camera.position.z+=move.z*speed;clampPlayer();resolveLabFurnitureCollision(xAfter,zBefore,"z");
+  camera.position.z+=move.z*speed;clampPlayer();resolveLabWallCollision(xAfter,zBefore,"z");resolveLabFurnitureCollision(xAfter,zBefore,"z");
  }
  clampPlayer();autoLabDoorTransition();
 }
