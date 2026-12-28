@@ -51,7 +51,7 @@
  }
  function finish(){
   if(!marks.length){alert("Rapor oluşturmak için önce görüntü üzerinde en az bir ölçüm işareti koy.");return;}
-  const result={title:active.title,credit:active.credit,source:active.url,counts:counts(),total:marks.length};close();if(typeof finishCallback==="function")finishCallback(result);
+  const result={title:active.title,credit:active.credit,source:active.url,license:active.license,counts:counts(),total:marks.length};close();if(typeof finishCallback==="function")finishCallback(result);
  }
  function close(){if(modal)modal.classList.remove("open");active=null;}
  window.B201ImageLab={open:open,close:close};
