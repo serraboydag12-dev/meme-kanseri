@@ -162,24 +162,28 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
 @media(max-width:760px){#researchReport{padding:8px}.report-card{height:calc(100vh - 16px);border-radius:15px}.report-top{padding:15px 15px 12px}.report-top h2{font-size:19px}.report-content{padding:13px}.report-grid{grid-template-columns:1fr}.report-device-list{grid-template-columns:1fr}.report-footer{padding:10px 14px}}
 
 /* Cinematic experiment inspection */
-#inspectionHud{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at center,rgba(9,22,27,.28),rgba(7,17,22,.78));backdrop-filter:blur(5px)}
+#inspectionHud{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:0;background:#071419;backdrop-filter:blur(8px)}
 #inspectionHud.open{display:flex}
-#inspectionCard{width:min(980px,94vw);max-height:90vh;overflow:auto;background:rgba(244,248,246,.97);border:1px solid rgba(255,255,255,.8);border-radius:22px;box-shadow:0 28px 100px #07151c88;color:#21363d;padding:22px}
-#inspectionTop{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
-#inspectionEyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#71857f;font-weight:800}
-#inspectionTitle{font-size:clamp(19px,3vw,28px);font-weight:800;margin:7px 0 5px}
-#inspectionSubtitle{font-size:12px;color:#63777b;line-height:1.6}
-#inspectionVisual{position:relative;margin:18px 0 12px;background:#0b2026;border-radius:15px;min-height:300px;display:grid;place-items:center;overflow:hidden}
-#inspectionVisual canvas{display:block;width:100%;height:auto;max-height:56vh;object-fit:contain}
-#inspectionVisual img{display:none;max-width:100%;max-height:56vh;object-fit:contain}
-#inspectionCredit{font-size:10px;color:#708187;line-height:1.5}
-#inspectionActions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:17px}
+#inspectionCard{width:100vw;height:100dvh;max-height:none;overflow:auto;background:radial-gradient(ellipse at center,#19343b,#071419 72%);color:#e8f0eb;padding:clamp(14px,2.5vw,30px);display:flex;flex-direction:column;justify-content:center}
+#inspectionTop{width:min(1120px,100%);margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+#inspectionEyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9bb9ad;font-weight:800}
+#inspectionTitle{font-size:clamp(19px,3vw,28px);font-weight:800;margin:7px 0 5px;color:#f0f5ef}
+#inspectionSubtitle{font-size:12px;color:#b5c8c1;line-height:1.6}
+#inspectionVisual{position:relative;margin:16px auto 10px;background:#02090b;border:1px solid #47616a;border-radius:50%;width:min(72vh,72vw);height:min(72vh,72vw);min-height:260px;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 12px #12272d,0 0 0 14px #668087,0 0 80px #8fc3b744;clip-path:circle(0% at 50% 50%);transition:clip-path 1.1s cubic-bezier(.2,.75,.2,1)}
+#inspectionHud.open #inspectionVisual{clip-path:circle(72% at 50% 50%)}
+#inspectionVisual canvas{display:block;width:100%;height:100%;object-fit:cover}
+#inspectionVisual img{display:none;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;transform:scale(var(--scope-zoom,1));filter:blur(var(--scope-blur,0px)) brightness(var(--scope-light,1));transition:transform .25s,filter .2s}
+#inspectionVisual .scope-empty{color:#b5c8c1;font-size:12px;text-align:center;padding:20px}
+#microscopeControls{width:min(920px,100%);margin:0 auto;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;color:#c5d7d0}
+.scope-control-group>span,.scope-slider{font-size:9px;letter-spacing:.1em;font-weight:800}.scope-zoom{display:flex;gap:6px;margin-top:7px}.scope-zoom button{border:1px solid #54717a;border-radius:18px;background:#18343b;color:#eaf3ee;padding:8px 12px;font-weight:800;cursor:pointer}.scope-zoom button.active{background:#d6e8df;color:#19353b;border-color:#d6e8df}.scope-slider{display:grid;gap:8px;min-width:140px}.scope-slider input{accent-color:#9fcab7;width:100%}#scopeModeNote{font-size:9px;color:#91aaa2;max-width:180px;line-height:1.4}
+#inspectionCredit{width:min(1120px,100%);margin:12px auto 0;font-size:10px;color:#9db1aa;line-height:1.5;text-align:center}
+#inspectionActions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:13px auto 0}
 #inspectionActions button,#inspectionReturn{border:0;border-radius:11px;padding:12px 17px;font:700 12px system-ui;cursor:pointer}
-#inspectionStart{background:#263f46;color:white}
-#inspectionCancel{background:#e4ebe7;color:#354e54}
-#inspectionReturn{position:fixed;z-index:31;right:22px;bottom:22px;display:none;background:#263f46;color:#fff;box-shadow:0 8px 28px #10252a55}
+#inspectionStart{background:#dcebe3;color:#203b40}
+#inspectionCancel{background:#263e44;color:#d8e7e0;border:1px solid #526970}
+#inspectionReturn{position:fixed;z-index:31;right:22px;bottom:22px;display:none;background:#dcebe3;color:#203b40;box-shadow:0 8px 28px #10252a55}
 #inspectionReturn.show{display:block}
-@media(max-width:650px){#inspectionHud{padding:9px}#inspectionCard{padding:15px;border-radius:16px}#inspectionVisual{min-height:210px}#inspectionActions button{flex:1}}
+@media(max-width:650px){#inspectionCard{padding:12px}#inspectionVisual{width:min(72vw,52vh);height:min(72vw,52vh);min-height:220px;margin:13px auto}#microscopeControls{gap:12px}.scope-slider{min-width:112px}#inspectionActions button{flex:1}}
 
 </style>
 </head>
@@ -275,6 +279,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
  <section id="inspectionCard" role="dialog" aria-modal="true" aria-labelledby="inspectionTitle">
   <div id="inspectionTop"><div><div id="inspectionEyebrow">MAMMA LAB · YAKIN PLAN İNCELEME</div><div id="inspectionTitle">Numune incelemesi</div><div id="inspectionSubtitle">Kamera numuneye yaklaşıyor.</div></div></div>
   <div id="inspectionVisual"><canvas id="inspectionCanvas" width="1200" height="620"></canvas><img id="inspectionImage" alt="Yayımlanmış bilimsel mikroskop görüntüsü"/></div>
+  <div id="microscopeControls" aria-label="Mikroskop görüntü ayarları"><div class="scope-control-group"><span>BÜYÜTME</span><div class="scope-zoom"><button type="button" data-zoom="1">4X</button><button type="button" data-zoom="1.7">10X</button><button type="button" data-zoom="2.5">40X</button><button type="button" data-zoom="3.2">100X</button></div></div><label class="scope-slider">İNCE ODAK<input id="scopeFocus" type="range" min="0" max="8" value="0"/></label><label class="scope-slider">IŞIK<input id="scopeLight" type="range" min="55" max="150" value="100"/></label><span id="scopeModeNote">Dijital yakınlaştırma · Optik büyütme verisi değildir.</span></div>
   <div id="inspectionCredit"></div>
   <div id="inspectionActions"><button id="inspectionCancel" type="button">Vazgeç</button><button id="inspectionStart" type="button">İncelemeyi başlat</button></div>
  </section>
@@ -1216,6 +1221,11 @@ function addResultPaper(machine,experiment){
 
 let cinematicTween=null,cinematicActive=false,cinematicDevice=null;
 const inspectionHud=document.getElementById("inspectionHud"),inspectionTitle=document.getElementById("inspectionTitle"),inspectionSubtitle=document.getElementById("inspectionSubtitle"),inspectionCanvas=document.getElementById("inspectionCanvas"),inspectionImage=document.getElementById("inspectionImage"),inspectionCredit=document.getElementById("inspectionCredit"),inspectionStart=document.getElementById("inspectionStart"),inspectionCancel=document.getElementById("inspectionCancel"),inspectionReturn=document.getElementById("inspectionReturn");
+const scopeFocus=document.getElementById("scopeFocus"),scopeLight=document.getElementById("scopeLight"),scopeZoomButtons=[...document.querySelectorAll("[data-zoom]")];let scopeZoom=1;
+function setScopeZoom(v){scopeZoom=Number(v);inspectionImage.style.setProperty("--scope-zoom",String(scopeZoom));scopeZoomButtons.forEach(b=>b.classList.toggle("active",Number(b.dataset.zoom)===scopeZoom));}
+scopeZoomButtons.forEach(b=>b.addEventListener("click",()=>setScopeZoom(b.dataset.zoom)));
+scopeFocus.addEventListener("input",()=>inspectionImage.style.setProperty("--scope-blur",((8-Number(scopeFocus.value))*.22).toFixed(2)+"px"));
+scopeLight.addEventListener("input",()=>inspectionImage.style.setProperty("--scope-light",(Number(scopeLight.value)/100).toFixed(2)));
 const publishedInspectionImages={
  "B-201-0":{url:"https://upload.wikimedia.org/wikipedia/commons/b/b4/MCF7s.jpg",credit:"MCF-7 floresan hücre görüntüsü · Ian P. Newton ve Paul L. Appleton · Wikimedia Commons · CC BY-SA 4.0",kind:"published"},
  "B-201-1":{url:"https://pubs.rsc.org/image/article/2019/RA/c9ra03130h/c9ra03130h-f4_hi-res.gif",credit:"Yayımlanmış MCF-7 araştırma görseli · RSC Advances (2019) · CC BY-NC 3.0",kind:"published"},
@@ -1254,7 +1264,8 @@ function openInspection(device){
  inspectionSubtitle.textContent="Kamera numune yuvasına yaklaşıyor. İnceleme, "+device.userData.labId+" istasyonunda açılacak.";
  const published=publishedInspectionImages[device.userData.labId+"-"+device.userData.experimentIndex];
  inspectionImage.style.display=published?"block":"none";inspectionCanvas.style.display=published?"none":"block";
- if(published){inspectionImage.src=published.url;inspectionCredit.textContent=published.credit+" · Görsel yayımlanmış kaynaktan; bu oturumda yeni deney verisi değildir.";}
+ setScopeZoom(1);scopeFocus.value="8";scopeLight.value="100";inspectionImage.style.setProperty("--scope-blur","0px");inspectionImage.style.setProperty("--scope-light","1");
+ if(published){inspectionImage.src=published.url;inspectionCredit.textContent=published.credit+" · Yayımlanmış araştırma görselidir; yakınlaştırma/odak/ışık kontrolleri eğitim amaçlı dijital görüntü simülasyonudur, yeni optik ölçüm değildir.";}
  else{drawInspectionSchematic(device);inspectionCredit.textContent="Bu yakın plan, deneyin konusunu anlatan eğitim amaçlı şematik görseldir. Gerçek numune fotoğrafı veya ölçüm verisi değildir.";}
  inspectionHud.classList.remove("open");inspectionHud.setAttribute("aria-hidden","true");inspectionReturn.classList.remove("show");
 }
