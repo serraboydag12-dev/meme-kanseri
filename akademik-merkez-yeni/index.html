@@ -535,11 +535,17 @@ function getB201Control(device,key,fallback){
 function numberFromControl(device,key,fallback){
  const raw=getB201Control(device,key,String(fallback)),n=Number(String(raw).replace(/[^0-9.]/g,""));return Number.isFinite(n)?n:fallback;
 }
-function captureB201Equipment(){
- return b201InstrumentRegistry.map(device=>({
+function captureB201Equipment(key,mainDevice){
+ const relevant={
+  "B-201-0":["Sınıf II biyogüvenlik kabini","CO₂ hücre kültürü inkübatörü","Ters mikroskop","Mikroplaka okuyucu"],
+  "B-201-1":["Sınıf II biyogüvenlik kabini","CO₂ hücre kültürü inkübatörü","Ters mikroskop","Masaüstü santrifüj","Otomatik hücre sayacı"],
+  "B-201-2":["Sınıf II biyogüvenlik kabini","CO₂ hücre kültürü inkübatörü","Ters mikroskop","Koloni görüntüleme ve analiz ünitesi"]
+ }[key]||[];
+ return b201InstrumentRegistry.filter(device=>device===mainDevice||relevant.includes(device.userData.deviceName)).map(device=>({
   name:device.userData.deviceName||"Cihaz",
   state:device.userData.deviceOn?"Açık":"Hazır / beklemede",
-  controls:(device.userData.controls||[]).map(c=>c.label+": "+controlDisplay(c))
+  controls:(device.userData.controls||[]).map(c=>c.label+": "+controlDisplay(c)),
+  used:device===mainDevice||device.userData.deviceOn
  }));
 }
 function calculateB201Output(key,device){
@@ -567,7 +573,7 @@ function calculateB201Output(key,device){
   output={summary:"Sentetik koloni görüntüsündeki nesneler, seçilen görüntü eşiği ve minimum alan ayarlarına göre yeniden sayıldı.",metrics:[["Kontrol kolonisi",String(values[0])],["Model A kolonisi",String(values[1])],["Model B kolonisi",String(values[2])],["Koloni eşiği",colonyThreshold+"%"],["Minimum alan",String(minimumArea)]],bars:values.map(v=>v/Math.max(...values)*100)};
   analysis="Kontrol ve model gruplarındaki koloni sayıları farklıdır. Eşik ve minimum alan ayarları küçük veya düşük kontrastlı nesnelerin dahil edilmesini etkiler. Koloni sayısı uzun dönem koloni oluşturma kapasitesine ilişkin bir göstergedir; kısa süreli metabolik canlılık ölçümüyle aynı biyolojik çıktıyı ölçmez.";
  }
- return {output:output,rows:rows,analysis:analysis,research:researchGuides[key],equipment:captureB201Equipment()};
+ return {output:output,rows:rows,analysis:analysis,research:researchGuides[key],equipment:captureB201Equipment(key,device)};
 }
 function openB201Report(title,experiment,device,report){
  const research=report.research||{},metrics=report.output.metrics||[];
@@ -576,7 +582,7 @@ function openB201Report(title,experiment,device,report){
  const metricRows=metrics.map(m=>"<tr><td>"+htmlSafe(m[0])+"</td><td><b>"+htmlSafe(m[1])+"</b></td></tr>").join("");
  const dataRows=report.rows.map(r=>"<tr><td>"+htmlSafe(r.sample)+"</td><td>"+htmlSafe(r.replicates)+"</td><td><b>"+htmlSafe(r.mean)+"</b></td><td>"+htmlSafe(r.relative)+"</td></tr>").join("");
  const bars=metrics.map((m,i)=>{const v=report.output.bars[i]||0;return "<div class=\"report-bar-row\"><span>"+htmlSafe(m[0])+"</span><div class=\"report-bar-track\"><div class=\"report-bar-fill\" style=\"width:"+Math.max(2,Math.min(100,v))+"%\"></div></div><strong>"+htmlSafe(m[1])+"</strong></div>";}).join("");
- const equipment=report.equipment.map(e=>"<div class=\"report-device\"><strong>"+htmlSafe(e.name)+"</strong><span>"+htmlSafe(e.state)+"</span><span>"+htmlSafe(e.controls.length?e.controls.join(" · "):"Kullanıcı ayarı yok")+"</span></div>").join("");
+ const equipment=report.equipment.map(e=>"<div class=\"report-device\"><strong>"+htmlSafe(e.name)+(e.used?" · Kullanıldı":" · Yöntemde yer alıyor")+"</strong><span>"+htmlSafe(e.state)+"</span><span>"+htmlSafe(e.controls.length?e.controls.join(" · "):"Kullanıcı ayarı yok")+"</span></div>").join("");
  const sources=(research.sources||[]).map(v=>"<a href=\""+htmlSafe(v.url)+"\" target=\"_blank\" rel=\"noopener noreferrer\">"+htmlSafe(v.label)+"</a>").join("");
  reportBody.innerHTML=
   "<div class=\"report-warning\"><b>Veri kaynağı:</b> Bu oturumda kullanılan sayılar sentetik eğitim verisidir. Gerçek MCF-7 kültürü, insan örneği veya klinik ölçüm değildir. Cihaz ayarları yalnızca eğitim simülasyonunda etkilidir.</div>"+
@@ -678,6 +684,7 @@ function adjustDeviceControl(target,deltaY){
  if(!(worn.coat&&worn.gloves&&worn.glasses)){say("Cihaz ayarlarından önce koruyucu ekipmanlarını tamamla.");return;}
  const direction=deltaY<0?1:-1;
  control.index=clamp(control.index+direction,0,control.options.length-1);
+ if(control.device.userData.action==="utilityDevice"&&!control.device.userData.deviceOn){say("Önce cihazın açma düğmesine bas. Ardından ayar düğmesini tekerlekle çevir.");return;}
  if(control.knob)control.knob.rotation.z=control.index*.55;
  if(control.marker)control.marker.rotation.z=control.index*.55;
  updateDeviceScreen(control.device,control.device.userData.ready?"loaded":"idle");
@@ -883,6 +890,10 @@ function makeWorkstation(lab,experiment,index){
   machine.userData.deviceName=names[index];
   if(index===0){
    box(machine,.92,.055,.72,M.white,0,1.46,.08);box(machine,.84,.028,.64,M.glass,0,1.50,.08,false);
+   const plateGrid=new THREE.Group();plateGrid.position.set(-.39,1.525,-.22);machine.add(plateGrid);
+   for(let row=0;row<8;row++)for(let col=0;col<12;col++){
+    cylinder(plateGrid,.022,.022,.012,mat(0x9bb8ad,.35),col*.071,row*.001,row*.071,10);
+   }
    addDeviceControl(machine,"wavelength","Okuma dalga boyu",["450 nm","490 nm","520 nm","570 nm","600 nm","620 nm"],3,.57,.77);
    addDeviceControl(machine,"gain","Sinyal kazancı",["1","2","3","4","5"],2,-.57,.77);
   }else if(index===1){
@@ -1129,6 +1140,7 @@ function handleInteract(target){
  if(data.action==="deviceControl"){say("Ayarı fare tekerleğini çevirerek değiştir.");return;}
  if(data.action==="utilityDevice"){
   if(!(worn.coat&&worn.gloves&&worn.glasses)){say("Cihazları kullanmadan önce koruyucu ekipmanlarını giy.");return;}
+  if(heldObject){placeHeld(target);return;}
   data.deviceOn=!data.deviceOn;updateDeviceScreen(target,data.deviceOn?"active":"idle");say(data.deviceName+(data.deviceOn?" etkinleştirildi.":" bekleme durumuna alındı."));return;
  }
  if(data.action==="device"){
