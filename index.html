@@ -1069,6 +1069,9 @@ function makeB201UtilityDevice(name,x,y,z,scale,kind,accent,detail){
 /* A dedicated optical microscope and control console share one uncluttered bench. */
 makeDesk(scene,-22.0,floorY,-14.0,3.7,1.65);
 const opticalScope=makeMicroscope(scene,-22.8,floorY,-14.0,.82);opticalScope.rotation.y=-Math.PI/2;
+opticalScope.userData.isOpticalScope=true;opticalScope.userData.labId="B-201";opticalScope.userData.experimentIndex=0;opticalScope.userData.experiment={name:"Mikroskop okülerinden MCF-7 floresan hücre incelemesi"};
+opticalScope.userData.slot=new THREE.Group();opticalScope.userData.slot.position.set(.28,2.15,-.52);opticalScope.add(opticalScope.userData.slot);
+addInvisibleTarget(opticalScope,.72,.58,.62,.28,2.15,-.38,{action:"microscopeView"});
 
 const scopeConsole=makeB201UtilityDevice("Ters mikroskop",-21.0,floorY+1.08,-14.0,.72,"microscope",0x5b8792,"none");
 box(scopeConsole,.86,.08,.64,M.white,0,1.44,.10);
@@ -1246,6 +1249,7 @@ function openInspection(device){
  const toPos=sample.clone().addScaledVector(lookDir,-1.85);toPos.y=Math.max(levels[currentFloor]+1.2,Math.min(sample.y+.28,toPos.y+.5));
  const temp=new THREE.PerspectiveCamera(camera.fov,camera.aspect,camera.near,camera.far);temp.position.copy(toPos);temp.lookAt(sample);
  cinematicTween={fromPos,fromQuat,toPos,toQuat:temp.quaternion.clone(),sample,start:performance.now(),duration:1450,phase:"in"};
+ if(device.userData.isOpticalScope){device.userData.experimentDevice=interactables.find(v=>v.userData&&v.userData.action==="device"&&v.userData.labId==="B-201"&&v.userData.experimentIndex===0)||null;}
  inspectionTitle.textContent=device.userData.experiment.name;
  inspectionSubtitle.textContent="Kamera numune yuvasına yaklaşıyor. İnceleme, "+device.userData.labId+" istasyonunda açılacak.";
  const published=publishedInspectionImages[device.userData.labId+"-"+device.userData.experimentIndex];
@@ -1273,7 +1277,7 @@ function updateCinematic(now){
   else{cinematicActive=false;cinematicDevice=null;}
  }
 }
-inspectionStart.addEventListener("click",()=>{const d=cinematicDevice;inspectionHud.classList.remove("open");inspectionHud.setAttribute("aria-hidden","true");if(d)performExperiment(d);});
+inspectionStart.addEventListener("click",()=>{const d=cinematicDevice;inspectionHud.classList.remove("open");inspectionHud.setAttribute("aria-hidden","true");if(d)performExperiment(d.userData.experimentDevice||d);});
 inspectionCancel.addEventListener("click",restoreInspection);
 inspectionReturn.addEventListener("click",restoreInspection);
 
@@ -1348,6 +1352,7 @@ function handleInteract(target){
   if(!(worn.coat&&worn.gloves&&worn.glasses)){say("Cihazları kullanmadan önce koruyucu ekipmanlarını giy.");return;}
   data.deviceOn=!data.deviceOn;updateDeviceScreen(target,data.deviceOn?"active":"idle");say(data.deviceName+(data.deviceOn?" etkinleştirildi.":" bekleme durumuna alındı."));return;
  }
+ if(data.action==="microscopeView"){openInspection(opticalScope);return;}
  if(data.action==="device"){
   if(!(worn.coat&&worn.gloves&&worn.glasses)){say("Deney istasyonlarını kullanmadan önce koruyucu ekipmanlarını giy.");return;}
   if(heldObject){placeHeld(target);return;}
@@ -1378,6 +1383,7 @@ function targetPrompt(target){
  if(d.action==="deviceControl"){const c=d.controlRef;return c?"Fare tekerleği — "+c.label+": "+controlDisplay(c):"Fare tekerleği ile ayarla";}
  if(d.action==="utilityDevice")return "E / Sol tık — "+d.deviceName+" aç / kapat";
  if(d.action==="sample")return heldObject?"Önce elindeki örneği yerleştir":"E — "+target.userData.labId+" örneğini eline al";
+ if(d.action==="microscopeView")return "E / Sol tık — Mikroskop merceğinden gerçek görüntüyü incele";
  if(d.action==="device"){
   if(heldObject)return "E — Örneği cihazın yuvasına yerleştir";
   if(d.ready)return d.done?"E — Ayarlarla yeniden ölçüm yap":"E — Simülasyon ölçümünü başlat";
