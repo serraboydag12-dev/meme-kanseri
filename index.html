@@ -646,6 +646,20 @@ secondFloorLabData.forEach((lab,i)=>lab.experiments.forEach((e,j)=>{
  };
 }));
 Object.assign(simulatedOutputs,molecularOutputs);
+const advancedMetrics=[
+ [[["İncelenen gen","24"],["Model kümeleri","4"],["Değişken gen","8"]],[["Ağ düğümü","18"],["Bağlantı","42"],["Merkez düğüm","3"]],[["Eşleşen yolak","7"],["Ortak gen","12"],["Karşılaştırılan liste","3"]]],
+ [[["Protein kaydı","32"],["Farklılaşan profil","9"],["Grup","3"]],[["Spektrum tepesi","14"],["Eşleşme etiketi","8"],["Belirsiz tepe","2"]],[["Protein ailesi","6"],["Sınıflandırılan kayıt","28"],["Diğer","4"]]],
+ [[["Zaman noktası","6"],["Model sinyal","0,82"],["Eğilim","Artan"]],[["Kalibratör noktası","5"],["Model uyumu","0,96"],["Artık fark","0,04"]],[["Gösterge","4"],["Karşılaştırılan örnek","3"],["Farklı model değer","2"]]],
+ [[["Yolak bileşeni","12"],["Bağlantı","17"],["Model akışı","Orta"]],[["Metabolit","8"],["Farklılaşan değer","3"],["Koşul","2"]],[["Glikoliz göstergesi","68%"],["Oksidatif gösterge","52%"],["Model koşul","B"]]],
+ [[["Belirteç","4"],["Karşılaştırılan model","3"],["Farklı değer","2"]],[["Veri noktası","24"],["İlişki ölçüsü","0,64"],["Model yönü","Pozitif"]],[["Kanıt başlığı","5"],["Kaynak kaydı","3"],["Belirsizlik notu","Var"]]],
+ [[["İşaretli alan","16"],["Model maskesi","0,84"],["Eğitim görüntüsü","1"]],[["Doğru etiket","18"],["Model tahmini","21"],["Yanlış sınıf","3"]],[["Model A hata","5"],["Model B hata","3"],["Örnek sayısı","24"]]]
+];
+const advancedOutputs={};
+thirdFloorLabData.forEach((lab,i)=>lab.experiments.forEach((e,j)=>{
+ const metrics=advancedMetrics[i][j];
+ advancedOutputs[lab.id+"-"+j]={summary:e.result+" Bu ekrandaki değerler sentetik eğitim verisidir.",metrics:metrics,bars:[78,62,88]};
+}));
+Object.assign(simulatedOutputs,advancedOutputs);
 
 
 function getB201Control(device,key,fallback){
@@ -810,7 +824,7 @@ function registerB201Instrument(device,name,kind){
 }
 function adjustDeviceControl(target,deltaY){
  const control=target&&target.userData.controlRef;if(!control)return;
- if(currentLab!=="B-201"){say("Bu kontrol yalnızca B-201 laboratuvarında kullanılabilir.");return;}
+ if(!control.device.userData.labId||currentLab!==control.device.userData.labId){say("Bu ayar yalnızca ilgili laboratuvarda kullanılabilir.");return;}
  if(!(worn.coat&&worn.gloves&&worn.glasses)){say("Cihaz ayarlarından önce koruyucu ekipmanlarını tamamla.");return;}
  if(control.device.userData.action==="utilityDevice"&&!control.device.userData.deviceOn){say("Önce cihazın açma düğmesine bas. Ardından ayar düğmesini tekerlekle çevir.");return;}
  const direction=deltaY<0?1:-1;
@@ -1042,8 +1056,35 @@ function makeWorkstation(lab,experiment,index){
    box(machine,.94,.055,.78,M.dark,0,1.48,.12);for(let row=0;row<4;row++)for(let col=0;col<6;col++)cylinder(machine,.035,.035,.035,mat((row+col)%2?0x83a89a:0x8c9fb7,.32),-.35+col*.14,1.53,.12-.21+row*.14,12);
   }else if(lab.id==="B-306"){
    cylinder(machine,.35,.35,.06,M.glass,0,1.49,.12,24);for(let k=0;k<10;k++){const a=k*Math.PI/5;sphere(machine,.035,.035,.035,k%2?mat(0x86bca8,.28):mat(0xb58f74,.28),Math.cos(a)*.23,1.55,.12+Math.sin(a)*.23);}
+  }else if(lab.id==="B-401"){
+   box(machine,1.02,.06,.72,M.dark,0,1.48,.12);for(let k=0;k<6;k++)box(machine,.07,.12+(k%3)*.12,.045,mat(0x8ab4a1,.4),-.38+k*.15,1.58+(k%3)*.06,.12,false);
+  }else if(lab.id==="B-402"){
+   box(machine,.94,.07,.72,M.dark,0,1.48,.12);for(let k=0;k<8;k++){const a=k*.78;sphere(machine,.06,.06,.06,k%2?mat(0x88b8a4,.35):mat(0xb78c72,.35),Math.cos(a)*.27,1.62+Math.sin(a)*.12,.12+Math.sin(a*1.4)*.2);}
+  }else if(lab.id==="B-403"){
+   box(machine,1.0,.07,.72,M.dark,0,1.48,.12);for(let k=0;k<5;k++)cylinder(machine,.035,.035,.30,M.glass,-.32+k*.16,1.67,.12,12);
+  }else if(lab.id==="B-404"){
+   cylinder(machine,.36,.36,.07,M.dark,0,1.5,.12,32);for(let k=0;k<8;k++){const a=k*Math.PI/4;sphere(machine,.055,.055,.055,k%2?mat(0x8db69c,.4):mat(0xc59b70,.4),Math.cos(a)*.31,1.62,.12+Math.sin(a)*.31);}
+  }else if(lab.id==="B-405"){
+   box(machine,.96,.06,.74,M.dark,0,1.48,.12);for(let k=0;k<3;k++)box(machine,.16,.24,.12,[mat(0x7ca38f,.35),mat(0xb99478,.35),mat(0x8299b6,.35)][k],-.25+k*.25,1.64,.12,false);
+  }else if(lab.id==="B-406"){
+   box(machine,1.02,.06,.72,M.dark,0,1.48,.12);for(let k=0;k<4;k++){const panel=box(machine,.19,.20,.025,k%2?mat(0x79a38e,.4):mat(0xb58b84,.4),-.30+k*.20,1.64,.18,false);panel.rotation.z=(k%2?-.15:.15);}
   }
  }
+ const advancedControls={
+  "B-301":[["purity","Saflık eşiği",["Düşük","Orta","Yüksek","Çok yüksek"],2],["integrity","Bütünlük",["Düşük","Orta","Yüksek"],2]],
+  "B-302":[["coverage","Kapsama",["Düşük","Orta","Yüksek","Çok yüksek"],2],["match","Eşleşme filtresi",["Gevşek","Dengeli","Sıkı"],1]],
+  "B-303":[["evidence","Kanıt görünümü",["Temel","Genişletilmiş","Tüm alanlar"],1],["annotation","Anotasyon",["Gen","Transkript","Bölge"],0]],
+  "B-304":[["region","Bölge seçimi",["A","B","C","D"],1],["threshold","Metilasyon eşiği",["Düşük","Orta","Yüksek"],1]],
+  "B-305":[["normalization","Normalizasyon",["Referans A","Referans B","Çoklu referans"],1],["expression","İfade ölçeği",["Göreceli","Log2","Z-skor"],0]],
+  "B-306":[["signal","Sinyal eşiği",["Düşük","Orta","Yüksek"],1],["reference","Referans tipi",["Tekli","İkili","Panel"],2]],
+  "B-401":[["cluster","Küme sayısı",["2","3","4","5","6"],2],["filter","Gen filtresi",["Gevşek","Dengeli","Sıkı"],1]],
+  "B-402":[["abundance","Bolluk ölçeği",["Göreceli","Normalize","Log2"],1],["peak","Tepe eşiği",["Düşük","Orta","Yüksek"],1]],
+  "B-403":[["calibration","Kalibrasyon",["Doğrusal","İki bölgeli","Karşılaştırmalı"],0],["window","Zaman penceresi",["Kısa","Orta","Uzun"],1]],
+  "B-404":[["pathway","Yolak",["Glikoliz","Oksidatif","Karşılaştırmalı"],2],["model","Model koşulu",["A","B","C"],1]],
+  "B-405":[["panel","Panel kapsamı",["Dar","Orta","Geniş"],1],["evidence","Kanıt görünümü",["Ön çalışma","Çoklu kaynak","Geniş"],1]],
+  "B-406":[["threshold","Maske eşiği",["Düşük","Orta","Yüksek"],1],["model","Model seçimi",["A","B"],0]]
+ };
+ (advancedControls[lab.id]||[]).forEach((c,i)=>addDeviceControl(machine,c[0],c[1],c[2],c[3],i===0?-.42:.42,.78));
  if(lab.id==="B-201"){
   const names=["Görüntü analiz istasyonu","Dijital hücre sayım istasyonu","Koloni görüntüleme ve analiz ünitesi"];
   machine.userData.deviceName=names[index];
@@ -1477,7 +1518,7 @@ document.addEventListener("pointerlockchange",syncPointerState);
 document.addEventListener("pointerlockerror",()=>{statusText.textContent="Fare kilidi kullanılamadı";pointerToggle.style.display="inline-flex";});
 pointerToggle.addEventListener("click",()=>{if(document.pointerLockElement===canvas){document.exitPointerLock();}else{setPointer();}});
 document.addEventListener("mousemove",e=>{if(!locked)return;yaw-=e.movementX*.00215;pitch=clamp(pitch-e.movementY*.00175,-1.12,1.12);camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;});
-document.addEventListener("wheel",e=>{if(!locked||currentLab!=="B-201")return;const target=findTarget();if(target&&target.userData.action==="deviceControl"){e.preventDefault();adjustDeviceControl(target,e.deltaY);}},{passive:false});
+document.addEventListener("wheel",e=>{if(!locked||!currentLab)return;const target=findTarget();if(target&&target.userData.action==="deviceControl"){e.preventDefault();adjustDeviceControl(target,e.deltaY);}},{passive:false});
 // Pointer lock is re-entered only with the explicit on-screen control; this prevents an unlock click from immediately relocking.
 canvas.addEventListener("mousedown",e=>{if(e.button===0&&locked){currentTarget=findTarget();if(currentTarget){handReach=1;handleInteract(currentTarget);setTimeout(()=>handReach=0,320);}}});
 document.addEventListener("keydown",e=>{
