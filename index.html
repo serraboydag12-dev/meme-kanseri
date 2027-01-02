@@ -162,6 +162,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
 @media(max-width:760px){#researchReport{padding:8px}.report-card{height:calc(100vh - 16px);border-radius:15px}.report-top{padding:15px 15px 12px}.report-top h2{font-size:19px}.report-content{padding:13px}.report-grid{grid-template-columns:1fr}.report-device-list{grid-template-columns:1fr}.report-footer{padding:10px 14px}}
 
 /* Cinematic experiment inspection */
+#microscopeQuickOpen{position:fixed;z-index:29;left:50%;bottom:72px;transform:translateX(-50%);display:none;border:1px solid #d2e6dc;border-radius:24px;padding:13px 19px;background:rgba(19,49,55,.96);color:#eef7f0;font:800 12px system-ui;box-shadow:0 12px 35px #07151c66;cursor:pointer;pointer-events:auto}
+#microscopeQuickOpen:hover{background:#d8ece1;color:#19363c}
 #inspectionHud{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:0;background:#071419;backdrop-filter:blur(8px)}
 #inspectionHud.open{display:flex}
 #inspectionCard{width:100vw;height:100dvh;max-height:none;overflow:auto;background:radial-gradient(ellipse at center,#19343b,#071419 72%);color:#e8f0eb;padding:clamp(14px,2.5vw,30px);display:flex;flex-direction:column;justify-content:center}
@@ -301,6 +303,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e7edef;col
  </section>
 </div>
 <button id="inspectionReturn" type="button">Kamerayı eski konumuna döndür</button>
+<button id="microscopeQuickOpen" type="button">Mikroskoba yaklaş · Hücreleri incele</button>
 <script>
 (function(){
 "use strict";
@@ -1124,7 +1127,7 @@ makeDesk(scene,-22.0,floorY,-14.0,3.7,1.65);
 const opticalScope=makeMicroscope(scene,-22.8,floorY,-14.0,.82);opticalScope.rotation.y=-Math.PI/2;
 opticalScope.userData.isOpticalScope=true;opticalScope.userData.labId="B-201";opticalScope.userData.experimentIndex=0;opticalScope.userData.experiment={name:"Mikroskop okülerinden MCF-7 floresan hücre incelemesi"};
 opticalScope.userData.slot=new THREE.Group();opticalScope.userData.slot.position.set(.28,2.15,-.52);opticalScope.add(opticalScope.userData.slot);
-addInvisibleTarget(opticalScope,.72,.58,.62,.28,2.15,-.38,{action:"microscopeView"});
+addInvisibleTarget(opticalScope,1.15,.92,.95,.28,2.15,-.38,{action:"microscopeView"});
 
 const scopeConsole=makeB201UtilityDevice("Ters mikroskop",-21.0,floorY+1.08,-14.0,.72,"microscope",0x5b8792,"none");
 box(scopeConsole,.86,.08,.64,M.white,0,1.44,.10);
@@ -1267,13 +1270,14 @@ function addResultPaper(machine,experiment){
  textPlane(p,experiment.name.slice(0,30),.82,.25,0,-.05,.1,0,"#edf0eb","#263b43",10);
 }
 
-let cinematicTween=null,cinematicActive=false,cinematicDevice=null;
+let cinematicTween=null,cinematicActive=false,cinematicDevice=null,cinematicReturnPose=null;
 const inspectionHud=document.getElementById("inspectionHud"),inspectionTitle=document.getElementById("inspectionTitle"),inspectionSubtitle=document.getElementById("inspectionSubtitle"),inspectionCanvas=document.getElementById("inspectionCanvas"),inspectionImage=document.getElementById("inspectionImage"),inspectionCredit=document.getElementById("inspectionCredit"),inspectionStart=document.getElementById("inspectionStart"),inspectionCancel=document.getElementById("inspectionCancel"),inspectionReturn=document.getElementById("inspectionReturn");
-const scopeFocus=document.getElementById("scopeFocus"),scopeLight=document.getElementById("scopeLight"),scopeZoomButtons=[...document.querySelectorAll("[data-zoom]")];let scopeZoom=1;
+const scopeFocus=document.getElementById("scopeFocus"),scopeLight=document.getElementById("scopeLight"),scopeZoomButtons=[...document.querySelectorAll("[data-zoom]")],microscopeQuickOpen=document.getElementById("microscopeQuickOpen");let scopeZoom=1;
 function setScopeZoom(v){scopeZoom=Number(v);inspectionImage.style.setProperty("--scope-zoom",String(scopeZoom));scopeZoomButtons.forEach(b=>b.classList.toggle("active",Number(b.dataset.zoom)===scopeZoom));}
 scopeZoomButtons.forEach(b=>b.addEventListener("click",()=>setScopeZoom(b.dataset.zoom)));
 scopeFocus.addEventListener("input",()=>inspectionImage.style.setProperty("--scope-blur",((8-Number(scopeFocus.value))*.22).toFixed(2)+"px"));
 scopeLight.addEventListener("input",()=>inspectionImage.style.setProperty("--scope-light",(Number(scopeLight.value)/100).toFixed(2)));
+microscopeQuickOpen.addEventListener("click",()=>{if(currentLab==="B-201"&&!cinematicActive)openInspection(opticalScope);});
 const publishedInspectionImages={
  "B-201-0":{url:"https://upload.wikimedia.org/wikipedia/commons/b/b4/MCF7s.jpg",credit:"MCF-7 floresan hücre görüntüsü · Ian P. Newton ve Paul L. Appleton · Wikimedia Commons · CC BY-SA 4.0",kind:"published"},
  "B-201-1":{url:"https://pubs.rsc.org/image/article/2019/RA/c9ra03130h/c9ra03130h-f4_hi-res.gif",credit:"Yayımlanmış MCF-7 araştırma görseli · RSC Advances (2019) · CC BY-NC 3.0",kind:"published"},
@@ -1303,10 +1307,12 @@ function openInspection(device){
  if(cinematicActive)return;cinematicDevice=device;cinematicActive=true;inspectionHud.classList.toggle("microscope-mode",!!device.userData.isOpticalScope);
  if(document.pointerLockElement===canvas&&document.exitPointerLock)document.exitPointerLock();locked=false;Object.keys(keys).forEach(k=>keys[k]=false);syncPointerState();
  const sample=new THREE.Vector3();device.userData.slot.getWorldPosition(sample);
- const fromPos=camera.position.clone(),fromQuat=camera.quaternion.clone(),lookDir=sample.clone().sub(fromPos).normalize();
- const toPos=sample.clone().addScaledVector(lookDir,-1.85);toPos.y=Math.max(levels[currentFloor]+1.2,Math.min(sample.y+.28,toPos.y+.5));
- const temp=new THREE.PerspectiveCamera(camera.fov,camera.aspect,camera.near,camera.far);temp.position.copy(toPos);temp.lookAt(sample);
- cinematicTween={fromPos,fromQuat,toPos,toQuat:temp.quaternion.clone(),sample,start:performance.now(),duration:1450,phase:"in"};
+ const fromPos=camera.position.clone(),fromQuat=camera.quaternion.clone();cinematicReturnPose={position:fromPos.clone(),quaternion:fromQuat.clone()};
+ let toPos,lookAtPoint=sample.clone();
+ if(device.userData.isOpticalScope){toPos=opticalScope.localToWorld(new THREE.Vector3(.28,2.15,-.98));lookAtPoint=opticalScope.localToWorld(new THREE.Vector3(.28,2.15,-.20));}
+ else{const lookDir=sample.clone().sub(fromPos).normalize();toPos=sample.clone().addScaledVector(lookDir,-1.85);toPos.y=Math.max(levels[currentFloor]+1.2,Math.min(sample.y+.28,toPos.y+.5));}
+ const temp=new THREE.PerspectiveCamera(camera.fov,camera.aspect,camera.near,camera.far);temp.position.copy(toPos);temp.lookAt(lookAtPoint);
+ cinematicTween={fromPos,fromQuat,toPos,toQuat:temp.quaternion.clone(),sample:lookAtPoint,start:performance.now(),duration:device.userData.isOpticalScope?1850:1450,phase:"in"};
  if(device.userData.isOpticalScope){device.userData.experimentDevice=interactables.find(v=>v.userData&&v.userData.action==="device"&&v.userData.labId==="B-201"&&v.userData.experimentIndex===0)||null;}
  inspectionTitle.textContent=device.userData.experiment.name;
  inspectionSubtitle.textContent="Kamera numune yuvasına yaklaşıyor. İnceleme, "+device.userData.labId+" istasyonunda açılacak.";
@@ -1321,8 +1327,8 @@ function restoreInspection(){
  if(!cinematicActive)return;
  const fromPos=camera.position.clone(),fromQuat=camera.quaternion.clone();
  const temp=new THREE.PerspectiveCamera(camera.fov,camera.aspect,camera.near,camera.far);
- const targetPos=cinematicTween&&cinematicTween.fromPos?cinematicTween.fromPos:fromPos;
- const targetQuat=cinematicTween&&cinematicTween.fromQuat?cinematicTween.fromQuat:fromQuat;
+ const targetPos=cinematicReturnPose?cinematicReturnPose.position:fromPos;
+ const targetQuat=cinematicReturnPose?cinematicReturnPose.quaternion:fromQuat;
  cinematicTween={fromPos,fromQuat,toPos:targetPos.clone(),toQuat:targetQuat.clone(),start:performance.now(),duration:850,phase:"out"};
  inspectionHud.classList.remove("open");inspectionHud.setAttribute("aria-hidden","true");inspectionReturn.classList.remove("show");
 }
@@ -1333,7 +1339,7 @@ function updateCinematic(now){
  if(t>=1){
   const phase=cinematicTween.phase;cinematicTween=null;
   if(phase==="in"){inspectionHud.classList.add("open");inspectionHud.setAttribute("aria-hidden","false");inspectionReturn.classList.add("show");inspectionSubtitle.textContent="Numune yakın planda. Görseli incele, ardından deney arayüzünü aç.";}
-  else{cinematicActive=false;cinematicDevice=null;}
+  else{cinematicActive=false;cinematicDevice=null;cinematicReturnPose=null;}
  }
 }
 inspectionStart.addEventListener("click",()=>{const d=cinematicDevice;inspectionHud.classList.remove("open");inspectionHud.setAttribute("aria-hidden","true");if(d)performExperiment(d.userData.experimentDevice||d);});
@@ -1583,6 +1589,8 @@ let last=0;
 function animate(now){
  requestAnimationFrame(animate);const dt=Math.min((now-last)/1000||.016,.04);last=now;
  movePlayer(dt);
+ const nearMicroscope=currentLab==="B-201"&&Math.hypot(camera.position.x+22.8,camera.position.z+14.0)<4.8;
+ microscopeQuickOpen.style.display=nearMicroscope&&!cinematicActive?"block":"none";
  const t=now/1000;updateCinematic(now);animateHands(t);animateStaff(t);
  currentTarget=locked?findTarget():null;
  const promptText=targetPrompt(currentTarget);
